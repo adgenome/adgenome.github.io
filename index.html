@@ -219,6 +219,35 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* hero: live decode stage */
+.hero{overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:center}
+@media (max-width:1080px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:44px}}
+.hero h1{font-size:clamp(40px,5.6vw,76px)}
+.hero .lede{font-size:clamp(16px,1.6vw,19px)}
+.shimmer{background-image:linear-gradient(100deg,var(--accent),var(--accent2) 30%,var(--l2) 50%,var(--accent2) 70%,var(--accent));background-size:250% 100%;animation:shimmer 7s linear infinite}
+@keyframes shimmer{to{background-position:-250% 0}}
+.verbs span{transition:color .35s,text-shadow .35s}
+.verbs span.on{color:var(--ink);text-shadow:0 0 18px color-mix(in srgb,var(--accent) 70%,transparent)}
+.aurora{position:absolute;inset:-20% -10% auto;height:120%;pointer-events:none;z-index:0;filter:blur(70px);opacity:.55}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:48%;top:4%;background:radial-gradient(circle,rgba(103,232,249,.38),transparent 65%);animation:drift1 18s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:40vw;height:40vw;left:62%;top:28%;background:radial-gradient(circle,rgba(167,139,250,.42),transparent 65%);animation:drift2 22s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:30vw;height:30vw;left:-6%;top:40%;background:radial-gradient(circle,rgba(251,146,60,.22),transparent 65%);animation:drift1 26s ease-in-out infinite alternate-reverse}
+:root[data-theme="light"] .aurora{opacity:.35}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .aurora{opacity:.35}}
+@keyframes drift1{to{transform:translate(-8vw,6vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(6vw,-8vh) scale(.9)}}
+.stage-wrap{position:relative;perspective:1400px}
+.stage{position:relative;border-radius:22px;padding:1px;background:linear-gradient(140deg,rgba(103,232,249,.6),rgba(167,139,250,.25) 40%,rgba(255,255,255,.06) 60%,rgba(251,146,60,.5));box-shadow:0 50px 120px -40px rgba(103,232,249,.35),0 30px 80px -30px rgba(0,0,0,.55);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.stage::before{content:"";position:absolute;inset:-30px;z-index:-1;border-radius:40px;background:radial-gradient(60% 60% at 30% 30%,rgba(103,232,249,.25),transparent 70%),radial-gradient(60% 60% at 80% 80%,rgba(167,139,250,.25),transparent 70%);filter:blur(30px);animation:pulse 6s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.55}to{opacity:1}}
+.stage canvas{display:block;width:100%;aspect-ratio:760/560;border-radius:21px;background:#070b16}
+.stage-cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font:500 12px var(--mono);color:var(--ink3)}
+.stage-cap span{display:inline-flex;align-items:center;gap:8px}
+.dot.live{background:#f43f5e;box-shadow:0 0 0 0 rgba(244,63,94,.6);animation:live 1.6s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(244,63,94,0)}100%{box-shadow:0 0 0 0 rgba(244,63,94,0)}}
 </style>
 </head>
 <body>
@@ -240,21 +269,26 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 <main id="top">
 <!-- HERO -->
 <section class="hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
-    <div class="eyebrow">Advertising Intelligence Laboratory</div>
-    <h1>Decode the <span class="grad">anatomy</span><br>of advertising.</h1>
-    <p class="lede">AdGenome doesn't give an ad a generic AI score. It breaks a video ad down into time-stamped observations, each backed by evidence, and computes <b>204 attributes across 25 dimensions</b>. Every number is labelled observed, interpreted, predicted or measured, and those levels are never mixed.</p>
-    <div class="verbs"><span>Observe</span>→<span>Deconstruct</span>→<span>Interpret</span>→<span>Compare</span>→<span>Measure</span>→<span>Experiment</span>→<span>Optimize</span></div>
-    <div class="cta">
-      <a class="btn primary" href="#start">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn" data-repo href="#">View on GitHub</a>
-      <a class="btn" href="#docs">Read the docs</a>
-    </div>
-
-    <div class="card genome reveal" aria-label="Animated example: events detected along a 12-second ad">
-      <div class="head"><span class="t">CREATIVE GENOME · demo_ad.mp4 · 12.0 s</span>
-        <span class="legend"><span><i class="dot" style="background:var(--l1)"></i> L1 observed</span><span><i class="dot" style="background:var(--l2)"></i> L2 interpreted</span><span><i class="dot" style="background:var(--l3)"></i> L3 predicted</span></span></div>
-      <svg id="genome" viewBox="0 0 1100 318" role="img" aria-label="Event tracks: shots, logo, product, CTA, music, speech, narrative beats and latent surprise over 12 seconds"></svg>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Advertising Intelligence Laboratory</div>
+        <h1>Decode the <span class="grad shimmer">anatomy</span><br>of advertising.</h1>
+        <p class="lede">AdGenome doesn't give an ad a generic AI score. It breaks a video ad down into time-stamped observations, each backed by evidence, and computes <b>204 attributes across 25 dimensions</b>. Every number is labelled observed, interpreted, predicted or measured, and those levels are never mixed.</p>
+        <div class="verbs" id="verbs"><span>Observe</span>→<span>Deconstruct</span>→<span>Interpret</span>→<span>Compare</span>→<span>Measure</span>→<span>Experiment</span>→<span>Optimize</span></div>
+        <div class="cta">
+          <a class="btn primary" href="#start">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" data-repo href="#">View on GitHub</a>
+          <a class="btn" href="#docs">Read the docs</a>
+        </div>
+      </div>
+      <div class="stage-wrap" id="stageWrap">
+        <div class="stage">
+          <canvas id="stage" role="img" aria-label="Animated demonstration: a 12-second ad for a fictional brand plays while AdGenome detects the product, logo, a face and the call to action, draws the audio and surprise curves, and encodes each finding into a rotating genome helix."></canvas>
+        </div>
+        <div class="stage-cap"><span><i class="dot live"></i>Live decode · 12 s ad</span><span>Fictional brand · illustrative</span></div>
+      </div>
     </div>
 
     <div class="stats reveal">
@@ -487,65 +521,8 @@ $("#theme").onclick = () => {
   const dark = root.dataset.theme ? root.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
   root.dataset.theme = dark ? "light" : "dark";
   try { localStorage.setItem("ag-theme", root.dataset.theme); } catch (e) {}
-  drawGenome(); drawSurprise();
+  drawSurprise();
 };
-
-/* hero genome timeline */
-const T = 12, X0 = 140, W = 940;
-const tx = (t) => X0 + (t / T) * W;
-const TRACKS = [
-  ["shot", "l1", [[0, 3], [3, 6], [6, 9], [9, 12]], true],
-  ["logo", "l1", [[3, 6], [9, 12]]],
-  ["product", "l1", [[0, 3]]],
-  ["call to action", "l1", [[10, 12]]],
-  ["music", "l1", [[0, 5.9], [8, 12]]],
-  ["silence", "l1", [[6, 8]]],
-  ["narrative beat", "l2", [[0, 2.5, "hook"], [2.5, 8.5, "demonstration"], [8.5, 12, "brand close"]]],
-];
-function drawGenome() {
-  const g = $("#genome"); g.innerHTML = "";
-  const rowH = 30, top = 6;
-  TRACKS.forEach(([name, lv, spans, cuts], i) => {
-    const y = top + i * rowH;
-    svg("text", { x: X0 - 14, y: y + 15, "text-anchor": "end", class: "trk-label" }, g).textContent = name;
-    svg("rect", { x: X0, y: y + 4, width: W, height: 16, rx: 4, class: "trk-bg" }, g);
-    spans.forEach(([a, b, lab], j) => {
-      const r = svg("rect", { x: tx(a) + (cuts ? 1 : 0), y: y + 4, width: 0, height: 16, rx: 4, fill: css("--" + lv), opacity: lv === "l2" ? .8 : .9 }, g);
-      const w = tx(b) - tx(a) - (cuts ? 2 : 0);
-      if (still) r.setAttribute("width", w);
-      else setTimeout(() => { r.style.transition = "width .9s cubic-bezier(.2,.8,.2,1)"; r.setAttribute("width", w); }, 120 + i * 90 + j * 60);
-      if (lab) svg("text", { x: tx(a) + 8, y: y + 16, class: "tip", fill: "#0b1020" }, g).textContent = lab;
-    });
-  });
-  // surprise curve (L3)
-  const y0 = top + TRACKS.length * rowH + 6, h = 62;
-  svg("text", { x: X0 - 14, y: y0 + 34, "text-anchor": "end", class: "trk-label" }, g).textContent = "latent surprise";
-  svg("rect", { x: X0, y: y0, width: W, height: h, rx: 6, class: "trk-bg" }, g);
-  const pts = [];
-  for (let k = 0; k <= 120; k++) {
-    const t = (k / 120) * T;
-    const v = .18 + .08 * Math.sin(t * 2.1) + .07 * Math.sin(t * 5.3 + 1)
-      + .55 * Math.exp(-((t - 3) ** 2) / .05) + .7 * Math.exp(-((t - 7.4) ** 2) / .12) + .4 * Math.exp(-((t - 9) ** 2) / .05);
-    pts.push([tx(t), y0 + h - 4 - Math.min(1, v) * (h - 10)]);
-  }
-  const d = "M" + pts.map((p) => p.map((n) => n.toFixed(1)).join(",")).join("L");
-  svg("path", { d: d + `L${tx(T)},${y0 + h}L${tx(0)},${y0 + h}Z`, fill: css("--l3"), opacity: .14 }, g);
-  const line = svg("path", { d, fill: "none", stroke: css("--l3"), "stroke-width": 2 }, g);
-  if (!still) { const L = line.getTotalLength(); line.style.strokeDasharray = L; line.style.strokeDashoffset = L; requestAnimationFrame(() => { line.style.transition = "stroke-dashoffset 2.2s ease .5s"; line.style.strokeDashoffset = 0; }); }
-  const pk = svg("text", { x: tx(7.4) + 8, y: y0 + 14, class: "tip", fill: css("--l3") }, g); pk.textContent = "pattern_interrupt";
-  // axis
-  const ay = y0 + h + 18;
-  for (let t = 0; t <= T; t += 2) svg("text", { x: tx(t), y: ay, "text-anchor": "middle", class: "trk-label" }, g).textContent = t + "s";
-  // playhead
-  const ph = svg("line", { x1: X0, x2: X0, y1: 0, y2: y0 + h + 4, class: "ph" }, g);
-  const phDot = svg("circle", { cx: X0, cy: y0 + h + 4, r: 3.5, fill: css("--ink") }, g);
-  if (!still) {
-    cancelAnimationFrame(drawGenome.raf);
-    const start = performance.now();
-    const loop = (now) => { const t = ((now - start) / 1000 * 1.2) % T; const x = tx(t); ph.setAttribute("x1", x); ph.setAttribute("x2", x); phDot.setAttribute("cx", x); drawGenome.raf = requestAnimationFrame(loop); };
-    drawGenome.raf = requestAnimationFrame(loop);
-  } else { ph.setAttribute("x1", tx(7.4)); ph.setAttribute("x2", tx(7.4)); phDot.setAttribute("cx", tx(7.4)); }
-}
 
 /* surprise figure */
 function drawSurprise() {
@@ -677,7 +654,339 @@ if (!still) document.querySelectorAll("[data-count]").forEach((el) => io(el, () 
   requestAnimationFrame(step);
 }));
 
-drawGenome(); drawSurprise();
+drawSurprise();
+/* hero: live decode stage (canvas). A fictional 12 s ad plays; detections stream into a rotating genome helix. */
+const Stage = (() => {
+  const cv = $("#stage"); if (!cv || !cv.getContext) return null;
+  const ctx = cv.getContext("2d");
+  const VW = 760, VH = 560, CYCLE = 12;
+  const F = { x: 16, y: 16, w: 480, h: 270 };
+  const L = { x: 16, y: 298, w: 480, h: 246, lab: 70 };
+  const HX = { x: 512, y: 16, w: 232, h: 528, top: 66, bottom: 440, r: 54 };
+  const MONO = 'ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace';
+  const SANS = '-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif';
+  const C = { l1: "#5eead4", l2: "#fb923c", l3: "#a78bfa", l4: "#4ade80", ink: "#eef2ff", ink2: "#a9b3cc", ink3: "#5f6986",
+    line: "rgba(255,255,255,.08)", panel: "rgba(255,255,255,.035)", accent: "#67e8f9", accent2: "#a78bfa", cut: "#f8fafc" };
+  const SHOT = [["hook", "#ff8a5c"], ["demo", "#2dd4bf"], ["emotion", "#f59e0b"], ["brand close", "#8b5cf6"]];
+  const LANES = [["logo", "l1", [[3, 6], [9.1, 12]]], ["product", "l1", [[0.9, 6]]], ["face · L2", "l2", [[6, 9]]], ["CTA", "l1", [[10.2, 12]]]];
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const easeOut = (v) => 1 - (1 - v) ** 3;
+  const easeInOut = (v) => v < .5 ? 4 * v * v * v : 1 - (-2 * v + 2) ** 3 / 2;
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const N = 22;
+  const LV = Array.from({ length: N }, () => { const r = rnd(); return r < .53 ? "l1" : r < .85 ? "l2" : r < .96 ? "l3" : "l4"; });
+  const BOKEH = Array.from({ length: 14 }, () => [rnd(), rnd(), 6 + rnd() * 22, rnd()]);
+  const CONF = Array.from({ length: 46 }, () => [rnd() * Math.PI * 2, 60 + rnd() * 160, rnd(), ["#5eead4", "#a78bfa", "#fb923c", "#fde68a", "#f472b6"][Math.floor(rnd() * 5)]]);
+  const STARS = Array.from({ length: 26 }, () => [rnd(), rnd(), rnd()]);
+  let scale = 1, raf = 0, visible = true, lastT = null, spawnAcc = 0, cachedT = 0;
+  const t0 = performance.now();
+  const parts = [], flash = new Map();
+
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function text(s, x, y, font, col, align = "left", a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.font = font; ctx.fillStyle = col; ctx.textAlign = align; ctx.fillText(s, x, y); ctx.restore(); }
+  const surprise = (tt) => .2 + .07 * Math.sin(tt * 2.3) + .06 * Math.sin(tt * 5.1 + 1)
+    + .5 * Math.exp(-((tt - 3) ** 2) / .03) + .78 * Math.exp(-((tt - 7.4) ** 2) / .07) + .42 * Math.exp(-((tt - 9.1) ** 2) / .03);
+  const wave = (tt) => { const beat = Math.exp(-((tt % .5) / .07)); const quiet = tt > 8.5 && tt < 9.05 ? .15 : 1;
+    return quiet * clamp01(.28 + .16 * Math.sin(tt * 9.7 + Math.cos(tt * 3.3) * 2) + .1 * Math.sin(tt * 23.1) + .45 * beat); };
+
+  /* ---------- the ad (fictional brand LUMA) ---------- */
+  function emblem(cx, cy, r, col = "#ffd36b") {
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.5, r * .2); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - r * .32, cy - r * .5); ctx.lineTo(cx - r * .32, cy + r * .42); ctx.lineTo(cx + r * .46, cy + r * .42); ctx.stroke(); ctx.restore();
+  }
+  function bottle(x, y, w, h, T) {
+    ctx.save();
+    ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(x + w / 2, y + h + 5, w * .75, 6, 0, 0, Math.PI * 2); ctx.fill();
+    let g = ctx.createLinearGradient(x, 0, x + w, 0);
+    g.addColorStop(0, "#0b4a44"); g.addColorStop(.3, "#5eead4"); g.addColorStop(.55, "#ecfffb"); g.addColorStop(.75, "#2dd4bf"); g.addColorStop(1, "#083d38");
+    ctx.fillStyle = g; rr(x, y + h * .2, w, h * .8, w * .26); ctx.fill(); rr(x + w * .31, y + h * .05, w * .38, h * .2, 4); ctx.fill();
+    ctx.fillStyle = "#f4f4f8"; rr(x + w * .27, y, w * .46, h * .08, 3); ctx.fill();
+    ctx.fillStyle = "rgba(8,14,30,.88)"; ctx.fillRect(x, y + h * .5, w, h * .27);
+    emblem(x + w / 2, y + h * .635, w * .2);
+    const sx = x + w * (.15 + .7 * ((T * .35) % 1));  // specular glint
+    g = ctx.createLinearGradient(sx - 8, 0, sx + 8, 0); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.5, "rgba(255,255,255,.55)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; rr(x, y + h * .2, w, h * .8, w * .26); ctx.fill();
+    ctx.restore();
+  }
+  function hook(p, lt, T) {
+    const { x, y, w, h } = F;
+    let g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "#160f3a"); g.addColorStop(.55, "#7b2d6b"); g.addColorStop(1, "#ff8a5c");
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    STARS.forEach(([a, b, c]) => { ctx.fillStyle = `rgba(255,255,255,${.25 + .5 * Math.abs(Math.sin(T * 2 + c * 9))})`; ctx.fillRect(x + a * w, y + b * h * .45, 1.4, 1.4); });
+    const sx = x + w * .3, sy = y + h * .64 - p * 34;
+    g = ctx.createRadialGradient(sx, sy, 0, sx, sy, 110); g.addColorStop(0, "rgba(255,236,180,1)"); g.addColorStop(.25, "rgba(255,190,120,.9)"); g.addColorStop(1, "rgba(255,140,90,0)");
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    [["#3a1a4a", .72, 9], ["#1a0f2e", .82, 14]].forEach(([col, base, amp], k) => {
+      ctx.beginPath(); ctx.moveTo(x, y + h);
+      for (let i = 0; i <= 48; i++) ctx.lineTo(x + i / 48 * w, y + h * base + Math.sin(i * .33 + k * 2 + T * .25) * amp + Math.sin(i * .9 + k) * 3);
+      ctx.lineTo(x + w, y + h); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+    });
+    const e = easeOut(clamp01(p * 1.7)), bw = 52, bh = 124, bx = x + w * (1.12 - .5 * e), by = y + h * .3;
+    bottle(bx, by, bw, bh, T);
+    return [{ x: bx - 9, y: by - 8, w: bw + 18, h: bh + 22, col: C.l1, label: "product 0.91", a: clamp01((p - .32) * 5), emit: 1 },
+      { x: sx - 44, y: sy - 44, w: 88, h: 88, col: C.l3, label: "saliency · L3", a: clamp01((p - .55) * 5) * .9 }];
+  }
+  function demo(p, lt, T) {
+    const { x, y, w, h } = F;
+    let g = ctx.createRadialGradient(x + w * .5, y + h * .45, 10, x + w * .5, y + h * .5, w * .7);
+    g.addColorStop(0, "#0f4c4a"); g.addColorStop(.6, "#062626"); g.addColorStop(1, "#020c0e");
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    ctx.save(); ctx.strokeStyle = "rgba(94,234,212,.12)"; ctx.lineWidth = 1;   // orbit rings
+    for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.ellipse(x + w * .5, y + h * .82, 90 + k * 55, 14 + k * 8, 0, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.restore();
+    const cx = x + w * .5, cy = y + h * .5, s = 1.18 + .28 * easeInOut(p);
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s); bottle(-26, -66, 52, 124, T); ctx.restore();
+    g = ctx.createLinearGradient(x + (p * 1.6 - .3) * w - 60, y, x + (p * 1.6 - .3) * w + 60, y + h);  // light sweep
+    g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.5, "rgba(255,255,255,.10)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    const ex = cx, ey = cy + (-66 + 124 * .635) * s, er = 52 * .2 * s;
+    return [{ x: ex - er - 9, y: ey - er - 9, w: (er + 9) * 2, h: (er + 9) * 2, col: C.l1, label: "logo 0.94 · SIFT", a: clamp01((lt - .25) * 4), emit: 1 },
+      { x: cx - 26 * s - 6, y: cy - 66 * s - 6, w: 52 * s + 12, h: 124 * s + 12, col: C.l1, label: "product · push-in", a: clamp01((lt - .6) * 4) * .85, emit: 1 }];
+  }
+  function emotion(p, lt, T) {
+    const { x, y, w, h } = F;
+    let g = ctx.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, "#2a1408"); g.addColorStop(1, "#b85a22");
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    BOKEH.forEach(([a, b, r, c]) => { const bx = x + ((a + T * .02 * (c + .3)) % 1) * w, by = y + b * h;
+      g = ctx.createRadialGradient(bx, by, 0, bx, by, r); g.addColorStop(0, `rgba(255,214,150,${.18 + .2 * c})`); g.addColorStop(1, "rgba(255,214,150,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.fill(); });
+    const bob = Math.sin(T * 2.2) * 2.5, hx = x + w * .5, hy = y + h * .4 + bob;
+    ctx.fillStyle = "#1c0d06"; ctx.beginPath(); ctx.moveTo(hx - 100, y + h); ctx.bezierCurveTo(hx - 90, hy + 70, hx + 90, hy + 70, hx + 100, y + h); ctx.fill();
+    g = ctx.createRadialGradient(hx - 12, hy - 14, 4, hx, hy, 48); g.addColorStop(0, "#ffd3b0"); g.addColorStop(1, "#c77d4f");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(hx, hy, 38, 46, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#2b140a"; ctx.beginPath(); ctx.ellipse(hx, hy - 30, 42, 24, 0, Math.PI, 0); ctx.fill();
+    ctx.strokeStyle = "#3a1a0c"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+    const blink = (T % 3.2) < .12 ? .2 : 1;
+    [-14, 14].forEach((d) => { ctx.beginPath(); ctx.ellipse(hx + d, hy - 4, 3, 3 * blink, 0, 0, Math.PI * 2); ctx.stroke(); });
+    const smile = easeOut(clamp01(p * 1.8));
+    ctx.beginPath(); ctx.arc(hx, hy + 10, 13, Math.PI * (.5 - .38 * smile), Math.PI * (.5 + .38 * smile)); ctx.stroke();
+    const k = lt - 1.4;   // pattern interrupt at 7.4 s: confetti burst
+    if (k > 0 && k < 1.5) CONF.forEach(([ang, sp, r, col]) => { const d = sp * easeOut(clamp01(k / 1.1));
+      const px = hx + Math.cos(ang) * d, py = hy + Math.sin(ang) * d * .7 + 60 * k * k;
+      ctx.save(); ctx.globalAlpha = clamp01(1.4 - k); ctx.translate(px, py); ctx.rotate(ang + k * 8 * (r - .5)); ctx.fillStyle = col; ctx.fillRect(-3, -1.5, 6, 3); ctx.restore(); });
+    return [{ x: hx - 48, y: hy - 58, w: 96, h: 112, col: C.l2, label: "depicted: joy · L2", a: clamp01((lt - .35) * 4), emit: 1 },
+      { x: x + w * .04, y: y + h * .3, w: w * .92, h: h * .62, col: C.l3, label: "pattern_interrupt · L3", a: k > 0 && k < 1.2 ? clamp01(k * 6) * clamp01((1.2 - k) * 4) : 0, emit: 1 }];
+  }
+  function close(p, lt, T) {
+    const { x, y, w, h } = F;
+    let g = ctx.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, "#0b0a2a"); g.addColorStop(.6, "#2a1250"); g.addColorStop(1, "#5b21b6");
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    g = ctx.createRadialGradient(x + w * .5, y + h * .42, 0, x + w * .5, y + h * .42, w * .5); g.addColorStop(0, "rgba(167,139,250,.35)"); g.addColorStop(1, "rgba(167,139,250,0)");
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    const word = "LUMA", cx = x + w * .5, wy = y + h * .47;
+    ctx.save(); ctx.font = `800 60px ${SANS}`; ctx.textBaseline = "alphabetic";
+    const widths = [...word].map((c) => ctx.measureText(c).width + 10), tot = widths.reduce((a, b) => a + b, 0) - 10;
+    let lx = cx - tot / 2 + 30;
+    emblem(cx - tot / 2 - 6, wy - 21, 19, "#fde68a");
+    [...word].forEach((c, i) => { const e = easeOut(clamp01((lt - .15 - i * .12) * 3.2));
+      ctx.globalAlpha = e; ctx.fillStyle = "#f8f7ff"; ctx.fillText(c, lx, wy + (1 - e) * 26); lx += widths[i]; });
+    ctx.restore();
+    text("Light, bottled.", cx, wy + 32, `500 15px ${SANS}`, "#d8d3ff", "center", clamp01((lt - .8) * 3));
+    const ca = clamp01((lt - 1.2) * 3), pulse = 1 + .04 * Math.sin(T * 6);
+    ctx.save(); ctx.globalAlpha = ca; ctx.translate(cx, wy + 82); ctx.scale(pulse, pulse);
+    ctx.fillStyle = "#fde68a"; rr(-64, -17, 128, 34, 17); ctx.fill();
+    ctx.font = `700 14px ${SANS}`; ctx.fillStyle = "#1e1033"; ctx.textAlign = "center"; ctx.fillText("Shop now  →", 0, 5); ctx.restore();
+    return [{ x: cx - tot / 2 - 32, y: wy - 52, w: tot + 72, h: 64, col: C.l1, label: "logo 0.97 · wordmark", a: clamp01((lt - .6) * 4), emit: 1 },
+      { x: cx - 74, y: wy + 57, w: 148, h: 50, col: C.l1, label: "CTA · \"shop now\"", a: clamp01((lt - 1.5) * 4), emit: 1 }];
+  }
+  const SCENES = [hook, demo, emotion, close];
+
+  function box(d) {
+    if (d.a <= .01) return;
+    const { x, y, w, h, col, label, a } = d, k = Math.min(12, w / 4, h / 4);
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.lineCap = "round";
+    ctx.shadowColor = col; ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.moveTo(x, y + k); ctx.lineTo(x, y); ctx.lineTo(x + k, y); ctx.moveTo(x + w - k, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + k);
+    ctx.moveTo(x + w, y + h - k); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w - k, y + h); ctx.moveTo(x + k, y + h); ctx.lineTo(x, y + h); ctx.lineTo(x, y + h - k);
+    ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.globalAlpha = a * .22; ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h);
+    ctx.globalAlpha = a; ctx.font = `700 10px ${MONO}`;
+    const tw = ctx.measureText(label).width + 12, ly = y - 17 < F.y + 4 ? y + 3 : y - 17, lx = Math.min(x, F.x + F.w - tw - 4);
+    ctx.fillStyle = col; rr(lx, ly, tw, 15, 4); ctx.fill(); ctx.fillStyle = "#061018"; ctx.fillText(label, lx + 6, ly + 11);
+    ctx.restore();
+  }
+
+  /* ---------- timeline ---------- */
+  function timeline(t) {
+    const x0 = L.x + L.lab, tw = L.w - L.lab - 14, X = (tt) => x0 + tt / CYCLE * tw;
+    ctx.fillStyle = C.panel; rr(L.x, L.y, L.w, L.h, 14); ctx.fill(); ctx.strokeStyle = C.line; ctx.stroke();
+    const lab = (s, yy, col = C.ink3) => text(s, x0 - 10, yy, `500 10px ${MONO}`, col, "right");
+    lab("shots", L.y + 22);
+    SHOT.forEach(([name, col], i) => { const a = X(i * 3) + 1, b = X(i * 3 + 3) - 1, on = t >= i * 3;
+      ctx.globalAlpha = on ? .95 : .2; ctx.fillStyle = col; rr(a, L.y + 12, b - a, 14, 4); ctx.fill(); ctx.globalAlpha = 1;
+      if (on) text(name, a + 6, L.y + 23, `700 9px ${MONO}`, "#140a1e"); });
+    LANES.forEach(([name, lv, spans], i) => { const yy = L.y + 36 + i * 17; lab(name, yy + 9);
+      ctx.fillStyle = "rgba(255,255,255,.04)"; rr(x0, yy, tw, 10, 3); ctx.fill();
+      spans.forEach(([a, b]) => { if (t <= a) return; ctx.fillStyle = C[lv]; ctx.shadowColor = C[lv]; ctx.shadowBlur = 6;
+        rr(X(a), yy, X(Math.min(b, t)) - X(a), 10, 3); ctx.fill(); ctx.shadowBlur = 0; }); });
+    const wy = L.y + 124; lab("audio", wy + 4);
+    for (let i = 0; i <= tw; i += 3) { const tt = i / tw * CYCLE, v = wave(tt) * 15, past = tt <= t;
+      ctx.fillStyle = past ? (tt % .5 < .06 ? "#e0f2fe" : C.accent) : "rgba(255,255,255,.09)"; ctx.globalAlpha = past ? .9 : 1;
+      ctx.fillRect(x0 + i, wy - v, 1.6, v * 2); }
+    ctx.globalAlpha = 1;
+    const sy0 = L.y + 214, sh = 58; lab("surprise", sy0 - 22); lab("V-JEPA 2", sy0 - 10, C.l3);
+    ctx.strokeStyle = "rgba(167,139,250,.35)"; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(x0, sy0 - sh * .62); ctx.lineTo(x0 + tw, sy0 - sh * .62); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x0, sy0);
+    for (let i = 0; i <= tw; i += 2) { const tt = i / tw * CYCLE; if (tt > t) break; ctx.lineTo(x0 + i, sy0 - clamp01(surprise(tt)) * sh); }
+    ctx.lineTo(X(t), sy0); ctx.closePath();
+    const g = ctx.createLinearGradient(0, sy0 - sh, 0, sy0); g.addColorStop(0, "rgba(167,139,250,.45)"); g.addColorStop(1, "rgba(167,139,250,0)");
+    ctx.fillStyle = g; ctx.fill();
+    ctx.beginPath();
+    for (let i = 0; i <= tw; i += 2) { const tt = i / tw * CYCLE; if (tt > t) break; const yy = sy0 - clamp01(surprise(tt)) * sh; i ? ctx.lineTo(x0 + i, yy) : ctx.moveTo(x0 + i, yy); }
+    ctx.strokeStyle = C.l3; ctx.lineWidth = 1.8; ctx.shadowColor = C.l3; ctx.shadowBlur = 8; ctx.stroke(); ctx.shadowBlur = 0; ctx.lineWidth = 1;
+    [[3, "cut", C.l1], [7.4, "pattern_interrupt", C.l3], [9.1, "cut", C.l1]].forEach(([pt, name, col]) => { if (t < pt) return;
+      const px = X(pt), py = sy0 - clamp01(surprise(pt)) * sh, age = t - pt;
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+      if (age < .8) { ctx.strokeStyle = col; ctx.globalAlpha = 1 - age / .8; ctx.beginPath(); ctx.arc(px, py, 3 + age * 22, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; }
+      const left = pt > 7 && pt < 8; text(name, px + (left ? -7 : 6), py - 4, `700 9px ${MONO}`, col, left ? "right" : "left"); });
+    for (let s = 0; s <= 12; s += 3) text(s + "s", X(s), L.y + L.h - 10, `500 9px ${MONO}`, C.ink3, "center");
+    const px = X(t);
+    const g2 = ctx.createLinearGradient(0, L.y + 8, 0, sy0 + 4); g2.addColorStop(0, "rgba(255,255,255,.9)"); g2.addColorStop(1, "rgba(255,255,255,.15)");
+    ctx.fillStyle = g2; ctx.fillRect(px - .75, L.y + 8, 1.5, sy0 - L.y);
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(px - 5, L.y + 4); ctx.lineTo(px + 5, L.y + 4); ctx.lineTo(px, L.y + 10); ctx.fill();
+  }
+
+  /* ---------- genome helix ---------- */
+  const rungY = (i) => HX.top + i * (HX.bottom - HX.top) / (N - 1);
+  const rungPhase = (i, T) => i * .42 + T * 1.05;
+  function node(i, T, side) { const ph = rungPhase(i, T), s = Math.sin(ph) * (side ? -1 : 1), c = Math.cos(ph) * (side ? -1 : 1);
+    return { x: HX.x + HX.w / 2 + HX.r * s, y: rungY(i), z: c }; }
+  function helix(t, T, now) {
+    ctx.fillStyle = C.panel; rr(HX.x, HX.y, HX.w, HX.h, 14); ctx.fill(); ctx.strokeStyle = C.line; ctx.stroke();
+    text("CREATIVE GENOME", HX.x + 16, HX.y + 26, `700 10px ${MONO}`, C.ink2);
+    text("encoding", HX.x + HX.w - 16, HX.y + 26, `500 10px ${MONO}`, C.accent, "right", .6 + .4 * Math.sin(T * 4));
+    const lit = Math.floor(clamp01(t / 11.2) * N);
+    for (let i = 0; i < N; i++) {  // rungs
+      const a = node(i, T, 0), b = node(i, T, 1), on = i < lit, col = C[LV[i]];
+      const depth = .35 + .3 * (1 - Math.abs(Math.cos(rungPhase(i, T))));
+      ctx.strokeStyle = on ? col : "rgba(255,255,255,.12)"; ctx.globalAlpha = on ? .55 + depth * .4 : .6; ctx.lineWidth = on ? 2.4 : 1.4;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      const f = flash.get(i); if (f !== undefined) { const age = (now - f) / 600;
+        if (age > 1 || age < 0) flash.delete(i); else { const mx = (a.x + b.x) / 2, rad = 6 + age * 26;
+          const g = ctx.createRadialGradient(mx, a.y, 0, mx, a.y, rad); g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.globalAlpha = 1 - age; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mx, a.y, rad, 0, Math.PI * 2); ctx.fill(); } }
+    }
+    ctx.globalAlpha = 1;
+    [[0, C.accent], [1, C.accent2]].forEach(([side, col]) => {  // backbones, depth-shaded
+      for (let i = 0; i < N - 1; i++) { const a = node(i, T, side), b = node(i + 1, T, side), z = (a.z + b.z) / 2;
+        const m = node(i + .5, T, side), qx = 2 * m.x - (a.x + b.x) / 2, qy = 2 * m.y - (a.y + b.y) / 2;  // curve passes through the true midpoint
+        ctx.strokeStyle = col; ctx.globalAlpha = .25 + .55 * (z + 1) / 2; ctx.lineWidth = 1.5 + 1.8 * (z + 1) / 2;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(qx, qy, b.x, b.y); ctx.stroke(); }
+      for (let i = 0; i < N; i++) { const a = node(i, T, side), z = (a.z + 1) / 2;
+        ctx.globalAlpha = .35 + .65 * z; ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 10 * z;
+        ctx.beginPath(); ctx.arc(a.x, a.y, 2 + 2.2 * z, 0, Math.PI * 2); ctx.fill(); }
+      ctx.shadowBlur = 0;
+    });
+    ctx.globalAlpha = 1; ctx.lineWidth = 1;
+    const n = Math.floor(204 * easeOut(clamp01(t / 11.2)));
+    text("ATTRIBUTES", HX.x + 16, HX.bottom + 38, `600 9px ${MONO}`, C.ink3);
+    text(String(n), HX.x + 16, HX.bottom + 70, `800 30px ${SANS}`, C.ink);
+    ctx.font = `800 30px ${SANS}`; const nw = ctx.measureText(String(n)).width;
+    text("/ 204", HX.x + 22 + nw, HX.bottom + 70, `600 12px ${MONO}`, C.ink3);
+    text("25 DIMENSIONS", HX.x + HX.w - 16, HX.bottom + 38, `600 9px ${MONO}`, C.ink3, "right");
+    const dims = Math.min(25, Math.floor(25 * easeOut(clamp01(t / 10))));
+    for (let d = 0; d < 25; d++) { const cx = HX.x + HX.w - 16 - (4 - d % 5) * 11 - 4, cy = HX.bottom + 50 + Math.floor(d / 5) * 7;
+      ctx.fillStyle = d < dims ? C.accent : "rgba(255,255,255,.1)"; ctx.fillRect(cx - 4, cy, 8, 4); }
+    const bx = HX.x + 16, bw = HX.w - 32, by = HX.bottom + 86, prog = clamp01(n / 204);
+    let acc = 0; [[108, C.l1], [65, C.l2], [24, C.l3], [7, C.l4]].forEach(([k, col]) => { const w0 = k / 204 * bw;
+      ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fillRect(bx + acc, by, w0 - 1, 5);
+      const fill = clamp01((prog * bw - acc) / w0) * w0; if (fill > 0) { ctx.fillStyle = col; ctx.fillRect(bx + acc, by, fill - 1, 5); }
+      acc += w0; });
+  }
+
+  /* ---------- HUD ---------- */
+  function hud(t, si, lt, T) {
+    const { x, y, w, h } = F;
+    const sy = y + ((T * .45) % 1) * (h + 40) - 20;   // scanline
+    let g = ctx.createLinearGradient(0, sy - 26, 0, sy + 2); g.addColorStop(0, "rgba(103,232,249,0)"); g.addColorStop(1, "rgba(103,232,249,.16)");
+    ctx.fillStyle = g; ctx.fillRect(x, sy - 26, w, 28); ctx.fillStyle = "rgba(103,232,249,.5)"; ctx.fillRect(x, sy, w, 1);
+    ctx.fillStyle = "rgba(255,255,255,.025)"; for (let yy = y; yy < y + h; yy += 3) ctx.fillRect(x, yy, w, 1);
+    g = ctx.createRadialGradient(x + w / 2, y + h / 2, h * .35, x + w / 2, y + h / 2, w * .62); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.5)");
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    if (lt < .14) { ctx.fillStyle = `rgba(255,255,255,${.55 * (1 - lt / .14)})`; ctx.fillRect(x, y, w, h); }
+    const sec = Math.floor(t), cs = Math.floor((t - sec) * 100);
+    ctx.fillStyle = "rgba(4,8,16,.55)"; rr(x + 10, y + 10, 118, 20, 6); ctx.fill();
+    ctx.fillStyle = (T % 1) < .55 ? "#f43f5e" : "rgba(244,63,94,.3)"; ctx.beginPath(); ctx.arc(x + 21, y + 20, 3.5, 0, Math.PI * 2); ctx.fill();
+    text(`00:${String(sec).padStart(2, "0")}.${String(cs).padStart(2, "0")}`, x + 30, y + 24, `600 11px ${MONO}`, "#f8fafc");
+    const tag = `SHOT ${si + 1}/4 · ${SHOT[si][0].toUpperCase()}`;
+    ctx.font = `700 10px ${MONO}`; const tw = ctx.measureText(tag).width + 16;
+    ctx.fillStyle = "rgba(4,8,16,.55)"; rr(x + w - tw - 10, y + 10, tw, 20, 6); ctx.fill();
+    text(tag, x + w - 18, y + 24, `700 10px ${MONO}`, SHOT[si][1], "right");
+    if (lt < 1 && t > .5) { const a = clamp01(Math.min(lt * 8, (1 - lt) * 3));
+      ctx.globalAlpha = a; ctx.fillStyle = "rgba(4,8,16,.65)"; rr(x + 10, y + h - 30, 132, 20, 6); ctx.fill();
+      text(`✂ CUT · Δ ${(.62 + si * .07).toFixed(2)} · L1`, x + 18, y + h - 16, `700 10px ${MONO}`, C.l1); ctx.globalAlpha = 1; }
+    text("1920×1080 · 25 fps · h264", x + w - 12, y + h - 12, `500 9px ${MONO}`, "rgba(255,255,255,.55)", "right");
+  }
+
+  /* ---------- particles: detections → helix ---------- */
+  function spawn(dets, dt, T) {
+    spawnAcc += dt;
+    const live = dets.filter((d) => d.emit && d.a > .6);
+    while (spawnAcc > .075) { spawnAcc -= .075;
+      if (!live.length || parts.length > 140) continue;
+      const d = live[Math.floor(Math.random() * live.length)], edge = Math.random();
+      const sx = d.x + (edge < .5 ? Math.random() * d.w : (edge < .75 ? 0 : d.w)), sy = d.y + (edge < .5 ? (Math.random() < .5 ? 0 : d.h) : Math.random() * d.h);
+      parts.push({ sx, sy, i: Math.floor(Math.random() * N), side: Math.random() < .5 ? 0 : 1, born: T, dur: .9 + Math.random() * .6, col: d.col, bend: 40 + Math.random() * 90 }); }
+  }
+  function particles(T, now) {
+    ctx.save(); ctx.globalCompositeOperation = "lighter";
+    for (let k = parts.length - 1; k >= 0; k--) { const p = parts[k], u = (T - p.born) / p.dur;
+      if (u >= 1 || u < 0) { if (u >= 1) flash.set(p.i, now); parts.splice(k, 1); continue; }
+      const tg = node(p.i, T, p.side), cx = (p.sx + tg.x) / 2, cy = Math.min(p.sy, tg.y) - p.bend;
+      for (let j = 0; j < 6; j++) { const v = easeInOut(clamp01(u - j * .025)), a = (1 - j / 6) * (u < .1 ? u * 10 : 1);
+        const px = (1 - v) ** 2 * p.sx + 2 * (1 - v) * v * cx + v * v * tg.x, py = (1 - v) ** 2 * p.sy + 2 * (1 - v) * v * cy + v * v * tg.y;
+        ctx.globalAlpha = a * .9; ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(px, py, j ? 1.3 : 2.2, 0, Math.PI * 2); ctx.fill(); } }
+    ctx.restore();
+  }
+
+  function render(T, now) {
+    const t = T % CYCLE, si = Math.min(3, Math.floor(t / 3)), lt = t - si * 3;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.clearRect(0, 0, VW, VH);
+    ctx.save(); rr(F.x, F.y, F.w, F.h, 12); ctx.clip();
+    const dets = SCENES[si](lt / 3, lt, T);
+    hud(t, si, lt, T);
+    ctx.restore();
+    ctx.strokeStyle = "rgba(255,255,255,.12)"; rr(F.x, F.y, F.w, F.h, 12); ctx.stroke();
+    dets.forEach(box);
+    timeline(t); helix(t, T, now); particles(T, now);
+    return dets;
+  }
+  function resize() {
+    const w = cv.clientWidth; if (!w) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(w * VH / VW * dpr); scale = cv.width / VW;
+    if (!isNaN(fixedT)) return simulate(fixedT);
+    if (still || !raf) render(still ? 7.62 : cachedT, performance.now());
+  }
+  function frame(now) {
+    raf = 0; if (!visible || document.hidden) { lastT = null; return; }
+    const T = (now - t0) / 1000, dt = lastT === null ? 0 : Math.min(.1, T - lastT); lastT = T; cachedT = T;
+    const dets = render(T, now); spawn(dets, dt, T);
+    raf = requestAnimationFrame(frame);
+  }
+  const fixedT = parseFloat(new URLSearchParams(location.search).get("t"));  // ?t=7.4 freezes the stage at that moment (for previews)
+  function simulate(T) { parts.length = 0; flash.clear(); for (let s = Math.max(0, T - 1.6); s < T; s += 1 / 60) spawn(render(s, s * 1000), 1 / 60, s); render(T, T * 1000); }
+  function start() { if (!isNaN(fixedT)) return simulate(fixedT); if (still) return render(7.62, performance.now()); if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(cv); else addEventListener("resize", resize);
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { visible = es[0].isIntersecting; start(); }).observe(cv);
+  document.addEventListener("visibilitychange", start);
+  const wrap = $("#stageWrap");   // subtle 3D tilt that follows the pointer
+  if (!still && wrap && matchMedia("(hover: hover)").matches) {
+    const st = wrap.querySelector(".stage");
+    wrap.addEventListener("pointermove", (e) => { const r = wrap.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
+      st.style.setProperty("--ry", (nx * 7).toFixed(2) + "deg"); st.style.setProperty("--rx", (-ny * 6).toFixed(2) + "deg"); });
+    wrap.addEventListener("pointerleave", () => { st.style.setProperty("--ry", "0deg"); st.style.setProperty("--rx", "0deg"); });
+  }
+  resize(); start();
+  return { start };
+})();
+
+/* verbs: Observe → … → Optimize, highlighted in turn */
+(() => { const vs = document.querySelectorAll("#verbs span"); if (!vs.length || still) return; let i = 0;
+  setInterval(() => { vs.forEach((v, k) => v.classList.toggle("on", k === i)); i = (i + 1) % vs.length; }, 1100); })();
+
 })();
 </script>
 </body>
