@@ -1,8 +1,8 @@
 {
-  "version": "0.3.1",
-  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.1/AdGenome-v0.3.1.dmg",
-  "sha256": "82945505670f1d1eb3be9bcbbc9dd5ebfcf6f2ec0ad16631f2700f86e359377a",
-  "size": 115710693,
+  "version": "0.3.2",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.2/AdGenome-v0.3.2.dmg",
+  "sha256": "5119e7f51a94379213e925d8c0a2b9fa0570fd405d2f6e0358a73434a7149c8a",
+  "size": 115439459,
   "published": "2026-12-01",
-  "notes": "New in 0.3.1:\n- Every generated ad has sound: each scene keeps its own ambience and effects, and the music follows the scenes.\n- No more silent ads when the brand has no music: the generated score is used instead.\n- Clearer mix: music and effects are levelled and dip under the voice-over.\n- Scene sound option in Create."
+  "notes": "New in 0.3.2:\n- Choose where videos are stored (Settings → Storage), e.g. an external drive.\n- If the folder is unavailable, new videos are refused instead of being saved elsewhere.\n- Move videos here: existing videos are copied, verified and moved safely.\n- Changing the folder never re-generates clips."
 }
