@@ -1,8 +1,8 @@
 {
-  "version": "0.3.0",
-  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.0/AdGenome-v0.3.0.dmg",
-  "sha256": "a6a6415bbf70061fc3abf526f22a9b53424290883e591087a6f50add43961083",
-  "size": 115869127,
+  "version": "0.3.1",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.1/AdGenome-v0.3.1.dmg",
+  "sha256": "82945505670f1d1eb3be9bcbbc9dd5ebfcf6f2ec0ad16631f2700f86e359377a",
+  "size": 115710693,
   "published": "2026-12-01",
-  "notes": "New in 0.3.0:\n- Video editor in Create: transitions, speed, trims, colour grades, fades and Edit with AI.\n- Calmer endings and longer scenes joined smoothly.\n- Same characters in every scene: continuity bible, face photos (with permission), identity lock and a face continuity check.\n- People on screen with celebrity scores for names you tag.\n- Pronunciation guide for voice-overs.\n- Attention study is always analysed, with strict caveats when calibration fails."
+  "notes": "New in 0.3.1:\n- Every generated ad has sound: each scene keeps its own ambience and effects, and the music follows the scenes.\n- No more silent ads when the brand has no music: the generated score is used instead.\n- Clearer mix: music and effects are levelled and dip under the voice-over.\n- Scene sound option in Create."
 }
