@@ -349,7 +349,6 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
         <div class="verbs" id="verbs"><span>Observe</span>→<span>Deconstruct</span>→<span>Interpret</span>→<span>Compare</span>→<span>Measure</span>→<span>Experiment</span>→<span>Optimize</span></div>
         <div class="cta">
           <a class="btn primary" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg> Download for Mac</a>
-          <a class="btn" href="#start">Get started</a>
           <a class="btn" href="#pipeline">See how it works</a>
         </div>
       </div>
@@ -646,19 +645,6 @@ tailscale funnel <span class="nu">8766</span></pre></div>
   </div>
 </section>
 
-<!-- QUICK START -->
-<section id="start">
-  <div class="wrap">
-    <div class="eyebrow">Quick start</div>
-    <h2>Up and running<br>in minutes.</h2>
-    <p class="lede">Works fully offline. Gemini and V-JEPA 2 are optional, and when they aren't available the app says so rather than guessing.</p>
-    <div style="margin-top:36px">
-      <div class="tabs" role="tablist" id="startTabs"></div>
-      <div class="code"><button class="copy" data-copy="startCode">Copy</button><pre id="startCode"></pre></div>
-    </div>
-  </div>
-</section>
-
 <!-- DOCS -->
 <section id="docs">
   <div class="wrap">
@@ -775,25 +761,6 @@ FIND segments WHERE persuasion_cue("demonstration") AND NOT OVERLAPS product;`],
 FROM creatives JOIN performance
 WHERE creative.duration BETWEEN 15 AND 30
 GROUP BY creative.opening_hook;`],
-]);
-tabs($("#startTabs"), $("#startCode"), [
-  ["From source", `export UV_PROJECT_ENVIRONMENT=$HOME/.venvs/adgenome
-uv sync                                     # core; ffmpeg must be on PATH
-uv sync --extra genai --extra jepa          # optional: Gemini, V-JEPA 2
-export GEMINI_API_KEY=...                   # optional: enables the GenAI layer
-
-uv run adgenome demo                        # synthetic 12 s ad with ground truth
-uv run adgenome analyze ad.mp4 --profile deep --brand acme --category chocolate
-uv run adgenome serve                       # Studio on http://127.0.0.1:8000`],
-  ["Docker", `cp .env.example .env                        # add your Gemini key
-docker compose up --build                   # API + Studio + worker on :8000
-docker compose --profile scale up --build --scale worker=2`],
-  ["Mac app", `# Download the DMG above, then:
-# Drag AdGenome to Applications; allow it once in Privacy & Security.
-# Studio → Settings: add your Gemini key (stored in the Keychain),
-# choose models, set budgets and an admin PIN, pair an iPhone or iPad.`],
-  ["Tests", `uv run pytest -q                            # fully offline, ~15 s
-uv run adgenome eval --demo                 # evaluation harness on the synthetic ad`],
 ]);
 
 /* download: latest.json is the single source (the app's update check reads the same file); these are fallbacks */
