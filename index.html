@@ -71,7 +71,7 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.4) blur(14px)
 .links a{color:var(--ink2)}.links a:hover{color:var(--ink);text-decoration:none}
 .iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .iconbtn svg{width:18px;height:18px}
-@media (max-width:860px){.links{display:none}.nav .gh{margin-left:auto}}
+@media (max-width:860px){.links{display:none}#theme{margin-left:auto}}
 
 /* hero */
 .hero{padding:88px 0 56px}
@@ -204,7 +204,7 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.4) blur(14px)
 @media (max-width:900px){.docs{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.docs{grid-template-columns:1fr}}
 .doc{display:flex;gap:12px;align-items:baseline;padding:13px 15px;border:1px solid var(--line);border-radius:12px;color:var(--ink2);font-size:14px;background:var(--panel);transition:border-color .2s,color .2s}
-.doc:hover{text-decoration:none;color:var(--ink);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+
 .doc i{font:700 12px var(--mono);font-style:normal;color:var(--accent)}
 
 .status{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
@@ -270,13 +270,12 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 .sha span{font:700 11px var(--mono);color:var(--ink3)}
 .sha code{font-size:11.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sha .copy{position:static;font:600 12px var(--sans);padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--ink2);cursor:pointer}
-.steps{margin:20px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.steps{margin:18px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
 .steps li{counter-increment:s;position:relative;padding-left:38px;min-height:24px;color:var(--ink2);font-size:14.5px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--mono);color:var(--bg);background:var(--accent)}
 .steps b{color:var(--ink)}
 .muted{color:var(--ink2);font-size:14.5px;margin:10px 0 18px}
 .muted.small{font-size:13px;margin:14px 0 0}
-#ghCode{padding-top:44px}
 .muted code{white-space:nowrap}
 </style>
 </head>
@@ -291,7 +290,6 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
       <a href="#evidence">Evidence</a><a href="#pipeline">Pipeline</a><a href="#dimensions">25 dimensions</a>
       <a href="#world-model">World model</a><a href="#vql">VQL</a><a href="#create">Create</a><a href="#mac">Mac app</a><a href="#docs">Docs</a><a class="navdl" href="#download">Download</a>
     </nav>
-    <a class="iconbtn gh" data-repo href="#" aria-label="AdGenome on GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
     <button class="iconbtn" id="theme" aria-label="Toggle colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   </div>
 </header>
@@ -310,8 +308,7 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
         <div class="cta">
           <a class="btn primary" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg> Download for Mac</a>
           <a class="btn" href="#start">Get started</a>
-          <a class="btn" data-repo href="#">View on GitHub</a>
-          <a class="btn" href="#docs">Read the docs</a>
+          <a class="btn" href="#pipeline">See how it works</a>
         </div>
       </div>
       <div class="stage-wrap" id="stageWrap">
@@ -510,20 +507,16 @@ tailscale funnel <span class="nu">8766</span></pre></div>
           <div><h3>AdGenome <span class="ver" data-dl="version">0.1.0</span></h3><p class="meta"><span data-dl="meta">Apple silicon · macOS 13 or later · 110 MB</span></p></div>
         </div>
         <a class="btn primary big" data-dl="url" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Download for macOS</a>
-        <div class="dllinks"><a data-dl="releases" href="#">All releases</a><a data-dl="notice" href="#">Third-party licences</a></div>
+        <div class="dllinks"><a data-dl="notice" href="#">Third-party licences</a></div>
         <div class="sha"><span>SHA-256</span><code data-dl="sha">04b226330160a9506b87bed20b57d696d0690079b5be251acf842477866a341a</code><button class="copy" data-copy-text="sha" aria-label="Copy SHA-256">Copy</button></div>
+      </div>
+      <div class="card reveal">
+        <h3>Install in three steps</h3>
         <ol class="steps">
           <li><b>Open the DMG</b> and drag AdGenome to Applications.</li>
           <li><b>First launch:</b> the app isn't signed with an Apple Developer ID, so macOS blocks it once. Go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. On macOS 13–14 you can also right-click the app and choose <b>Open</b>.</li>
           <li><b>Look for AG in the menu bar.</b> The Studio opens in your browser. Add your Gemini key in <b>Settings → AI and models</b> (stored in your Keychain).</li>
         </ol>
-      </div>
-      <div class="card reveal">
-        <h3>Download too large, or on an Intel Mac?</h3>
-        <p class="muted">Install from GitHub instead. Running from source needs <a href="https://docs.astral.sh/uv/">uv</a> and ffmpeg (<code>brew install uv ffmpeg</code>), and works on Apple silicon, Intel Macs and Linux.</p>
-        <div class="tabs" role="tablist" id="ghTabs"></div>
-        <div class="code"><button class="copy" data-copy="ghCode">Copy</button><pre id="ghCode"></pre></div>
-        <p class="muted small">Heavy models are optional extras: add <code>--extra jepa</code> (V-JEPA 2), <code>--extra asr</code> and <code>--extra ocr</code> to <code>uv sync</code>.</p>
       </div>
     </div>
   </div>
@@ -561,21 +554,19 @@ tailscale funnel <span class="nu">8766</span></pre></div>
   <div class="wrap">
     <span><b style="color:var(--ink)">AdGenome</b> · Advertising Intelligence Laboratory</span>
     <span>Boost Software License 1.0</span>
-    <span class="sp"><a data-repo href="#">GitHub</a><a href="#docs">Docs</a><a href="#top">Back to top ↑</a></span>
+    <span class="sp"><a href="#docs">Docs</a><a href="#top">Back to top ↑</a></span>
   </div>
 </footer>
 
 <script>
 (() => {
 "use strict";
-const REPO = "https://github.com/Subhagatoadak/AdGenome";
 const $ = (s, el = document) => el.querySelector(s);
 const NS = "http://www.w3.org/2000/svg";
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const svg = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
-document.querySelectorAll("[data-repo]").forEach((a) => a.href = REPO);
 
 /* theme */
 const root = document.documentElement;
@@ -673,8 +664,7 @@ uv run adgenome serve                       # Studio on http://127.0.0.1:8000`],
   ["Docker", `cp .env.example .env                        # add your Gemini key
 docker compose up --build                   # API + Studio + worker on :8000
 docker compose --profile scale up --build --scale worker=2`],
-  ["Mac app", `# Download the DMG above, or build it yourself:
-packaging/macos/build_dmg.sh                # → ~/AdGenome-build/AdGenome-<version>.dmg
+  ["Mac app", `# Download the DMG above, then:
 # Drag AdGenome to Applications; allow it once in Privacy & Security.
 # Studio → Settings: add your Gemini key (stored in the Keychain),
 # choose models, set budgets and an admin PIN, pair an iPhone or iPad.`],
@@ -694,22 +684,6 @@ document.querySelectorAll("[data-dl]").forEach((el) => { const k = el.dataset.dl
 document.querySelectorAll("[data-copy-text]").forEach((b) => b.onclick = async () => {
   try { await navigator.clipboard.writeText(DL[b.dataset.copyText]); b.textContent = "Copied"; } catch (e) { b.textContent = "Select & copy"; }
   setTimeout(() => b.textContent = "Copy", 1600); });
-tabs($("#ghTabs"), $("#ghCode"), [
-  ["Run from source", `git clone ${REPO}.git
-cd AdGenome
-uv sync --extra genai        # core + Gemini
-export GEMINI_API_KEY=...    # optional
-uv run adgenome serve        # → http://127.0.0.1:8000`],
-  ["Build the Mac app", `git clone ${REPO}.git
-cd AdGenome
-# needs uv, Homebrew ffmpeg and Xcode command line tools
-packaging/macos/build_dmg.sh
-open ~/AdGenome-build        # AdGenome-<version>.dmg`],
-  ["Docker", `git clone ${REPO}.git
-cd AdGenome
-cp .env.example .env         # add your Gemini key
-docker compose up --build    # → http://localhost:8000`],
-]);
 document.querySelectorAll("[data-copy]").forEach((b) => b.onclick = async () => {
   try { await navigator.clipboard.writeText($("#" + b.dataset.copy).dataset.raw || $("#" + b.dataset.copy).textContent); b.textContent = "Copied"; }
   catch (e) { b.textContent = "Select & copy"; }
@@ -723,13 +697,7 @@ const DOCS = ["Overview and evidence philosophy", "Architecture", "Installation,
   "Brand visibility, exposure and linkage", "Structure, frameworks, platform, compliance", "VQL: video query language", "GenAI layer and agents",
   "Competitive intelligence, lineage, graph", "Lab, outcomes, retention, learning", "Optimiser, recommendations, reports, exports",
   "Studio, API, CLI and extending", "Generative studio and brand standards", "Attention study", "Mac app, settings and devices"];
-const FILES = ["01-overview-and-evidence-philosophy", "02-architecture", "03-installation-configuration-deployment", "04-data-model-and-store",
-  "05-analysis-pipeline-caching-and-jobs", "06-detectors-structure-and-vision", "07-detectors-brand-and-product", "08-detectors-audio-speech-text-commercial",
-  "09-vjepa2-world-model", "10-gemini-interpretation-and-verification", "11-metric-registry-and-creative-genome", "12-the-25-dimensions",
-  "13-brand-visibility-exposure-and-linkage", "14-structure-frameworks-platform-compliance", "15-vql-video-query-language", "16-genai-layer-and-agents",
-  "17-competitive-intelligence-lineage-and-graph", "18-lab-outcomes-retention-and-learning", "19-optimiser-recommendations-reports-exports",
-  "20-studio-api-cli-and-extending", "21-generative-studio-and-brand-standards", "22-attention-study", "23-mac-app-settings-and-devices"];
-$("#docList").innerHTML = DOCS.map((t, i) => `<a class="doc" href="${REPO}/blob/main/docs/${FILES[i]}.md"><i>${String(i + 1).padStart(2, "0")}</i>${t}</a>`).join("");
+$("#docList").innerHTML = DOCS.map((t, i) => `<div class="doc"><i>${String(i + 1).padStart(2, "0")}</i>${t}</div>`).join("");
 
 /* reveal + counters */
 function io(el, fn) {
