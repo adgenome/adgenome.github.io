@@ -1,8 +1,8 @@
 {
-  "version": "0.3.3",
-  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.3/AdGenome-v0.3.3.dmg",
-  "sha256": "0aef1727c703acc89f45c119e63e870c0936b291a45d2085dece8600b641cf4a",
-  "size": 116601511,
+  "version": "0.3.2",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.2/AdGenome-v0.3.2.dmg",
+  "sha256": "5119e7f51a94379213e925d8c0a2b9fa0570fd405d2f6e0358a73434a7149c8a",
+  "size": 115439459,
   "published": "2026-12-01",
-  "notes": "New in 0.3.3:\n- AdGenome is now a real Mac app: the Studio opens in its own window with a Dock icon, not in your browser.\n- The AdGenome menu: Settings, Storage, pairing, Open in browser, data folder, log, Restart.\n- Downloads, uploads and dialogs work inside the window.\n- Closing the window asks first when jobs are running."
+  "notes": "New in 0.3.2:\n- Choose where videos are stored (Settings → Storage), e.g. an external drive.\n- If the folder is unavailable, new videos are refused instead of being saved elsewhere.\n- Move videos here: existing videos are copied, verified and moved safely.\n- Changing the folder never re-generates clips."
 }
