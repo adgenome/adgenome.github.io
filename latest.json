@@ -1,8 +1,8 @@
 {
-  "version": "0.2.0",
-  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.2.0/AdGenome-v0.2.0.dmg",
-  "sha256": "e31033e3b25938bc9e631350ff8ba05352e3738e1964155a9511c9d3be6c7282",
-  "size": 116047179,
+  "version": "0.3.0",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.0/AdGenome-v0.3.0.dmg",
+  "sha256": "a6a6415bbf70061fc3abf526f22a9b53424290883e591087a6f50add43961083",
+  "size": 115869127,
   "published": "2026-12-01",
-  "notes": "New in 0.2.0:\n- Settings \u2192 Updates: AdGenome checks this website for new versions and asks before updating.\n- Downloads are verified (checksum, app identity, signature); your data and settings are kept.\n- Versioned downloads: AdGenome-v<version>.dmg."
+  "notes": "New in 0.3.0:\n- Video editor in Create: transitions, speed, trims, colour grades, fades and Edit with AI.\n- Calmer endings and longer scenes joined smoothly.\n- Same characters in every scene: continuity bible, face photos (with permission), identity lock and a face continuity check.\n- People on screen with celebrity scores for names you tag.\n- Pronunciation guide for voice-overs.\n- Attention study is always analysed, with strict caveats when calibration fails."
 }
