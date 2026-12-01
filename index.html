@@ -574,7 +574,7 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
   <div class="wrap">
     <div class="eyebrow">Mac app · governance · devices</div>
     <h2>Runs on your Mac.<br>Governed like a lab.</h2>
-    <p class="lede">A menu bar app with Python, ffmpeg and uv bundled. Heavy models (V-JEPA 2, speech recognition, OCR) are add-ons installed from Settings. The core fits on an 8 GB M2, and every setting is enforced by the server and recorded in the audit log.</p>
+    <p class="lede">A native Mac app with its own window, with Python, ffmpeg and uv bundled. Heavy models (V-JEPA 2, speech recognition, OCR) are add-ons installed from Settings. The core fits on an 8 GB M2, and every setting is enforced by the server and recorded in the audit log.</p>
     <div class="mac">
       <div class="card reveal">
         <h3>Settings that actually bind</h3>
@@ -610,7 +610,7 @@ tailscale funnel <span class="nu">8766</span></pre></div>
   <div class="wrap">
     <div class="eyebrow">Download</div>
     <h2>AdGenome for Mac.</h2>
-    <p class="lede">A menu bar app with Python, ffmpeg and uv bundled. It works offline. Add a Gemini key in Settings to turn on the GenAI layer.</p>
+    <p class="lede">A native Mac app with its own window, with Python, ffmpeg and uv bundled. It works offline. Add a Gemini key in Settings to turn on the GenAI layer.</p>
     <div class="dl">
       <div class="card dlcard reveal">
         <div class="dlhead">
@@ -618,7 +618,7 @@ tailscale funnel <span class="nu">8766</span></pre></div>
           <div><h3>AdGenome <span class="ver" data-dl="version">0.1.0</span></h3><p class="meta"><span data-dl="meta">Apple silicon · macOS 13 or later · 110 MB</span></p></div>
         </div>
         <a class="btn primary big" data-dl="url" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Download for macOS</a>
-        <div class="dllinks"><a data-dl="notice" href="#">Third-party licences</a> · <a href="https://github.com/adgenome/adgenome.github.io/releases" rel="noopener">Previous versions (0.3.1, 0.3.0, 0.2.0, 0.1.0)</a></div>
+        <div class="dllinks"><a data-dl="notice" href="#">Third-party licences</a> · <a href="https://github.com/adgenome/adgenome.github.io/releases" rel="noopener">Previous versions (0.3.2, 0.3.1, 0.3.0, 0.2.0, 0.1.0)</a></div>
         <div class="sha"><span>SHA-256</span><code data-dl="sha">04b226330160a9506b87bed20b57d696d0690079b5be251acf842477866a341a</code><button class="copy" data-copy-text="sha" aria-label="Copy SHA-256">Copy</button></div>
         <h3 class="inc">Included in the download</h3>
         <ul class="inc-list">
@@ -634,7 +634,7 @@ tailscale funnel <span class="nu">8766</span></pre></div>
         <ol class="steps">
           <li><b>Open the DMG</b> and drag AdGenome to Applications.</li>
           <li><b>First launch:</b> the app isn't signed with an Apple Developer ID, so macOS blocks it once. Go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. On macOS 13–14 you can also right-click the app and choose <b>Open</b>.</li>
-          <li><b>Look for AG in the menu bar.</b> The Studio opens in your browser. Add your Gemini key in <b>Settings → AI and models</b> (stored in your Keychain). New versions appear in <b>Settings → Updates</b>, and AdGenome asks before updating itself.</li>
+          <li><b>Open AdGenome.</b> The Studio opens in its own window (the AdGenome menu can also open it in your browser). Add your Gemini key in <b>Settings → AI and models</b> (stored in your Keychain). New versions appear in <b>Settings → Updates</b>, and AdGenome asks before updating itself.</li>
           <li><b>Optional: add the AI models.</b> The download is the core app only. Open <b>Settings → Add-ons</b> and click <b>Install</b> next to each model you want, then restart AdGenome. Model weights download automatically the first time a model runs and stay on your Mac.</li>
         </ol>
         <table class="addons">
@@ -783,8 +783,8 @@ GROUP BY creative.opening_hook;`],
 ]);
 
 /* download: latest.json is the single source (the app's update check reads the same file); these are fallbacks */
-const DL = { version: "0.3.2", size: 115439459, sha: "5119e7f51a94379213e925d8c0a2b9fa0570fd405d2f6e0358a73434a7149c8a",
-  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.2/AdGenome-v0.3.2.dmg" };
+const DL = { version: "0.3.3", size: 116601511, sha: "0aef1727c703acc89f45c119e63e870c0936b291a45d2085dece8600b641cf4a",
+  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.3/AdGenome-v0.3.3.dmg" };
 function showDL() {
   DL.meta = `Apple silicon · macOS 13 or later · ${Math.round(DL.size / 1e6)} MB`;
   document.querySelectorAll("[data-dl]").forEach((el) => { const k = el.dataset.dl;
@@ -855,7 +855,7 @@ const GUIDES = [
   ["new", "Attention study", "Measured gaze (L4) for an ad, from an opt-in webcam study or an eye-tracker export, used to test the saliency and surprise predictions.",
     ["Consent, and a camera image that never leaves the browser", "Calibration, validation and a quality gate per session", "Fixations, gaze on the ad, and logo dwell against chance", "Testing saliency and V-JEPA surprise without promoting them"]],
   ["new", "Mac app, settings and devices", "The Mac app and its governance: settings that are enforced, keys in the Keychain, budgets, an admin PIN and an audit log, plus paired iPhones and iPads.",
-    ["The menu bar app, add-ons and in-app updates", "Settings: AI and models, generation budget, privacy, devices, security", "Roles from owner to viewer", "Pairing over the local network or your own tunnel"]],
+    ["The Mac app, add-ons and in-app updates", "Settings: AI and models, generation budget, privacy, devices, security", "Roles from owner to viewer", "Pairing over the local network or your own tunnel"]],
 ];
 const PATHS = [["New to AdGenome", [1, 2, 3, 11, 12]], ["Researcher or strategist", [1, 12, 13, 14, 17, 18]], ["The world model", [9, 13, 18]],
   ["The GenAI layer", [10, 16, 19, 21]], ["Running it", [3, 5, 20, 23]]];
