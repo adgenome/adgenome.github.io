@@ -199,14 +199,6 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.4) blur(14px)
 .roles b{display:block;color:var(--ink);font-size:13px}
 @media (max-width:520px){.roles{grid-template-columns:1fr 1fr}}
 
-/* docs */
-.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:40px}
-@media (max-width:900px){.docs{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.docs{grid-template-columns:1fr}}
-.doc{display:flex;gap:12px;align-items:baseline;padding:13px 15px;border:1px solid var(--line);border-radius:12px;color:var(--ink2);font-size:14px;background:var(--panel);transition:border-color .2s,color .2s}
-
-.doc i{font:700 12px var(--mono);font-style:normal;color:var(--accent)}
-
 .status{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
 @media (max-width:760px){.status{grid-template-columns:1fr}}
 .status ul{margin:12px 0 0;padding-left:18px;color:var(--ink2);font-size:14.5px}
@@ -319,6 +311,32 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 .att-side .list{margin-top:40px}
 @media (max-width:960px){.att{grid-template-columns:minmax(0,1fr)}.att-side .list{margin-top:0}}
 .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600}
+
+/* guides */
+.docbar{margin-top:32px;display:grid;gap:10px}
+.chips-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips-row .lbl{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);min-width:110px}
+.dchip{font:600 13px var(--sans);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);cursor:pointer}
+.dchip:hover{color:var(--ink)}
+.dchip.on{background:var(--ink);color:var(--bg);border-color:transparent}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px;align-items:start}
+@media (max-width:1000px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.docs{grid-template-columns:minmax(0,1fr)}.chips-row .lbl{min-width:0;width:100%}}
+.doc{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink2);font-size:14px}
+.doc[hidden]{display:none}
+.dtop{display:flex;align-items:center;gap:10px}
+.doc i{font:800 13px var(--mono);font-style:normal;color:var(--accent)}
+.dgroup{font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.dstep{margin-left:auto;font:700 11px var(--mono);color:var(--l4)}
+.doc h3{font-size:16px;color:var(--ink);line-height:1.3}
+.doc p{font-size:13.5px;line-height:1.6}
+.doc details{margin-top:4px;border-top:1px solid var(--line);padding-top:10px}
+.doc summary{cursor:pointer;font:600 13px var(--sans);color:var(--accent);list-style:none}
+.doc summary::-webkit-details-marker{display:none}
+.doc summary::after{content:" +";font-family:var(--mono)}
+.doc details[open] summary::after{content:" −"}
+.doc ul{margin:10px 0 0;padding-left:18px;font-size:13px;line-height:1.55}
+.doc li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -650,7 +668,8 @@ tailscale funnel <span class="nu">8766</span></pre></div>
   <div class="wrap">
     <div class="eyebrow">Documentation</div>
     <h2>23 in-depth guides.</h2>
-    <p class="lede">From the evidence philosophy to V-JEPA internals, the complete catalogue of 25 dimensions, VQL, the lab statistics and how to extend the system.</p>
+    <p class="lede">From the evidence philosophy to the world model, the complete catalogue of 25 dimensions, VQL, the lab statistics and the newest capabilities. Each guide in brief, grouped by topic, with suggested reading paths.</p>
+    <div class="docbar" id="docBar"></div>
     <div class="docs" id="docList"></div>
     <div class="status">
       <div class="card reveal"><h3 style="color:var(--l4)">Built and tested</h3><ul><li>The full pipeline, 204 metrics and the verification layer</li><li>V-JEPA 2 with real ViT-L weights on the synthetic ad</li><li>VQL, agents, lab, optimiser, genealogy, outcome learning</li><li>Studio, composer, generative studio, Mac app; about 170 offline tests in about 15 s</li></ul></div>
@@ -788,13 +807,78 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.onclick = async () => 
 });
 
 /* docs */
-const DOCS = ["Overview and evidence philosophy", "Architecture", "Installation, configuration, deployment", "Data model and store",
-  "Analysis pipeline, caching and jobs", "Detectors: structure and vision", "Detectors: brand and product", "Detectors: audio, speech, text, commercial",
-  "V-JEPA 2 world model", "Gemini interpretation and verification", "Metric registry and creative genome", "The 25 dimensions",
-  "Brand visibility, exposure and linkage", "Structure, frameworks, platform, compliance", "VQL: video query language", "GenAI layer and agents",
-  "Competitive intelligence, lineage, graph", "Lab, outcomes, retention, learning", "Optimiser, recommendations, reports, exports",
-  "Studio, API, CLI and extending", "Generative studio and brand standards", "Attention study", "Mac app, settings and devices"];
-$("#docList").innerHTML = DOCS.map((t, i) => `<div class="doc"><i>${String(i + 1).padStart(2, "0")}</i>${t}</div>`).join("");
+/* documentation: summaries of the 23 guides */
+const GROUPS = { found: "Foundations", det: "Detectors", gen: "Genome and metrics", query: "Querying and intelligence", lab: "Lab and action", new: "New capabilities" };
+const GUIDES = [
+  ["found", "Overview and evidence philosophy", "What AdGenome is and the question behind every number it shows: how do we know this? It breaks an ad into time-stamped, evidence-backed observations instead of giving it a single AI score.",
+    ["The seven stages: observe, deconstruct, interpret, compare, measure, experiment, optimize", "Evidence levels L1 observed, L2 interpreted, L3 predicted, L4 measured, and why they never mix", "Design rules: a value is empty when it wasn't analysed, never zero", "What AdGenome is not: not a viewer-response or effectiveness predictor"]],
+  ["found", "Architecture", "How the system fits together, from an uploaded file to the genome, queries and the Studio. Every capability is a detector that writes events; everything above reads events, never pixels.",
+    ["The layers, from media handling to the interfaces", "A domain-agnostic core kept separate from the advertising logic", "End-to-end data flow for one upload", "Concurrency, and the memory budget that keeps the core running on an 8 GB Mac"]],
+  ["found", "Installation, configuration and deployment", "Running AdGenome locally, in Docker or across your network, and configuring it. Heavy models are optional add-ons, and the app reports what is missing instead of failing.",
+    ["Local install and the first run with a synthetic demo ad", "Per-detector settings and the brand reference library", "Docker, scaled workers and sharing on your local network with a token", "The accelerator: V-JEPA 2 on the Mac's GPU while the app runs in Docker"]],
+  ["found", "Data model and store", "Everything AdGenome knows about a video is an event: between two moments, a detector observed something, with a confidence and the evidence. That is what makes \"analyse once, query many times\" possible.",
+    ["Events from every detector: shots, logos, speech, text, beats, CTAs, surprise", "Immutable snapshots, so evidence references keep their meaning after re-analysis", "A portable video intermediate representation for exchange", "Deleting a video and everything derived from it"]],
+  ["found", "Analysis pipeline, caching and jobs", "The single path every analysis takes, from probing the file to publishing the genome. Work is cached, so changing one detector re-runs only what depends on it.",
+    ["Profiles from fast to full, cheapest detectors first", "Dependency resolution and a cache keyed on content, detector version and settings", "Skips with a reason, never silent failures", "Durable jobs: resume after a restart, stop, retry, and add workers"]],
+  ["det", "Detectors: structure and vision", "The detectors that read pixels for structure and style. They need no add-ons and run on any Mac.",
+    ["Shot boundaries and black segments", "Adaptive keyframes that follow the action", "Look, colour, light and camera movement", "Predicted visual saliency (L3) and photosensitive flash screening"]],
+  ["det", "Detectors: brand and product", "Brand measurement is reference-based: you supply what the brand looks like and AdGenome finds it on the timeline. Gemini can propose logo and pack crops from the ad itself, which a person approves.",
+    ["Precise reference matching across scales and angles", "An optional open-vocabulary model that fills gaps", "Tracking through motion and occlusion", "A library bootstrap where a human approves every crop"]],
+  ["det", "Detectors: audio, speech, text and commercial signals", "Everything that can be heard or read: loudness, music, speech, on-screen text, and the commercial signals in them.",
+    ["Silence, loudness and onsets", "Tempo, beats, music presence and sonic-logo candidates", "Speech with word timings (Hindi and Hinglish included) and on-screen text", "CTAs, offers and brand mentions in English, Hindi and Hinglish"]],
+  ["det", "V-JEPA 2 world model", "Meta's V-JEPA 2 predicts what comes next in a video. Where its prediction fails, AdGenome marks latent surprise. It is the model's surprise, never the viewer's.",
+    ["Surprise per 2-second window, with the context encoded on its own", "Pattern interrupts versus surprising cuts, and surprise beyond low-level change", "Story-level scenes and footage reuse found through embeddings", "The surprise decomposition lab and its validation status"]],
+  ["det", "Gemini interpretation and verification", "Detectors say what is there; Gemini is asked what it is for: narrative, persuasion, emotion, semiotics, claims and brand linkage. Every finding is L2 and is then checked.",
+    ["A bounded evidence packet and a fixed answer schema", "Verification against observed detections: corroborated, consistent, unverified or contradicted", "Claim-by-claim entailment checks on generated text", "Human review and agreement scores"]],
+  ["gen", "Metric registry and creative genome", "How raw events become 204 attributes, each assigned to one of 25 dimensions and one of four evidence levels, and stored as the creative genome.",
+    ["One registry: dimension, evidence level, unit, required detectors and caveat for every metric", "Four rules that keep values honest, including level floors", "The core genome and the 173-feature creative fingerprint", "Industry-pack metrics"]],
+  ["gen", "The 25 dimensions", "The complete catalogue: every attribute in every dimension, how it is built, its evidence level and what it needs.",
+    ["A · Visual and cinematic: cinematography, colour, editing, lighting, objects", "B · Branding and commercial: brand presence, product, assets, value, CTA", "C · Psychological and D · Narrative, cultural and semiotic", "E · Effectiveness and operational: competition, platform, compliance"]],
+  ["gen", "Brand visibility, exposure and linkage", "Three brand questions, three evidence levels: how the brand appears on screen, whether the story is built around it, and whether the ad could work for a competitor.",
+    ["The exposure report: seconds, size, position and timing", "The Brand Visibility Index in three tiers that never mix levels", "Brand linkage, checked against observed detections", "Substitutability, ending in a brand-masking test design"]],
+  ["gen", "Structure, frameworks, platform and compliance", "How an ad is arranged and whether its channels agree, mapped to research frameworks, checked for each placement and screened against policy.",
+    ["Temporal creative grammars and multimodal coherence", "Information density", "Ten research frameworks", "Platform fit, compliance policies and industry packs"]],
+  ["query", "VQL: video query language", "Query the contents of video the way SQL queries tables, over the event store and the genome. Every row comes back with time-stamped evidence.",
+    ["Selectors and temporal predicates: first, after, within the last 5 s, overlaps", "Catalog, creative and performance fields", "A safety model: whitelisted fields, named parameters, read-only", "Where VQL is used inside AdGenome"]],
+  ["query", "GenAI layer and agents", "AdGenome uses generative AI in about a dozen places, always under the same rules: one gateway, structured output, L2 labels and checked grounding.",
+    ["Ask: plain English to validated VQL to a cited answer", "A research agent limited to 11 read-mostly tools", "The strategist: suggestions from verified evidence only", "Semantic search, and testing without the network"]],
+  ["query", "Competitive intelligence, lineage and graph", "Engines that work across a catalogued library of ads: benchmarks, landscapes, lineage and comparisons.",
+    ["Creative fingerprints", "Category benchmarks, landscape and whitespace", "Creative genealogy: cut-downs, re-edits, campaigns", "Side-by-side comparison and a knowledge graph export"]],
+  ["lab", "Lab, outcomes, retention and learning", "Only measured outcomes (L4) say anything about effect. This layer brings them in and turns \"what if?\" into experiments.",
+    ["Ten counterfactual designs, each with a power analysis and a pre-registered plan", "Statistical safeguards for small samples and multiple experiments", "Outcome imports and audience retention aligned to creative events", "Outcome learning that predicts only after passing a promotion gate"]],
+  ["lab", "Optimiser, recommendations, reports and exports", "Recommendations are hypotheses, each paired with the experiment that would test it. The optimiser edits an ad, predicts the result, renders it and re-analyses it.",
+    ["Recommendation rules that name their evidence", "The sequence optimiser: move the brand reveal, reorder, trim, cut down", "Side effects of every edit, measured after rendering", "Reports and client exports: PowerPoint, PDF and a portable JSON record"]],
+  ["lab", "Studio, API, CLI and extending", "The ways to use AdGenome: the Studio, the REST API and the command line, plus how to extend it with new detectors and how its accuracy is evaluated.",
+    ["Studio views and the 21 tabs per ad", "The action center: every missing input is asked for, never shown as zero", "About 110 API endpoints and a full command line", "Writing a detector, and the evaluation harness"]],
+  ["new", "Generative studio and brand standards", "Generate a brand-new ad from a brief: completely original, inspired by the brand, or held to a standard learned from the brand's own ads.",
+    ["Learning a brand standard, with each rule's basis, strength and approval", "The brief, original concepts, and a script compiler that rejects unapproved claims", "Production with video, stills, voice-over and the real logo overlaid", "Checking the result against the prediction and the standard, with provenance"]],
+  ["new", "Attention study", "Measured gaze (L4) for an ad, from an opt-in webcam study or an eye-tracker export, used to test the saliency and surprise predictions.",
+    ["Consent, and a camera image that never leaves the browser", "Calibration, validation and a quality gate per session", "Fixations, gaze on the ad, and logo dwell against chance", "Testing saliency and V-JEPA surprise without promoting them"]],
+  ["new", "Mac app, settings and devices", "The Mac app and its governance: settings that are enforced, keys in the Keychain, budgets, an admin PIN and an audit log, plus paired iPhones and iPads.",
+    ["The menu bar app, add-ons and in-app updates", "Settings: AI and models, generation budget, privacy, devices, security", "Roles from owner to viewer", "Pairing over the local network or your own tunnel"]],
+];
+const PATHS = [["New to AdGenome", [1, 2, 3, 11, 12]], ["Researcher or strategist", [1, 12, 13, 14, 17, 18]], ["The world model", [9, 13, 18]],
+  ["The GenAI layer", [10, 16, 19, 21]], ["Running it", [3, 5, 20, 23]]];
+const docList = $("#docList");
+docList.innerHTML = GUIDES.map(([g, title, desc, pts], i) => `<article class="doc reveal" data-g="${g}" data-n="${i + 1}">
+  <div class="dtop"><i>${String(i + 1).padStart(2, "0")}</i><span class="dgroup">${GROUPS[g]}</span><b class="dstep"></b></div>
+  <h3>${title}</h3><p>${desc}</p>
+  <details><summary>What's inside</summary><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul></details></article>`).join("");
+const docBar = $("#docBar");
+docBar.innerHTML = `<div class="chips-row"><span class="lbl">Show</span><button class="dchip on" data-f="all">All 23</button>${Object.entries(GROUPS).map(([k, v]) => `<button class="dchip" data-f="${k}">${v}</button>`).join("")}</div>
+  <div class="chips-row"><span class="lbl">Reading path</span>${PATHS.map(([n], i) => `<button class="dchip" data-p="${i}">${n}</button>`).join("")}</div>`;
+docBar.onclick = (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  docBar.querySelectorAll("button").forEach((x) => x.classList.remove("on")); b.classList.add("on");
+  const path = b.dataset.p !== undefined ? PATHS[+b.dataset.p][1] : null, f = b.dataset.f;
+  docList.querySelectorAll(".doc").forEach((d) => {
+    const n = +d.dataset.n, k = path ? path.indexOf(n) : -1;
+    d.hidden = path ? k < 0 : f !== "all" && d.dataset.g !== f;
+    d.style.order = path && k >= 0 ? k : "";
+    d.querySelector(".dstep").textContent = path && k >= 0 ? `step ${k + 1}` : "";
+    d.classList.add("in");
+  });
+};
 
 /* reveal + counters */
 function io(el, fn) {
