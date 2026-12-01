@@ -298,6 +298,27 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 .addons td span{color:var(--ink3);font-size:12.5px}
 .addons tr:last-child td{border-bottom:0}
 .muted code{white-space:nowrap}
+
+/* generate + attention sections */
+.canvas-card{padding:0;overflow:hidden;margin-top:40px;background:#070b16;border-color:rgba(255,255,255,.1);box-shadow:0 40px 100px -50px rgba(103,232,249,.35)}
+.canvas-card canvas{display:block;width:100%}
+#genStage{aspect-ratio:760/520}
+#gazeStage{aspect-ratio:760/470}
+.flow{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow li{counter-increment:f;position:relative;padding:18px 16px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.flow li::before{content:counter(f);position:absolute;top:-11px;left:14px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--mono);color:var(--bg);background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.flow b{display:block;font-size:14.5px;margin-bottom:6px}
+.flow span{color:var(--ink2);font-size:13px;line-height:1.55}
+@media (max-width:1000px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+@media (max-width:560px){.flow{grid-template-columns:minmax(0,1fr)}}
+.mini h3{font-size:16px;margin-bottom:6px}
+.mini p{color:var(--ink2);font-size:14px}
+.lvtag{display:inline-block;font:700 11px var(--mono);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:6px;padding:2px 6px;margin-bottom:10px}
+.att{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center}
+.att .canvas-card{margin-top:40px}
+.att-side .list{margin-top:40px}
+@media (max-width:960px){.att{grid-template-columns:minmax(0,1fr)}.att-side .list{margin-top:0}}
+.more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600}
 </style>
 </head>
 <body>
@@ -309,7 +330,7 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
     </a>
     <nav class="links" aria-label="Sections">
       <a href="#evidence">Evidence</a><a href="#pipeline">Pipeline</a><a href="#dimensions">25 dimensions</a>
-      <a href="#world-model">World model</a><a href="#vql">VQL</a><a href="#create">Create</a><a href="#mac">Mac app</a><a href="#docs">Docs</a><a class="navdl" href="#download">Download</a>
+      <a href="#world-model">World model</a><a href="#vql">VQL</a><a href="#generate">Create</a><a href="#attention">Attention</a><a href="#mac">Mac app</a><a href="#docs">Docs</a><a class="navdl" href="#download">Download</a>
     </nav>
     <button class="iconbtn" id="theme" aria-label="Toggle colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   </div>
@@ -472,9 +493,61 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
       <div class="card feat reveal" style="--c:var(--accent)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg></div><h3>Counterfactual lab</h3><p>Ten ready-made counterfactuals (product earlier, shorter, captions, stronger CTA…), each with a power analysis and a pre-registered plan.</p><ul><li>Fisher, Newcombe CI and SRM checks</li><li>Holm / Benjamini-Hochberg across experiments</li></ul></div>
       <div class="card feat reveal" style="--c:var(--l3)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></div><h3>Sequence optimiser</h3><p>A compiler for edits: move the brand reveal, reorder, drop shots, trim to a length. It predicts the new timeline, renders it with ffmpeg and re-analyses the result.</p><ul><li>Reports side effects of the edit</li><li>Cut-downs chosen with a 0/1 knapsack</li></ul></div>
       <div class="card feat reveal" style="--c:var(--l2)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14"/></svg></div><h3>Creative composer</h3><p>Upload several ads to build a new one. It builds a shot bank and a playbook of what the ads share, then drafts a storyboard that the compiler checks before anything is rendered.</p><ul><li>Predicted vs observed after rendering</li><li>Crops to 9:16 / 1:1 / 4:5 without losing the logo</li></ul></div>
-      <div class="card feat reveal" style="--c:var(--l4)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg></div><h3>Generative studio</h3><p>Brand-new ads, from an original concept or from a brand standard learned from the brand's own ads. Video, stills and voice-over come from Gemini Omni Flash, Imagen and Gemini TTS.</p><ul><li>The real logo is overlaid, never generated</li><li>Unapproved claims are rejected; spending has a budget</li></ul></div>
-      <div class="card feat reveal" style="--c:var(--accent2)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Attention study</h3><p>An opt-in webcam gaze study in the browser, with consent. Only <code>[t, x, y]</code> leaves the device. It produces real L4 attention data to test saliency and surprise against.</p><ul><li>NSS vs a centre-bias baseline</li><li>Logo dwell vs chance</li></ul></div>
+      <div class="card feat reveal" style="--c:var(--l4)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg></div><h3>Generative studio</h3><p>Brand-new ads, from an original concept or from a brand standard learned from the brand's own ads. Video, stills and voice-over come from Gemini Omni Flash, Imagen and Gemini TTS.</p><ul><li>The real logo is overlaid, never generated</li><li>Unapproved claims are rejected; spending has a budget</li></ul><a class="more" href="#generate">How it works ↓</a></div>
+      <div class="card feat reveal" style="--c:var(--accent2)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Attention study</h3><p>An opt-in webcam gaze study in the browser, with consent. Only <code>[t, x, y]</code> leaves the device. It produces real L4 attention data to test saliency and surprise against.</p><ul><li>NSS vs a centre-bias baseline</li><li>Logo dwell vs chance</li></ul><a class="more" href="#attention">How it works ↓</a></div>
       <div class="card feat reveal" style="--c:var(--l1)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a4 4 0 0 1 4 4v1h1a3 3 0 0 1 0 6h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1 0-6h1V7a4 4 0 0 1 4-4z"/></svg></div><h3>Governed agents</h3><p>Ask, Research, Strategist, Optimiser, Grammar builder and Brand bootstrap. Every agent goes through one gateway and works only with validated tools; nothing runs raw SQL or code.</p><ul><li>Citations checked claim by claim</li><li>A person approves logo crops before they enter the library</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- GENERATE -->
+<section id="generate">
+  <div class="wrap">
+    <div class="eyebrow">Generative studio</div>
+    <h2>Generate a brand-new ad.<br>Checked before it's paid for.</h2>
+    <p class="lede">Describe the ad you want, or pick one of Gemini's original concepts. AdGenome writes the script, checks it, produces the footage and voice-over, then analyses the result like any other ad.</p>
+    <div class="card canvas-card reveal">
+      <canvas id="genStage" role="img" aria-label="Animated example: the director agent writes a five-scene script, the compiler rejects an unapproved claim and the script is repaired, the scenes are produced with the real logo overlaid and a voice-over, and the finished ad is checked."></canvas>
+    </div>
+    <ol class="flow reveal">
+      <li><b>Approach and idea</b><span>Completely new (the default), inspired by the brand, or following its learned standard. Gemini proposes distinct concepts, or you type your own idea.</span></li>
+      <li><b>Brief</b><span>The studio asks only what it can't work out itself: logo, product, audience, platform, key message, approved claims, CTA, tone, voice and music.</span></li>
+      <li><b>Script and compiler</b><span>The director agent writes the scenes. The compiler rejects unapproved claim wording, voice-over that can't fit, unreadable supers and a missing CTA before anything is billed.</span></li>
+      <li><b>Production</b><span>Gemini Omni Flash video or Imagen stills, a Gemini TTS voice-over, and generated or brand music. The real logo is overlaid from your library and never generated.</span></li>
+      <li><b>Check</b><span>The new ad is tagged generated and synthetic, analysed, and compared with the script's prediction and the brand standard.</span></li>
+    </ol>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card mini reveal"><h3>A brand standard, if you want one</h3><p>Learned from the brand's own ads, never from generated ones. Each rule shows its basis ("5 of 6 ads"), strength and evidence level, and a brand manager approves it.</p></div>
+      <div class="card mini reveal"><h3>Spending under control</h3><p>Every production shows a cost estimate and needs confirmation. A daily budget, an owner-or-admin-only switch and the admin PIN apply, and refusals are audited.</p></div>
+      <div class="card mini reveal"><h3>Honest labels</h3><p>Conformance to the standard is not effectiveness. Generated ads carry a provenance record of models, prompts and seeds, and never feed a standard.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTENTION STUDY -->
+<section id="attention">
+  <div class="wrap">
+    <div class="eyebrow">Attention study</div>
+    <h2>See where people<br>actually look.</h2>
+    <p class="lede">An opt-in webcam study runs inside the Studio. Viewers calibrate with a few dots and watch the ad, and AdGenome measures their gaze: real, L4 attention data that tests the saliency and V-JEPA predictions instead of assuming them.</p>
+    <div class="att">
+      <div class="card canvas-card reveal">
+        <canvas id="gazeStage" role="img" aria-label="Animated example: a viewer calibrates on nine dots and validates on five, then five viewers' gaze moves over an ad frame while a heatmap builds and the time spent on the logo is measured against chance."></canvas>
+      </div>
+      <div class="att-side">
+        <ul class="list">
+          <li style="--c:var(--l4)"><span><b>Consent first.</b> Nothing starts without it, and a viewer can withdraw a session at any time, which deletes it.</span></li>
+          <li style="--c:var(--l4)"><span><b>The camera image never leaves the browser.</b> Only gaze points (<code>[t, x, y]</code>), the calibration accuracy and a pseudonym are saved.</span></li>
+          <li style="--c:var(--l1)"><span><b>9-dot calibration, 5-dot validation.</b> Each session records its own error. Sessions worse than 15% of the frame are kept but never used.</span></li>
+          <li style="--c:var(--l1)"><span><b>Sharper with the iris tracker.</b> An optional MediaPipe tracker, installed once and served from your Mac. Or import an eye-tracker export (Tobii, Gazepoint) as CSV.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g4" style="margin-top:18px">
+      <div class="card mini reveal" style="--c:var(--l4)"><span class="lvtag">L4</span><h3>Logo dwell lift</h3><p>Time on the logo against the same viewers' gaze shifted in time, which controls for centre bias and box size.</p></div>
+      <div class="card mini reveal" style="--c:var(--l4)"><span class="lvtag">L4</span><h3>Gaze on the ad</h3><p>How much of the viewing time eyes stayed on the frame, with fixations, dispersion and time to first look.</p></div>
+      <div class="card mini reveal" style="--c:var(--l3)"><span class="lvtag">L3 tested</span><h3>Saliency vs gaze</h3><p>Does the saliency model beat a centre-bias baseline (NSS) at predicting where people looked?</p></div>
+      <div class="card mini reveal" style="--c:var(--l3)"><span class="lvtag">L3 tested</span><h3>Surprise vs gaze</h3><p>Do viewers' eyes move together when V-JEPA 2 is surprised? Testing never promotes a prediction: it stays L3.</p></div>
     </div>
   </div>
 </section>
@@ -1099,6 +1172,229 @@ const Stage = (() => {
   }
   resize(); start();
   return { start };
+})();
+
+/* ---------- section animations: generative studio and attention study ---------- */
+(() => {
+  const MONO = 'ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace';
+  const SANS = '-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif';
+  const K = { l1: "#5eead4", l2: "#fb923c", l3: "#a78bfa", l4: "#4ade80", bad: "#f87171", ink: "#eef2ff", ink2: "#a9b3cc", ink3: "#5f6986",
+    line: "rgba(255,255,255,.08)", panel: "rgba(255,255,255,.035)", accent: "#67e8f9", amber: "#fbbf24" };
+  const clamp01 = (v) => Math.max(0, Math.min(1, v)), easeOut = (v) => 1 - (1 - v) ** 3;
+  const qT = parseFloat(new URLSearchParams(location.search).get("t"));
+  const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+  const tx = (c, s, x, y, font, col, align = "left", a = 1) => { c.save(); c.globalAlpha *= a; c.font = font; c.fillStyle = col; c.textAlign = align; c.fillText(s, x, y); c.restore(); };
+  const panel = (c, x, y, w, h, title, tag, tagCol) => {
+    c.fillStyle = K.panel; rr(c, x, y, w, h, 12); c.fill(); c.strokeStyle = K.line; c.stroke();
+    tx(c, title, x + 14, y + 22, `700 10px ${MONO}`, K.ink2);
+    if (tag) { c.font = `700 9px ${MONO}`; const w2 = c.measureText(tag).width + 10; c.strokeStyle = tagCol; rr(c, x + w - w2 - 12, y + 11, w2, 15, 4); c.stroke(); tx(c, tag, x + w - 17, y + 22, `700 9px ${MONO}`, tagCol, "right"); }
+  };
+  const emblem = (c, cx, cy, r, col = "#fde68a") => { c.save(); c.strokeStyle = col; c.lineWidth = Math.max(1.2, r * .2); c.lineCap = "round";
+    c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(cx - r * .32, cy - r * .5); c.lineTo(cx - r * .32, cy + r * .42); c.lineTo(cx + r * .46, cy + r * .42); c.stroke(); c.restore(); };
+  const bottle = (c, x, y, w, h) => { let g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, "#0b4a44"); g.addColorStop(.35, "#5eead4"); g.addColorStop(.6, "#ecfffb"); g.addColorStop(1, "#083d38");
+    c.fillStyle = g; rr(c, x, y + h * .2, w, h * .8, w * .26); c.fill(); rr(c, x + w * .31, y + h * .05, w * .38, h * .2, 3); c.fill();
+    c.fillStyle = "#f4f4f8"; rr(c, x + w * .27, y, w * .46, h * .08, 2); c.fill(); c.fillStyle = "rgba(8,14,30,.88)"; c.fillRect(x, y + h * .5, w, h * .27); emblem(c, x + w / 2, y + h * .635, w * .2); };
+
+  function scene(id, VW, VH, cycle, stillAt, draw) {
+    const cv = document.getElementById(id); if (!cv || !cv.getContext) return;
+    const c = cv.getContext("2d"); let scale = 1, raf = 0, vis = false, started = false, t0 = performance.now();
+    const fixed = !isNaN(qT) ? qT : still ? stillAt : null;
+    const paint = (T) => { c.setTransform(scale, 0, 0, scale, 0, 0); c.clearRect(0, 0, VW, VH); draw(c, T % cycle, T); };
+    const resize = () => { const w = cv.clientWidth; if (!w) return; const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(w * dpr); cv.height = Math.round(w * VH / VW * dpr); scale = cv.width / VW; paint(fixed !== null ? fixed : (performance.now() - t0) / 1000); };
+    const loop = (now) => { raf = 0; if (!vis || document.hidden) return; paint((now - t0) / 1000); raf = requestAnimationFrame(loop); };
+    const go = () => { if (fixed !== null) return paint(fixed); if (!raf && vis && !document.hidden) raf = requestAnimationFrame(loop); };
+    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(cv); else addEventListener("resize", resize);
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && !started) { started = true; t0 = performance.now(); } go(); }, { threshold: .15 }).observe(cv);
+    else { vis = true; go(); }
+    document.addEventListener("visibilitychange", go);
+    resize();
+  }
+
+  /* ===== generative studio: script → compiler → production → check (12.5 s loop) ===== */
+  const SCRIPT = [
+    ["S1", "2.5 s", "Dawn on a rooftop garden; a hand lifts the bottle", "super: Morning, bottled."],
+    ["S2", "3.0 s", "Macro: water beads run down the glass", "vo: Light for long days."],
+    ["S3", "3.5 s", "A runner pauses, drinks, smiles at the skyline", "super: Clinically proven hydration"],
+    ["S4", "3.0 s", "The bottle on a sunlit desk, the city behind", "vo: Wherever the day goes."],
+    ["S5", "3.0 s", "End card: LUMA logo and Shop now", "cta: Shop now"]];
+  const CHECKS = ["Scene lengths 1.5–8 s", "Visuals specific enough to film", "Claims use approved wording only", "Voice-over fits: 2.4 words/s",
+    "CTA in the last 5 s", "Logo from the library, never generated", "Estimate $4.50 · confirm to produce"];
+  const BAD = 2, FAIL_AT = 3.2 + BAD * .34, FIX_AT = 5.0;
+  function mini(c, k, x, y, w, h, T) {
+    c.save(); rr(c, x, y, w, h, 6); c.clip(); let g;
+    if (k === 0) { g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "#20134a"); g.addColorStop(1, "#ff9d6b"); c.fillStyle = g; c.fillRect(x, y, w, h);
+      c.fillStyle = "rgba(255,226,170,.9)"; c.beginPath(); c.arc(x + w * .28, y + h * .62, h * .2, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#1c1030"; for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(x + i * w / 5, y + h * .95, w * .12, h * .22, 0, 0, Math.PI * 2); c.fill(); }
+      bottle(c, x + w * .58, y + h * .26, w * .13, h * .58); }
+    else if (k === 1) { g = c.createRadialGradient(x + w / 2, y + h / 2, 4, x + w / 2, y + h / 2, w * .7); g.addColorStop(0, "#1c7f78"); g.addColorStop(1, "#03191b"); c.fillStyle = g; c.fillRect(x, y, w, h);
+      g = c.createLinearGradient(x + w * .2, 0, x + w * .8, 0); g.addColorStop(0, "rgba(94,234,212,.2)"); g.addColorStop(.5, "rgba(236,255,251,.55)"); g.addColorStop(1, "rgba(94,234,212,.2)");
+      c.fillStyle = g; c.fillRect(x + w * .2, y, w * .6, h);
+      for (let i = 0; i < 9; i++) { const dy = ((T * .25 + i * .13) % 1) * h; c.fillStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.arc(x + w * (.25 + (i * .37) % .5), y + dy, 1.5 + (i % 3), 0, Math.PI * 2); c.fill(); } }
+    else if (k === 2) { g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "#f59e0b"); g.addColorStop(1, "#7c2d12"); c.fillStyle = g; c.fillRect(x, y, w, h);
+      c.fillStyle = "#3b1d0e"; for (let i = 0; i < 9; i++) { const bh = h * (.25 + ((i * 37) % 30) / 100); c.fillRect(x + i * w / 9, y + h - bh, w / 9 - 2, bh); }
+      c.fillStyle = "#1a0b04"; c.beginPath(); c.arc(x + w * .5, y + h * .38, h * .09, 0, Math.PI * 2); c.fill(); rr(c, x + w * .47, y + h * .47, w * .06, h * .42, 4); c.fill(); }
+    else if (k === 3) { g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "#fde7c8"); g.addColorStop(1, "#c98b5b"); c.fillStyle = g; c.fillRect(x, y, w, h);
+      c.strokeStyle = "rgba(120,80,50,.35)"; c.lineWidth = 1.5; for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(x + i * w / 4, y); c.lineTo(x + i * w / 4, y + h * .62); c.stroke(); }
+      c.fillStyle = "#7c4a2a"; c.fillRect(x, y + h * .72, w, h * .28); bottle(c, x + w * .42, y + h * .3, w * .12, h * .5); }
+    else { g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, "#0b0a2a"); g.addColorStop(1, "#5b21b6"); c.fillStyle = g; c.fillRect(x, y, w, h);
+      emblem(c, x + w * .3, y + h * .4, h * .13); tx(c, "LUMA", x + w * .4, y + h * .48, `800 ${Math.round(h * .26)}px ${SANS}`, "#f8f7ff");
+      c.fillStyle = "#fde68a"; rr(c, x + w * .34, y + h * .63, w * .32, h * .17, h * .085); c.fill(); tx(c, "Shop now", x + w * .5, y + h * .75, `700 ${Math.round(h * .1)}px ${SANS}`, "#1e1033", "center"); }
+    c.restore();
+  }
+  scene("genStage", 760, 520, 12.5, 11.6, (c, t, T) => {
+    // brief
+    tx(c, "BRIEF", 16, 32, `700 10px ${MONO}`, K.ink3);
+    let x = 62; [["LUMA", K.ink], ["launch", K.ink2], ["Reels · 15 s", K.ink2], ["approach: completely new", K.accent], ["Gemini Omni Flash", K.ink2]].forEach(([s, col]) => {
+      c.font = `600 11px ${SANS}`; const w = c.measureText(s).width + 18; c.fillStyle = "rgba(255,255,255,.05)"; rr(c, x, 18, w, 22, 11); c.fill(); c.strokeStyle = K.line; c.stroke();
+      tx(c, s, x + 9, 33, `600 11px ${SANS}`, col); x += w + 6; });
+    // script
+    panel(c, 16, 52, 356, 228, "SCRIPT · director agent", "L2", K.l2);
+    SCRIPT.forEach(([sid, dur, vis, extra], i) => {
+      const y = 96 + i * 37, at = .3 + i * .55, p = clamp01((t - at) / .45); if (p <= 0) return;
+      tx(c, `${sid} · ${dur}`, 30, y, `700 9.5px ${MONO}`, K.accent, "left", p);
+      tx(c, vis.slice(0, Math.ceil(vis.length * p)), 30, y + 14, `500 11.5px ${SANS}`, K.ink, "left", p);
+      if (p < 1) return;
+      if (i === BAD) { const failed = t >= FAIL_AT && t < FIX_AT, fixed = t >= FIX_AT;
+        const s = fixed ? "super: Made for long days" : extra, col = failed ? K.bad : fixed ? K.l4 : K.ink3;
+        tx(c, s, 30, y + 27, `500 10.5px ${MONO}`, col);
+        if (failed) { c.font = `500 10.5px ${MONO}`; c.fillStyle = K.bad; c.fillRect(30, y + 24, c.measureText(s).width, 1.3); }
+        if (fixed && t < FIX_AT + .8) { c.globalAlpha = 1 - (t - FIX_AT) / .8; c.fillStyle = "rgba(74,222,128,.15)"; rr(c, 26, y + 17, 330, 14, 4); c.fill(); c.globalAlpha = 1; }
+      } else tx(c, extra, 30, y + 27, `500 10.5px ${MONO}`, K.ink3);
+    });
+    // compiler
+    panel(c, 388, 52, 356, 228, "COMPILER · before anything is billed", "L1 rules", K.l1);
+    CHECKS.forEach((s, i) => {
+      const at = 3.2 + i * .34; if (t < at) return; const y = 100 + i * 25, a = clamp01((t - at) * 5);
+      let st = i === 6 ? "info" : "ok", sub = "";
+      if (i === BAD) { if (t < FIX_AT) { st = "fail"; sub = "“Clinically proven” is not an approved claim"; } else { st = "ok"; sub = "repaired by the director: “Made for long days”"; } }
+      const col = st === "fail" ? K.bad : st === "info" ? K.accent : K.l4;
+      c.globalAlpha = a; c.fillStyle = col; c.beginPath(); c.arc(408, y - 4, 7, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "#06101a"; c.lineWidth = 1.8; c.beginPath();
+      if (st === "fail") { c.moveTo(405, y - 7); c.lineTo(411, y - 1); c.moveTo(411, y - 7); c.lineTo(405, y - 1); }
+      else if (st === "ok") { c.moveTo(404.5, y - 4); c.lineTo(407, y - 1.5); c.lineTo(411.5, y - 7); }
+      else { c.moveTo(408, y - 8); c.lineTo(408, y - 4); c.moveTo(408, y - 1.6); c.lineTo(408, y - 1.4); }
+      c.stroke(); c.lineWidth = 1; c.globalAlpha = 1;
+      tx(c, s, 422, y, `500 11.5px ${SANS}`, st === "fail" ? K.bad : K.ink, "left", a);
+      if (sub) tx(c, sub, 422, y + 12, `500 9.5px ${MONO}`, st === "fail" ? K.bad : K.l4, "left", a);
+    });
+    // production
+    const py = 296; tx(c, "PRODUCTION · Gemini Omni Flash · Gemini TTS", 16, py + 12, `700 10px ${MONO}`, K.ink2);
+    const fw = 138, fh = 78, gap = (728 - fw * 5) / 4;
+    for (let i = 0; i < 5; i++) {
+      const fx = 16 + i * (fw + gap), fy = py + 24, st = 6 + i * .55, p = clamp01((t - st) / 1.1);
+      c.fillStyle = "rgba(255,255,255,.04)"; rr(c, fx, fy, fw, fh, 6); c.fill(); c.strokeStyle = K.line; c.stroke();
+      if (p <= 0) { tx(c, "queued", fx + fw / 2, fy + fh / 2 + 4, `500 10px ${MONO}`, K.ink3, "center"); }
+      else {
+        c.save(); c.beginPath(); c.rect(fx, fy, fw * easeOut(p) + 1, fh); c.clip(); mini(c, i, fx, fy, fw, fh, T); c.restore();
+        if (p < 1) { const sx = fx + fw * easeOut(p); const g = c.createLinearGradient(sx - 18, 0, sx, 0); g.addColorStop(0, "rgba(103,232,249,0)"); g.addColorStop(1, "rgba(103,232,249,.8)");
+          c.fillStyle = g; c.fillRect(sx - 18, fy, 18, fh); }
+        if (i < 4 && t > 9.1) { const a = clamp01((t - 9.1) * 3); c.globalAlpha = a; c.fillStyle = "rgba(4,8,16,.55)"; rr(c, fx + fw - 26, fy + 5, 21, 21, 5); c.fill(); emblem(c, fx + fw - 15.5, fy + 15.5, 6); c.globalAlpha = 1; }
+      }
+      c.fillStyle = "rgba(255,255,255,.06)"; c.fillRect(fx, fy + fh + 6, fw, 3); c.fillStyle = p >= 1 ? K.l4 : K.accent; c.fillRect(fx, fy + fh + 6, fw * p, 3);
+      tx(c, `${SCRIPT[i][0]} · ${SCRIPT[i][1]}`, fx, fy + fh + 22, `600 9.5px ${MONO}`, p >= 1 ? K.ink2 : K.ink3);
+    }
+    if (t > 9.1) { const a = clamp01((t - 9.1) * 3); c.globalAlpha = a; c.font = `700 9px ${MONO}`; const s = "real logo · from your library"; const w = c.measureText(s).width + 12;
+      c.fillStyle = K.amber; rr(c, 744 - w, py + 2, w, 15, 4); c.fill(); tx(c, s, 744 - 6, py + 12, `700 9px ${MONO}`, "#1e1033", "right"); c.globalAlpha = 1; }
+    const wy = py + 140; tx(c, "voice-over", 16, wy + 4, `500 9.5px ${MONO}`, K.ink3);
+    for (let i = 0; i < 640; i += 3) { const u = i / 640, on = t > 8.6 && u < (t - 8.6) / 1.4; const v = (.25 + .6 * Math.abs(Math.sin(u * 47) * Math.sin(u * 13 + 1))) * (u > .18 && u < .3 || u > .55 && u < .62 ? .1 : 1);
+      c.fillStyle = on ? K.l3 : "rgba(255,255,255,.08)"; c.fillRect(104 + i, wy - v * 8, 1.6, v * 16); }
+    // check
+    const cy = 468, ca = clamp01((t - 10.2) * 2.5);
+    c.fillStyle = K.panel; rr(c, 16, cy, 728, 38, 10); c.fill(); c.strokeStyle = ca > 0 ? `rgba(74,222,128,${.15 + .35 * ca})` : K.line; c.stroke();
+    tx(c, "CHECK", 30, cy + 23, `700 10px ${MONO}`, ca > 0 ? K.l4 : K.ink3);
+    if (ca <= 0) tx(c, "after production: analysed like any other ad", 84, cy + 23, `500 11px ${SANS}`, K.ink3);
+    else { let px = 84; [["tagged generated · synthetic", K.ink2], ["brand at 0.4 s ✓", K.l4], ["CTA in the close ✓", K.l4], ["matches the prediction ✓", K.l4], ["provenance saved", K.ink2]].forEach(([s, col], i) => {
+        const a = clamp01((t - 10.2 - i * .18) * 4); c.font = `600 10.5px ${SANS}`; const w = c.measureText(s).width + 16;
+        c.globalAlpha = a; c.fillStyle = "rgba(255,255,255,.05)"; rr(c, px, cy + 9, w, 20, 10); c.fill(); tx(c, s, px + 8, cy + 23, `600 10.5px ${SANS}`, col); c.globalAlpha = 1; px += w + 6; }); }
+  });
+
+  /* ===== attention study: calibrate → validate → watch → results (13 s loop) ===== */
+  const F = { x: 16, y: 16, w: 544, h: 306 };
+  const AOI = { logo: { x: .79, y: .04, w: .18, h: .16 }, product: { x: .25, y: .2, w: .19, h: .7 }, cta: { x: .69, y: .76, w: .26, h: .15 } };
+  const VIEW = ["#5eead4", "#a78bfa", "#fb923c", "#f472b6", "#fde68a"];
+  const WATCH0 = 3.6, WATCH = 7, CYC = 13;
+  let sd = 11; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  const REG = [[.345, .55, .30], [.64, .46, .22], [.88, .12, .2], [.82, .835, .16], [.5, .3, .07], [1.06, .5, .05]];
+  const PATHS = VIEW.map(() => { const fx = [[.5 + (rnd() - .5) * .06, .5 + (rnd() - .5) * .06, .35]]; let tot = .35;
+    while (tot < WATCH + .5) { let r = rnd(), k = 0; while (k < REG.length - 1 && r > REG[k][2]) { r -= REG[k][2]; k++; }
+      const d = .22 + rnd() * .42; fx.push([REG[k][0] + (rnd() - .5) * .07, REG[k][1] + (rnd() - .5) * .08, d]); tot += d + .05; }
+    let s = 0; return fx.map(([x, y, d]) => { const o = { x, y, s, d }; s += d + .05; return o; }); });
+  const gazeAt = (v, u) => { const P = PATHS[v]; let i = P.findIndex((f) => u < f.s + f.d + .05); if (i < 0) i = P.length - 1; const f = P[i];
+    if (u < f.s && i > 0) { const p = P[i - 1], k = clamp01((u - (p.s + p.d)) / .05); return { x: p.x + (f.x - p.x) * k, y: p.y + (f.y - p.y) * k, fix: null }; }
+    return { x: f.x + .004 * Math.sin(u * 37 + v), y: f.y + .004 * Math.cos(u * 41 + v), fix: f, i }; };
+  const inBox = (p, b) => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h;
+  const fxp = (x) => F.x + x * F.w, fyp = (y) => F.y + y * F.h;
+  function adFrame(c, T) {
+    const { x, y, w, h } = F; let g = c.createRadialGradient(x + w * .4, y + h * .5, 10, x + w * .5, y + h * .5, w * .75);
+    g.addColorStop(0, "#12403e"); g.addColorStop(1, "#03100f"); c.fillStyle = g; c.fillRect(x, y, w, h);
+    c.strokeStyle = "rgba(94,234,212,.1)"; for (let k = 0; k < 3; k++) { c.beginPath(); c.ellipse(x + w * .345, y + h * .9, 70 + k * 45, 10 + k * 6, 0, 0, Math.PI * 2); c.stroke(); }
+    const s = 1 + .02 * Math.sin(T * .6); c.save(); c.translate(fxp(.345), fyp(.55)); c.scale(s, s); bottle(c, -27, -100, 54, 200); c.restore();
+    tx(c, "Light, bottled.", fxp(.64), fyp(.47), `700 30px ${SANS}`, "#ecfffb", "center"); tx(c, "Made for long days.", fxp(.64), fyp(.47) + 24, `500 13px ${SANS}`, "#9fdcd3", "center");
+    emblem(c, fxp(.845), fyp(.12), 11); tx(c, "LUMA", fxp(.875), fyp(.12) + 6, `800 17px ${SANS}`, "#f8f7ff");
+    c.fillStyle = "#fde68a"; rr(c, fxp(.71), fyp(.785), F.w * .22, F.h * .1, 15); c.fill(); tx(c, "Shop now  →", fxp(.82), fyp(.785) + 20, `700 13px ${SANS}`, "#1e1033", "center");
+  }
+  scene("gazeStage", 760, 470, CYC, 12.2, (c, t, T) => {
+    const u = Math.min(WATCH, Math.max(0, t - WATCH0)), watching = t >= WATCH0;
+    c.save(); rr(c, F.x, F.y, F.w, F.h, 10); c.clip(); adFrame(c, T);
+    if (watching) {  // heatmap from fixations so far
+      c.save(); c.globalCompositeOperation = "lighter";
+      PATHS.forEach((P) => P.forEach((f) => { if (f.s >= u || f.x > 1) return; const wgt = Math.min(u - f.s, f.d) / .6, px = fxp(f.x), py = fyp(f.y);
+        const g = c.createRadialGradient(px, py, 0, px, py, 44); g.addColorStop(0, `rgba(255,170,60,${.34 * wgt})`); g.addColorStop(.45, `rgba(255,80,60,${.16 * wgt})`); g.addColorStop(1, "rgba(255,60,60,0)");
+        c.fillStyle = g; c.beginPath(); c.arc(px, py, 44, 0, Math.PI * 2); c.fill(); }));
+      c.restore();
+      const b = AOI.logo; c.setLineDash([4, 4]); c.strokeStyle = K.l1; c.lineWidth = 1.4; c.strokeRect(fxp(b.x), fyp(b.y), b.w * F.w, b.h * F.h); c.setLineDash([]); c.lineWidth = 1;
+      tx(c, "logo AOI", fxp(b.x), fyp(b.y + b.h) + 13, `700 9.5px ${MONO}`, K.l1);
+      const pa = t < WATCH0 + WATCH + .3 ? 1 : clamp01(1 - (t - WATCH0 - WATCH - .3) * 1.5);
+      if (pa > 0) VIEW.forEach((col, v) => { const g = gazeAt(v, u);
+        if (g.fix) { const r = 6 + 16 * Math.sqrt(clamp01((u - g.fix.s) / .6)); c.strokeStyle = col; c.globalAlpha = .55 * pa; c.lineWidth = 1.5; c.beginPath(); c.arc(fxp(g.x), fyp(g.y), r, 0, Math.PI * 2); c.stroke(); c.lineWidth = 1; }
+        for (let j = 5; j >= 0; j--) { const q = gazeAt(v, Math.max(0, u - j * .03)); c.globalAlpha = pa * (1 - j / 6); c.fillStyle = col; c.beginPath(); c.arc(fxp(q.x), fyp(q.y), j ? 2 : 4.5, 0, Math.PI * 2); c.fill(); }
+        c.globalAlpha = 1; });
+    } else {  // calibration and validation
+      c.fillStyle = "rgba(3,6,12,.82)"; c.fillRect(F.x, F.y, F.w, F.h);
+      const calib = t < 2.4, pts = calib ? [0, 1, 2].flatMap((r) => [0, 1, 2].map((q) => [.1 + .4 * q, .12 + .38 * r])) : [[.25, .25], [.75, .25], [.5, .5], [.25, .75], [.75, .75]];
+      const dt = calib ? .24 : .2, t1 = calib ? t : t - 2.4, cur = Math.floor(t1 / dt);
+      pts.forEach(([px, py], k) => { const X = fxp(px), Y = fyp(py);
+        if (k < cur) { c.fillStyle = calib ? "rgba(103,232,249,.55)" : "rgba(74,222,128,.6)"; c.beginPath(); c.arc(X, Y, 3, 0, Math.PI * 2); c.fill(); }
+        else if (k === cur) { const ph = (t1 % dt) / dt; c.strokeStyle = calib ? K.accent : K.l4; c.lineWidth = 2; c.beginPath(); c.arc(X, Y, 16 - 11 * ph, 0, Math.PI * 2); c.stroke(); c.lineWidth = 1;
+          c.fillStyle = "#fff"; c.beginPath(); c.arc(X, Y, 3.5, 0, Math.PI * 2); c.fill(); }
+        else { c.fillStyle = "rgba(255,255,255,.12)"; c.beginPath(); c.arc(X, Y, 3, 0, Math.PI * 2); c.fill(); } });
+      tx(c, calib ? "CALIBRATION · look at each dot" : "VALIDATION · 5 dots", F.x + F.w / 2, F.y + F.h - 18, `700 11px ${MONO}`, calib ? K.accent : K.l4, "center");
+      if (t > 3.0) { const a = clamp01((t - 3.0) * 4); c.globalAlpha = a; c.fillStyle = "rgba(74,222,128,.16)"; rr(c, F.x + F.w / 2 - 112, F.y + F.h / 2 - 18, 224, 36, 10); c.fill();
+        tx(c, "error 6.2% of the frame · good", F.x + F.w / 2, F.y + F.h / 2 + 5, `700 12px ${MONO}`, K.l4, "center"); c.globalAlpha = 1; }
+      c.fillStyle = "rgba(4,8,16,.7)"; rr(c, F.x + 10, F.y + 10, 268, 22, 6); c.fill();
+      tx(c, "● camera image stays in the browser", F.x + 18, F.y + 25, `600 10px ${MONO}`, K.l4);
+    }
+    c.restore(); c.strokeStyle = "rgba(255,255,255,.12)"; rr(c, F.x, F.y, F.w, F.h, 10); c.stroke();
+    // live results
+    const RX = 576, RW = 168; panel(c, RX, 16, RW, 306, "LIVE RESULTS", "L4", K.l4);
+    let n = 0, on = 0, lg = 0; for (let s = 0; s < u; s += .05) VIEW.forEach((_, v) => { const g = gazeAt(v, s); n++; if (g.x >= 0 && g.x <= 1 && g.y >= 0 && g.y <= 1) on++; if (inBox(g, AOI.logo)) lg++; });
+    const onShare = n ? on / n : 0, dwell = n ? lg / n : 0, chance = .07, lift = dwell / chance;
+    const row = (label, val, y, col = K.ink, sub = "") => { tx(c, label, RX + 14, y, `600 9px ${MONO}`, K.ink3); tx(c, val, RX + 14, y + 22, `800 20px ${SANS}`, col); if (sub) tx(c, sub, RX + 14, y + 36, `500 9.5px ${MONO}`, K.ink3); };
+    if (!watching) { row("VIEWERS", "5", 58); tx(c, "waiting for", RX + 14, 120, `500 11px ${SANS}`, K.ink3); tx(c, "calibration…", RX + 14, 136, `500 11px ${SANS}`, K.ink3); }
+    else {
+      row("VIEWERS", "5", 58, K.ink, "4 good · 1 usable");
+      row("GAZE ON THE AD", `${Math.round(onShare * 100)}%`, 110);
+      row("LOGO DWELL", `${(dwell * 100).toFixed(0)}%`, 160, K.l1, `chance ${Math.round(chance * 100)}%, time-shifted`);
+      const bx = RX + 14, bw = RW - 28, by = 204; c.fillStyle = "rgba(255,255,255,.07)"; c.fillRect(bx, by, bw, 6);
+      c.fillStyle = K.l1; c.fillRect(bx, by, bw * Math.min(1, dwell / .3), 6); c.fillStyle = K.ink; c.fillRect(bx + bw * chance / .3, by - 3, 1.5, 12);
+      tx(c, "LIFT", RX + 14, 228, `600 9px ${MONO}`, K.ink3); tx(c, u > .6 ? `${lift.toFixed(1)}×` : "–", RX + 14, 253, `800 24px ${SANS}`, K.l4);
+      const ra = clamp01((t - WATCH0 - WATCH) * 2);
+      if (ra > 0) { c.globalAlpha = ra; tx(c, "TESTED · L3", RX + 14, 272, `600 9px ${MONO}`, K.ink3); tx(c, "saliency NSS 1.4 · centre 0.9", RX + 14, 286, `600 9px ${MONO}`, K.l3); tx(c, "surprise ↔ gaze r = 0.38", RX + 14, 299, `600 9px ${MONO}`, K.l3); c.globalAlpha = 1; }
+    }
+    tx(c, "illustrative numbers", RX + RW - 12, 316, `500 8.5px ${MONO}`, K.ink3, "right");
+    // per-viewer logo lanes
+    const LX = 16 + 92, LW = 744 - LX, ly = 340;
+    c.fillStyle = K.panel; rr(c, 16, ly - 8, 728, 130, 10); c.fill(); c.strokeStyle = K.line; c.stroke();
+    tx(c, "logo on screen", LX - 10, ly + 12, `500 9.5px ${MONO}`, K.ink3, "right");
+    c.fillStyle = watching ? "rgba(94,234,212,.35)" : "rgba(255,255,255,.05)"; rr(c, LX, ly + 4, LW - 12, 9, 3); c.fill();
+    VIEW.forEach((col, v) => { const yy = ly + 24 + v * 16; tx(c, `viewer ${v + 1}`, LX - 10, yy + 8, `500 9.5px ${MONO}`, K.ink3, "right");
+      c.fillStyle = "rgba(255,255,255,.04)"; rr(c, LX, yy, LW - 12, 9, 3); c.fill();
+      if (watching) { c.fillStyle = col; for (let s = 0; s < u; s += .05) if (inBox(gazeAt(v, s), AOI.logo)) c.fillRect(LX + s / WATCH * (LW - 12), yy, (LW - 12) * .05 / WATCH + .6, 9); } });
+    if (watching) { const px = LX + u / WATCH * (LW - 12); c.fillStyle = "rgba(255,255,255,.85)"; c.fillRect(px - .7, ly, 1.4, 106); }
+    tx(c, "gaze on the logo, per viewer", LX, ly + 116, `500 9px ${MONO}`, K.ink3);
+    [3.5, 7].forEach((s) => tx(c, `${s}s`, LX + s / WATCH * (LW - 12), ly + 116, `500 9px ${MONO}`, K.ink3, s === 7 ? "right" : "center"));
+  });
 })();
 
 /* verbs: Observe → … → Optimize, highlighted in turn */
