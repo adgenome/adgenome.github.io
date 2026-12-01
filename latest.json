@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.2.0/AdGenome-v0.2.0.dmg",
+  "sha256": "e31033e3b25938bc9e631350ff8ba05352e3738e1964155a9511c9d3be6c7282",
+  "size": 116047179,
+  "published": "2026-12-01",
+  "notes": "New in 0.2.0:\n- Settings \u2192 Updates: AdGenome checks this website for new versions and asks before updating.\n- Downloads are verified (checksum, app identity, signature); your data and settings are kept.\n- Versioned downloads: AdGenome-v<version>.dmg."
+}

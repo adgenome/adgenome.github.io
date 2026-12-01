@@ -544,7 +544,7 @@ tailscale funnel <span class="nu">8766</span></pre></div>
         <ol class="steps">
           <li><b>Open the DMG</b> and drag AdGenome to Applications.</li>
           <li><b>First launch:</b> the app isn't signed with an Apple Developer ID, so macOS blocks it once. Go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. On macOS 13–14 you can also right-click the app and choose <b>Open</b>.</li>
-          <li><b>Look for AG in the menu bar.</b> The Studio opens in your browser. Add your Gemini key in <b>Settings → AI and models</b> (stored in your Keychain).</li>
+          <li><b>Look for AG in the menu bar.</b> The Studio opens in your browser. Add your Gemini key in <b>Settings → AI and models</b> (stored in your Keychain). New versions appear in <b>Settings → Updates</b>, and AdGenome asks before updating itself.</li>
           <li><b>Optional: add the AI models.</b> The download is the core app only. Open <b>Settings → Add-ons</b> and click <b>Install</b> next to each model you want, then restart AdGenome. Model weights download automatically the first time a model runs and stay on your Mac.</li>
         </ol>
         <table class="addons">
@@ -567,7 +567,7 @@ tailscale funnel <span class="nu">8766</span></pre></div>
         <div><b>API key</b><span>Stored in your macOS Keychain. Never shown again, never written to logs, never sent to AdGenome.</span></div>
         <div><b>Your ads and results</b><span>Videos, analyses, settings and the audit log live in <code>~/Library/Application Support/AdGenome</code>.</span></div>
         <div><b>Gemini, only if you use it</b><span>Gemini features call Google's Gemini API directly from your Mac with your own key, sending only what that analysis needs (frames, transcript). Switch off <b>Use Gemini</b> and nothing leaves your Mac.</span></div>
-        <div><b>Downloads, only when you ask</b><span>Installing an add-on fetches packages and model weights. Turn off <b>Allow downloads</b> to keep the app fully offline.</span></div>
+        <div><b>Downloads, only when you ask</b><span>Installing an add-on fetches packages and model weights. The update check reads one small file from this website and sends nothing. Turn off <b>Allow downloads</b> to keep the app fully offline.</span></div>
       </div>
     </div>
   </div>
@@ -723,15 +723,21 @@ docker compose --profile scale up --build --scale worker=2`],
 uv run adgenome eval --demo                 # evaluation harness on the synthetic ad`],
 ]);
 
-/* download: one place to change when a new release ships */
-const DL = { version: "0.1.0", meta: "Apple silicon · macOS 13 or later · 110 MB",
-  base: "https://github.com/adgenome/adgenome.github.io/releases",
-  sha: "04b226330160a9506b87bed20b57d696d0690079b5be251acf842477866a341a" };
-document.querySelectorAll("[data-dl]").forEach((el) => { const k = el.dataset.dl;
-  if (k === "url") el.href = `${DL.base}/latest/download/AdGenome-macOS.dmg`;
-  else if (k === "releases") el.href = DL.base;
-  else if (k === "notice") el.href = `${DL.base}/latest/download/NOTICE-third-party.txt`;
-  else el.textContent = DL[k]; });
+/* download: latest.json is the single source (the app's update check reads the same file); these are fallbacks */
+const DL = { version: "0.2.0", size: 116047179, sha: "e31033e3b25938bc9e631350ff8ba05352e3738e1964155a9511c9d3be6c7282",
+  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.2.0/AdGenome-v0.2.0.dmg" };
+function showDL() {
+  DL.meta = `Apple silicon · macOS 13 or later · ${Math.round(DL.size / 1e6)} MB`;
+  document.querySelectorAll("[data-dl]").forEach((el) => { const k = el.dataset.dl;
+    if (k === "url") el.href = DL.url;
+    else if (k === "notice") el.href = DL.url.replace(/[^/]+$/, "NOTICE-third-party.txt");
+    else if (k in DL) el.textContent = DL[k]; });
+}
+showDL();
+fetch("latest.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((m) => {
+  if (m && /^\d+(\.\d+)*$/.test(m.version) && /^https:\/\/github\.com\/adgenome\//.test(m.url) && /^[0-9a-f]{64}$/.test(m.sha256)) {
+    Object.assign(DL, { version: m.version, url: m.url, sha: m.sha256, size: m.size || DL.size }); showDL(); }
+}).catch(() => {});
 document.querySelectorAll("[data-copy-text]").forEach((b) => b.onclick = async () => {
   try { await navigator.clipboard.writeText(DL[b.dataset.copyText]); b.textContent = "Copied"; } catch (e) { b.textContent = "Select & copy"; }
   setTimeout(() => b.textContent = "Copy", 1600); });
