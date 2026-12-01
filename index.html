@@ -276,6 +276,16 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 .steps b{color:var(--ink)}
 .muted{color:var(--ink2);font-size:14.5px;margin:10px 0 18px}
 .muted.small{font-size:13px;margin:14px 0 0}
+.privacy{margin-top:18px;border-color:color-mix(in srgb,var(--l4) 35%,var(--line))}
+.pv-head{display:flex;gap:16px;align-items:center}
+.pv-head p{color:var(--ink2);font-size:14.5px;margin-top:4px}
+.pv-ic{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--l4);background:color-mix(in srgb,var(--l4) 14%,transparent);border:1px solid color-mix(in srgb,var(--l4) 40%,var(--line))}
+.pv-ic svg{width:22px;height:22px}
+.pv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:20px}
+@media (max-width:900px){.pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pv-grid{grid-template-columns:minmax(0,1fr)}}
+.pv-grid>div>b{display:block;font-size:14px;margin-bottom:4px}
+.pv-grid span{color:var(--ink2);font-size:13.5px}
 .inc{font-size:15px;margin-top:24px}
 .inc-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;font-size:14px;color:var(--ink2)}
 .inc-list li{position:relative;padding-left:22px}
@@ -546,6 +556,18 @@ tailscale funnel <span class="nu">8766</span></pre></div>
           </tbody>
         </table>
         <p class="muted small">Add-ons need an internet connection and <b>Settings → Privacy → Allow downloads</b> switched on. Everything is stored in <code>~/Library/Application Support/AdGenome</code>. Gemini needs no download, only your API key. About 3 GB for all three; the app works without them and says which analyses need which add-on.</p>
+      </div>
+    </div>
+    <div class="card privacy reveal">
+      <div class="pv-head">
+        <div class="pv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><h3>Your key and your data stay on your Mac</h3><p>AdGenome has no server, no account and no tracking. Nothing is ever sent to us.</p></div>
+      </div>
+      <div class="pv-grid">
+        <div><b>API key</b><span>Stored in your macOS Keychain. Never shown again, never written to logs, never sent to AdGenome.</span></div>
+        <div><b>Your ads and results</b><span>Videos, analyses, settings and the audit log live in <code>~/Library/Application Support/AdGenome</code>.</span></div>
+        <div><b>Gemini, only if you use it</b><span>Gemini features call Google's Gemini API directly from your Mac with your own key, sending only what that analysis needs (frames, transcript). Switch off <b>Use Gemini</b> and nothing leaves your Mac.</span></div>
+        <div><b>Downloads, only when you ask</b><span>Installing an add-on fetches packages and model weights. Turn off <b>Allow downloads</b> to keep the app fully offline.</span></div>
       </div>
     </div>
   </div>
