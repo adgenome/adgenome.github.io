@@ -535,7 +535,7 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
     </div>
     <ol class="flow reveal">
       <li><b>Approach and idea</b><span>Completely new (the default), inspired by the brand, or following its learned standard. Gemini proposes distinct concepts, or you type your own idea.</span></li>
-      <li><b>Brief</b><span>The studio asks only what it can't work out itself: logo, product, audience, platform, key message, approved claims, CTA, tone, voice and music.</span></li>
+      <li><b>Brief</b><span>The studio asks only what it can't work out itself: logo, product and its views (front, back, open pack…), audience, platform, key message, approved claims, CTA, tone, voice and music. Attach decks, PDFs, Word or HTML as context.</span></li>
       <li><b>Script and compiler</b><span>The director agent writes the scenes. The compiler rejects unapproved claim wording, voice-over that can't fit, unreadable supers and a missing CTA before anything is billed.</span></li>
       <li><b>Production</b><span>Gemini Omni Flash video or Imagen stills, a Gemini TTS voice-over, and generated or brand music. The real logo is overlaid from your library and never generated.</span></li>
       <li><b>Check</b><span>The new ad is tagged generated and synthetic, analysed, and compared with the script's prediction and the brand standard.</span></li>
@@ -795,9 +795,9 @@ GROUP BY creative.opening_hook;`],
 ]);
 
 /* download: latest.json is the single source (the app's update check reads the same file); these are fallbacks */
-const DL = { version: "0.3.4", size: 116799832, sha: "88b7c6d11d17adc671254619dd51dd86df0c900811aa40dde948f7bf81fcb0b6",
-  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.4/AdGenome-v0.3.4.dmg",
-  fullurl: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.4/AdGenome-v0.3.4-full.dmg", fullsha: "9c6a8c8236f7da9dfcb157dc059db28358e087500c417293a5042161733dbb28", fullsize: 606227037 };
+const DL = { version: "0.3.5", size: 117654898, sha: "c8ae38a37e478c584f6be5d9a20168c5c214d795d1fff4f1be98bfd399f2a392",
+  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.5/AdGenome-v0.3.5.dmg",
+  fullurl: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.5/AdGenome-v0.3.5-full.dmg", fullsha: "ab26ac6985d815c115f67d737399128d62e2d82c534ad259f2fb75b752b44d74", fullsize: 601606334 };
 function showDL() {
   DL.meta = `Apple silicon · macOS 13 or later · ${Math.round(DL.size / 1e6)} MB`;
   if (DL.fullurl) { DL.fullmeta = `· ${(DL.fullsize / 1e9).toFixed(1)} GB · macOS 14 or later`; document.querySelectorAll("[data-full]").forEach((el) => { el.hidden = false; }); }
