@@ -337,6 +337,13 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 .doc details[open] summary::after{content:" −"}
 .doc ul{margin:10px 0 0;padding-left:18px;font-size:13px;line-height:1.55}
 .doc li{margin:4px 0}
+
+/* full edition */
+[data-full][hidden]{display:none!important}
+.fulled{margin-top:10px}
+.fulled .btn.big{margin-top:0;border-color:color-mix(in srgb,var(--accent2) 55%,var(--line));background:color-mix(in srgb,var(--accent2) 14%,var(--panel))}
+.fsize{font-weight:500;color:var(--ink2)}
+.fnote{margin:8px 2px 0;font-size:12.5px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -618,8 +625,13 @@ tailscale funnel <span class="nu">8766</span></pre></div>
           <div><h3>AdGenome <span class="ver" data-dl="version">0.1.0</span></h3><p class="meta"><span data-dl="meta">Apple silicon · macOS 13 or later · 110 MB</span></p></div>
         </div>
         <a class="btn primary big" data-dl="url" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Download for macOS</a>
-        <div class="dllinks"><a data-dl="notice" href="#">Third-party licences</a> · <a href="https://github.com/adgenome/adgenome.github.io/releases" rel="noopener">Previous versions (0.3.1, 0.3.0, 0.2.0, 0.1.0)</a></div>
+        <div class="fulled" data-full hidden>
+          <a class="btn big" data-dl="fullurl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Download the Full edition <span class="fsize" data-dl="fullmeta"></span></a>
+          <p class="small muted fnote">The same app with V-JEPA 2, speech recognition and OCR built in: nothing to install from Settings. Model weights (about 1.3 GB for V-JEPA 2, 500 MB for speech) still download the first time each model runs.</p>
+        </div>
+        <div class="dllinks"><a data-dl="notice" href="#">Third-party licences</a> · <a href="https://github.com/adgenome/adgenome.github.io/releases" rel="noopener">Previous versions</a></div>
         <div class="sha"><span>SHA-256</span><code data-dl="sha">04b226330160a9506b87bed20b57d696d0690079b5be251acf842477866a341a</code><button class="copy" data-copy-text="sha" aria-label="Copy SHA-256">Copy</button></div>
+        <div class="sha" data-full hidden><span>FULL</span><code data-dl="fullsha"></code><button class="copy" data-copy-text="fullsha" aria-label="Copy the Full edition SHA-256">Copy</button></div>
         <h3 class="inc">Included in the download</h3>
         <ul class="inc-list">
           <li>The Studio, the API and the job queue</li>
@@ -634,8 +646,8 @@ tailscale funnel <span class="nu">8766</span></pre></div>
         <ol class="steps">
           <li><b>Open the DMG</b> and drag AdGenome to Applications.</li>
           <li><b>First launch:</b> the app isn't signed with an Apple Developer ID, so macOS blocks it once. Go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. On macOS 13–14 you can also right-click the app and choose <b>Open</b>.</li>
-          <li><b>Look for AG in the menu bar.</b> The Studio opens in your browser. Add your Gemini key in <b>Settings → AI and models</b> (stored in your Keychain). New versions appear in <b>Settings → Updates</b>, and AdGenome asks before updating itself.</li>
-          <li><b>Optional: add the AI models.</b> The download is the core app only. Open <b>Settings → Add-ons</b> and click <b>Install</b> next to each model you want, then restart AdGenome. Model weights download automatically the first time a model runs and stay on your Mac.</li>
+          <li><b>AdGenome opens in its own window.</b> Add your Gemini key in <b>Settings → AI and models</b> (stored in your Keychain). New versions appear in <b>Settings → Updates</b>, and AdGenome asks before updating itself.</li>
+          <li><b>Optional: add the AI models</b> (the Full edition already has them). The standard download is the core app only. Open <b>Settings → Add-ons</b> and click <b>Install</b> next to each model you want, then restart AdGenome. Model weights download automatically the first time a model runs and stay on your Mac.</li>
         </ol>
         <table class="addons">
           <thead><tr><th>Add-on</th><th>Install</th><th>Weights, first use</th></tr></thead>
@@ -783,19 +795,24 @@ GROUP BY creative.opening_hook;`],
 ]);
 
 /* download: latest.json is the single source (the app's update check reads the same file); these are fallbacks */
-const DL = { version: "0.3.2", size: 115439459, sha: "5119e7f51a94379213e925d8c0a2b9fa0570fd405d2f6e0358a73434a7149c8a",
-  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.2/AdGenome-v0.3.2.dmg" };
+const DL = { version: "0.3.4", size: 116799832, sha: "88b7c6d11d17adc671254619dd51dd86df0c900811aa40dde948f7bf81fcb0b6",
+  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.4/AdGenome-v0.3.4.dmg",
+  fullurl: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.4/AdGenome-v0.3.4-full.dmg", fullsha: "9c6a8c8236f7da9dfcb157dc059db28358e087500c417293a5042161733dbb28", fullsize: 606227037 };
 function showDL() {
   DL.meta = `Apple silicon · macOS 13 or later · ${Math.round(DL.size / 1e6)} MB`;
+  if (DL.fullurl) { DL.fullmeta = `· ${(DL.fullsize / 1e9).toFixed(1)} GB · macOS 14 or later`; document.querySelectorAll("[data-full]").forEach((el) => { el.hidden = false; }); }
   document.querySelectorAll("[data-dl]").forEach((el) => { const k = el.dataset.dl;
-    if (k === "url") el.href = DL.url;
+    if (k === "url" || k === "fullurl") { if (DL[k]) el.href = DL[k]; }
     else if (k === "notice") el.href = DL.url.replace(/[^/]+$/, "NOTICE-third-party.txt");
     else if (k in DL) el.textContent = DL[k]; });
 }
 showDL();
 fetch("latest.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((m) => {
   if (m && /^\d+(\.\d+)*$/.test(m.version) && /^https:\/\/github\.com\/adgenome\//.test(m.url) && /^[0-9a-f]{64}$/.test(m.sha256)) {
-    Object.assign(DL, { version: m.version, url: m.url, sha: m.sha256, size: m.size || DL.size }); showDL(); }
+    Object.assign(DL, { version: m.version, url: m.url, sha: m.sha256, size: m.size || DL.size });
+    const f = m.full;
+    if (f && /^https:\/\/github\.com\/adgenome\//.test(f.url) && /^[0-9a-f]{64}$/.test(f.sha256)) Object.assign(DL, { fullurl: f.url, fullsha: f.sha256, fullsize: f.size || 0 });
+    showDL(); }
 }).catch(() => {});
 document.querySelectorAll("[data-copy-text]").forEach((b) => b.onclick = async () => {
   try { await navigator.clipboard.writeText(DL[b.dataset.copyText]); b.textContent = "Copied"; } catch (e) { b.textContent = "Select & copy"; }

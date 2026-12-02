@@ -1,8 +1,13 @@
 {
-  "version": "0.3.2",
-  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.2/AdGenome-v0.3.2.dmg",
-  "sha256": "5119e7f51a94379213e925d8c0a2b9fa0570fd405d2f6e0358a73434a7149c8a",
-  "size": 115439459,
-  "published": "2026-12-01",
-  "notes": "New in 0.3.2:\n- Choose where videos are stored (Settings → Storage), e.g. an external drive.\n- If the folder is unavailable, new videos are refused instead of being saved elsewhere.\n- Move videos here: existing videos are copied, verified and moved safely.\n- Changing the folder never re-generates clips."
+  "version": "0.3.4",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.4/AdGenome-v0.3.4.dmg",
+  "sha256": "88b7c6d11d17adc671254619dd51dd86df0c900811aa40dde948f7bf81fcb0b6",
+  "size": 116799832,
+  "published": "2026-12-02",
+  "notes": "New in 0.3.4:\n- Add-on installs (V-JEPA 2, speech, OCR) now work in the Mac app and show their progress in Settings.\n- Full edition: V-JEPA 2, speech and OCR built in (macOS 14 or later). Full installs update to Full.\n- Clearer messages for installs and updates.",
+  "full": {
+    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.4/AdGenome-v0.3.4-full.dmg",
+    "sha256": "9c6a8c8236f7da9dfcb157dc059db28358e087500c417293a5042161733dbb28",
+    "size": 606227037
+  }
 }
