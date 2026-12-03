@@ -1,13 +1,13 @@
 {
-  "version": "0.3.6",
-  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.6/AdGenome-v0.3.6.dmg",
-  "sha256": "3dab05c7f63ed86c6080821c3a7cdea77f316cd1e279945136bbd919f59e845f",
-  "size": 117259058,
-  "published": "2026-12-02",
-  "notes": "New in 0.3.6:\n- Scene-by-scene editor with AI, a timeline, gaps with one-click fixes and Stitch with AI.\n- Smooth transitions by default, new openings and animated end cards with the pack shot.\n- Voice-over with no text on screen.\n- Edit a finished ad frame by frame: select objects, say what to change, and only that scene is regenerated.",
+  "version": "0.3.7",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.7/AdGenome-v0.3.7.dmg",
+  "sha256": "16585538d8301bde93ed468bdc41c4b1fad362822bdcf8ac476e331d1afbddf6",
+  "size": 117710228,
+  "published": "2026-12-03",
+  "notes": "New in 0.3.7:\n- End-card designer with a free live preview, and a brand kit (colours, fonts, sound logo, templates).\n- Free rough cut before anything is billed.\n- Cut-downs (15/10/6 s) and reframes (9:16, 1:1, 4:5) that reuse your clips.\n- Music upload, levels and ducking; drag scenes on the timeline.\n- Cost tracker: spend today, this month and till date (Settings \u2192 Costs).",
   "full": {
-    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.6/AdGenome-v0.3.6-full.dmg",
-    "sha256": "f65b5cac7fea69d4aec2a7f51dbf61374194195111bedeaeafd65c5a297a7110",
-    "size": 593592889
+    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.7/AdGenome-v0.3.7-full.dmg",
+    "sha256": "f2c5033c7e65e768665271c6d07a87501c3adc04c3744919fc8322c7e452dc05",
+    "size": 601057550
   }
 }
