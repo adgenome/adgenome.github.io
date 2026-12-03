@@ -1,13 +1,13 @@
 {
-  "version": "0.3.5",
-  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.5/AdGenome-v0.3.5.dmg",
-  "sha256": "c8ae38a37e478c584f6be5d9a20168c5c214d795d1fff4f1be98bfd399f2a392",
-  "size": 117654898,
+  "version": "0.3.6",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.6/AdGenome-v0.3.6.dmg",
+  "sha256": "3dab05c7f63ed86c6080821c3a7cdea77f316cd1e279945136bbd919f59e845f",
+  "size": 117259058,
   "published": "2026-12-02",
-  "notes": "New in 0.3.5:\n- Multiple product views: name each angle of the pack (front, back, open pack\u2026); the director picks views per scene and up to three go to the video model.\n- Context documents: attach PDF, PowerPoint (.pptx), Word, HTML or text as background for ideas and scripts, read on your Mac.",
+  "notes": "New in 0.3.6:\n- Scene-by-scene editor with AI, a timeline, gaps with one-click fixes and Stitch with AI.\n- Smooth transitions by default, new openings and animated end cards with the pack shot.\n- Voice-over with no text on screen.\n- Edit a finished ad frame by frame: select objects, say what to change, and only that scene is regenerated.",
   "full": {
-    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.5/AdGenome-v0.3.5-full.dmg",
-    "sha256": "ab26ac6985d815c115f67d737399128d62e2d82c534ad259f2fb75b752b44d74",
-    "size": 601606334
+    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.6/AdGenome-v0.3.6-full.dmg",
+    "sha256": "f65b5cac7fea69d4aec2a7f51dbf61374194195111bedeaeafd65c5a297a7110",
+    "size": 593592889
   }
 }

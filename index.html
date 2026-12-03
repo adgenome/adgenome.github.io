@@ -296,7 +296,7 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 .canvas-card canvas{display:block;width:100%}
 #genStage{aspect-ratio:760/520}
 #gazeStage{aspect-ratio:760/470}
-.flow{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:f}
 .flow li{counter-increment:f;position:relative;padding:18px 16px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .flow li::before{content:counter(f);position:absolute;top:-11px;left:14px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--mono);color:var(--bg);background:linear-gradient(135deg,var(--accent),var(--accent2))}
 .flow b{display:block;font-size:14.5px;margin-bottom:6px}
@@ -537,11 +537,16 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
       <li><b>Approach and idea</b><span>Completely new (the default), inspired by the brand, or following its learned standard. Gemini proposes distinct concepts, or you type your own idea.</span></li>
       <li><b>Brief</b><span>The studio asks only what it can't work out itself: logo, product and its views (front, back, open pack…), audience, platform, key message, approved claims, CTA, tone, voice and music. Attach decks, PDFs, Word or HTML as context.</span></li>
       <li><b>Script and compiler</b><span>The director agent writes the scenes. The compiler rejects unapproved claim wording, voice-over that can't fit, unreadable supers and a missing CTA before anything is billed.</span></li>
+      <li><b>Scene editor</b><span>Edit each scene on its own, by hand or with AI, and lock the finished ones. A timeline shows where the logo, text, product views, voice and people land; gaps come with one-click fixes, and Stitch with AI reviews joins, pace and story. Cuts blend smoothly by default.</span></li>
       <li><b>Production</b><span>Gemini Omni Flash video or Imagen stills, a Gemini TTS voice-over, and generated or brand music. The real logo is overlaid from your library and never generated.</span></li>
       <li><b>Check</b><span>The new ad is tagged generated and synthetic, analysed, and compared with the script's prediction and the brand standard.</span></li>
+      <li><b>Edit a frame</b><span>Pause the finished ad, select objects (found by Gemini or drawn by hand) and say what to change. The frame is edited and only that scene is regenerated; every other clip is reused.</span></li>
     </ol>
     <div class="grid g3" style="margin-top:18px">
       <div class="card mini reveal"><h3>A brand standard, if you want one</h3><p>Learned from the brand's own ads, never from generated ones. Each rule shows its basis ("5 of 6 ads"), strength and evidence level, and a brand manager approves it.</p></div>
+      <div class="card mini reveal"><h3>Openings and endings that land</h3><p>Fade up, flash, focus pull, reveal zoom, an opening title or a logo reveal. An animated end card over the brand colour, a lit gradient or the last shot, with the real pack shot beside the logo.</p></div>
+      <div class="card mini reveal"><h3>Voice-only, if you like</h3><p>All text, end card only, or no words on screen at all: the voice-over then carries the key message and the call to action. Switch any time without regenerating footage.</p></div>
+      <div class="card mini reveal"><h3>Smooth by default</h3><p>Plain cuts become soft blends (soft, smooth or cinematic), with smooth slides, push, reveal, iris and more. A deliberate hard cut stays sharp, and voice-over keeps its timing.</p></div>
       <div class="card mini reveal"><h3>Spending under control</h3><p>Every production shows a cost estimate and needs confirmation. A daily budget, an owner-or-admin-only switch and the admin PIN apply, and refusals are audited.</p></div>
       <div class="card mini reveal"><h3>Honest labels</h3><p>Conformance to the standard is not effectiveness. Generated ads carry a provenance record of models, prompts and seeds, and never feed a standard.</p></div>
     </div>
@@ -795,9 +800,9 @@ GROUP BY creative.opening_hook;`],
 ]);
 
 /* download: latest.json is the single source (the app's update check reads the same file); these are fallbacks */
-const DL = { version: "0.3.5", size: 117654898, sha: "c8ae38a37e478c584f6be5d9a20168c5c214d795d1fff4f1be98bfd399f2a392",
-  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.5/AdGenome-v0.3.5.dmg",
-  fullurl: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.5/AdGenome-v0.3.5-full.dmg", fullsha: "ab26ac6985d815c115f67d737399128d62e2d82c534ad259f2fb75b752b44d74", fullsize: 601606334 };
+const DL = { version: "0.3.6", size: 117259058, sha: "3dab05c7f63ed86c6080821c3a7cdea77f316cd1e279945136bbd919f59e845f",
+  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.6/AdGenome-v0.3.6.dmg",
+  fullurl: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.6/AdGenome-v0.3.6-full.dmg", fullsha: "f65b5cac7fea69d4aec2a7f51dbf61374194195111bedeaeafd65c5a297a7110", fullsize: 593592889 };
 function showDL() {
   DL.meta = `Apple silicon · macOS 13 or later · ${Math.round(DL.size / 1e6)} MB`;
   if (DL.fullurl) { DL.fullmeta = `· ${(DL.fullsize / 1e9).toFixed(1)} GB · macOS 14 or later`; document.querySelectorAll("[data-full]").forEach((el) => { el.hidden = false; }); }
@@ -868,7 +873,7 @@ const GUIDES = [
   ["lab", "Studio, API, CLI and extending", "The ways to use AdGenome: the Studio, the REST API and the command line, plus how to extend it with new detectors and how its accuracy is evaluated.",
     ["Studio views and the 21 tabs per ad", "The action center: every missing input is asked for, never shown as zero", "About 110 API endpoints and a full command line", "Writing a detector, and the evaluation harness"]],
   ["new", "Generative studio and brand standards", "Generate a brand-new ad from a brief: completely original, inspired by the brand, or held to a standard learned from the brand's own ads.",
-    ["Learning a brand standard, with each rule's basis, strength and approval", "The brief, original concepts, and a script compiler that rejects unapproved claims", "Production with video, stills, voice-over and the real logo overlaid", "Checking the result against the prediction and the standard, with provenance"]],
+    ["Learning a brand standard, with each rule's basis, strength and approval", "The brief, original concepts, and a script compiler that rejects unapproved claims", "Production with video, stills, voice-over and the real logo overlaid", "The scene editor: per-scene AI, timeline, gaps, stitching and smooth cuts", "Openings, animated endings and voice-only ads", "Editing a finished ad frame by frame", "Checking the result against the prediction and the standard, with provenance"]],
   ["new", "Attention study", "Measured gaze (L4) for an ad, from an opt-in webcam study or an eye-tracker export, used to test the saliency and surprise predictions.",
     ["Consent, and a camera image that never leaves the browser", "Calibration, validation and a quality gate per session", "Fixations, gaze on the ad, and logo dwell against chance", "Testing saliency and V-JEPA surprise without promoting them"]],
   ["new", "Mac app, settings and devices", "The Mac app and its governance: settings that are enforced, keys in the Keychain, budgets, an admin PIN and an audit log, plus paired iPhones and iPads.",
