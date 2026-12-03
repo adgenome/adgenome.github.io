@@ -545,6 +545,7 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
     <div class="grid g3" style="margin-top:18px">
       <div class="card mini reveal"><h3>A brand standard, if you want one</h3><p>Learned from the brand's own ads, never from generated ones. Each rule shows its basis ("5 of 6 ads"), strength and evidence level, and a brand manager approves it.</p></div>
       <div class="card mini reveal"><h3>Design the end card</h3><p>Layouts, backgrounds, logo, headline, button, offer badge, small print, QR code and the real pack shot: size, colour, font and animation for each, dragged into place, with a free live preview.</p></div>
+      <div class="card mini reveal"><h3>A memory for every brand</h3><p>Brand knowledge (positioning, tone, approved claims, learnings) feeds every idea and script. Brief presets, notes and decisions, and an asset library for music, footage, documents and disclaimers. Results stay until you run them again.</p></div>
       <div class="card mini reveal"><h3>A brand kit</h3><p>Colours, your own fonts, background images, a sound logo, the on-screen text style and end-card templates, set once and used in every ad of the brand.</p></div>
       <div class="card mini reveal"><h3>See it free, then version it</h3><p>A free rough cut before anything is billed. Then cut-downs to 15, 10 or 6 s and reframes to 9:16, 1:1 or 4:5 that reuse the clips you already have.</p></div>
       <div class="card mini reveal"><h3>Voice-only, if you like</h3><p>All text, end card only, or no words on screen at all: the voice-over then carries the key message and the call to action. Switch any time without regenerating footage.</p></div>
@@ -802,9 +803,9 @@ GROUP BY creative.opening_hook;`],
 ]);
 
 /* download: latest.json is the single source (the app's update check reads the same file); these are fallbacks */
-const DL = { version: "0.3.7", size: 117710228, sha: "16585538d8301bde93ed468bdc41c4b1fad362822bdcf8ac476e331d1afbddf6",
-  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.7/AdGenome-v0.3.7.dmg",
-  fullurl: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.7/AdGenome-v0.3.7-full.dmg", fullsha: "f2c5033c7e65e768665271c6d07a87501c3adc04c3744919fc8322c7e452dc05", fullsize: 601057550 };
+const DL = { version: "0.3.8", size: 117780968, sha: "e597b31df921f2949a307026561efdb3cb1d9ae50a421be4a443961a3a932592",
+  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.8/AdGenome-v0.3.8.dmg",
+  fullurl: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.8/AdGenome-v0.3.8-full.dmg", fullsha: "2e9b85d9b0a019293e3b14f2ba0fc4ea02758575e03f8daeac864562a3afd394", fullsize: 607399728 };
 function showDL() {
   DL.meta = `Apple silicon · macOS 13 or later · ${Math.round(DL.size / 1e6)} MB`;
   if (DL.fullurl) { DL.fullmeta = `· ${(DL.fullsize / 1e9).toFixed(1)} GB · macOS 14 or later`; document.querySelectorAll("[data-full]").forEach((el) => { el.hidden = false; }); }
@@ -875,7 +876,7 @@ const GUIDES = [
   ["lab", "Studio, API, CLI and extending", "The ways to use AdGenome: the Studio, the REST API and the command line, plus how to extend it with new detectors and how its accuracy is evaluated.",
     ["Studio views and the 21 tabs per ad", "The action center: every missing input is asked for, never shown as zero", "About 110 API endpoints and a full command line", "Writing a detector, and the evaluation harness"]],
   ["new", "Generative studio and brand standards", "Generate a brand-new ad from a brief: completely original, inspired by the brand, or held to a standard learned from the brand's own ads.",
-    ["Learning a brand standard, with each rule's basis, strength and approval", "The brief, original concepts, and a script compiler that rejects unapproved claims", "Production with video, stills, voice-over and the real logo overlaid", "The scene editor: per-scene AI, timeline, gaps, stitching and smooth cuts", "Openings, animated endings and voice-only ads", "The end-card designer and the brand kit", "Rough cuts, cut-downs and reframes", "The cost tracker", "Editing a finished ad frame by frame", "Checking the result against the prediction and the standard, with provenance"]],
+    ["Learning a brand standard, with each rule's basis, strength and approval", "The brief, original concepts, and a script compiler that rejects unapproved claims", "Production with video, stills, voice-over and the real logo overlaid", "The scene editor: per-scene AI, timeline, gaps, stitching and smooth cuts", "Openings, animated endings and voice-only ads", "The end-card designer and the brand kit", "Rough cuts, cut-downs and reframes", "The cost tracker", "Brand knowledge, presets, notes, the asset library and stored results", "Editing a finished ad frame by frame", "Checking the result against the prediction and the standard, with provenance"]],
   ["new", "Attention study", "Measured gaze (L4) for an ad, from an opt-in webcam study or an eye-tracker export, used to test the saliency and surprise predictions.",
     ["Consent, and a camera image that never leaves the browser", "Calibration, validation and a quality gate per session", "Fixations, gaze on the ad, and logo dwell against chance", "Testing saliency and V-JEPA surprise without promoting them"]],
   ["new", "Mac app, settings and devices", "The Mac app and its governance: settings that are enforced, keys in the Keychain, budgets, an admin PIN and an audit log, plus paired iPhones and iPads.",
