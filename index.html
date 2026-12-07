@@ -803,9 +803,9 @@ GROUP BY creative.opening_hook;`],
 ]);
 
 /* download: latest.json is the single source (the app's update check reads the same file); these are fallbacks */
-const DL = { version: "0.3.8", size: 117780968, sha: "e597b31df921f2949a307026561efdb3cb1d9ae50a421be4a443961a3a932592",
-  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.8/AdGenome-v0.3.8.dmg",
-  fullurl: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.8/AdGenome-v0.3.8-full.dmg", fullsha: "2e9b85d9b0a019293e3b14f2ba0fc4ea02758575e03f8daeac864562a3afd394", fullsize: 607399728 };
+const DL = { version: "0.3.9", size: 118089349, sha: "4b99609fcd26b96c43805910dedeab8193fb418e1bf14b61d7df863c88187787",
+  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.9/AdGenome-v0.3.9.dmg",
+  fullurl: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.9/AdGenome-v0.3.9-full.dmg", fullsha: "bb7bc93ad3cdf166b6b92dec1752c021b598dead6e292a4a1cc2977731c47b4f", fullsize: 594089919 };
 function showDL() {
   DL.meta = `Apple silicon · macOS 13 or later · ${Math.round(DL.size / 1e6)} MB`;
   if (DL.fullurl) { DL.fullmeta = `· ${(DL.fullsize / 1e9).toFixed(1)} GB · macOS 14 or later`; document.querySelectorAll("[data-full]").forEach((el) => { el.hidden = false; }); }

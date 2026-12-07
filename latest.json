@@ -1,13 +1,13 @@
 {
-  "version": "0.3.8",
-  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.8/AdGenome-v0.3.8.dmg",
-  "sha256": "e597b31df921f2949a307026561efdb3cb1d9ae50a421be4a443961a3a932592",
-  "size": 117780968,
-  "published": "2026-12-03",
-  "notes": "New in 0.3.8:\n- Brand knowledge: positioning, tone, approved claims and learnings feed every idea and script.\n- Brief presets, notes and decisions, and an asset library (music, footage, documents, disclaimers).\n- Results are kept until you run them again.",
+  "version": "0.3.9",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.9/AdGenome-v0.3.9.dmg",
+  "sha256": "4b99609fcd26b96c43805910dedeab8193fb418e1bf14b61d7df863c88187787",
+  "size": 118089349,
+  "published": "2026-12-07",
+  "notes": "New in 0.3.9:\n- Fixed: the analysis timeline shows its tracks again.\n- Fixed: hint text under charts no longer appears in boxes.",
   "full": {
-    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.8/AdGenome-v0.3.8-full.dmg",
-    "sha256": "2e9b85d9b0a019293e3b14f2ba0fc4ea02758575e03f8daeac864562a3afd394",
-    "size": 607399728
+    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.9/AdGenome-v0.3.9-full.dmg",
+    "sha256": "bb7bc93ad3cdf166b6b92dec1752c021b598dead6e292a4a1cc2977731c47b4f",
+    "size": 594089919
   }
 }
