@@ -253,7 +253,6 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 .dlhead{display:flex;gap:16px;align-items:center}
 .appicon{width:64px;height:64px;flex:none;filter:drop-shadow(0 10px 24px rgba(103,232,249,.3))}
 .appicon svg{width:100%;height:100%}
-.ver{font:600 13px var(--mono);color:var(--accent);margin-left:6px}
 .meta{color:var(--ink3);font-size:14px;margin-top:4px}
 .btn.big{margin-top:22px;width:100%;justify-content:center;padding:16px 20px;font-size:16px;position:relative}
 .btn.big svg{width:20px;height:20px}
@@ -442,12 +441,22 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
   <div class="wrap">
     <div class="eyebrow">AdGenome Studio</div>
     <h2>A lab bench for<br>every advertisement.</h2>
-    <p class="lede">A single self-contained page with no build step and no external requests, updating live. It has 21 tabs per ad (Strategist, Optimise, World model, Sound &amp; sync, Audience, 25 dimensions, Surprise lab, Lineage, Trust and more), plus Library, Landscape, Compare, Lab, Research, Create and Ask &amp; Query.</p>
+    <p class="lede">A single self-contained page with no build step and no external requests, updating live. It opens on Home: what to do next, your recent ads and projects. Each ad opens on a plain-language summary, with a side chat to ask about it; switch to Expert for 21 tabs per ad (Strategist, Optimise, World model, Sound &amp; sync, Audience, 25 dimensions, Surprise lab, Lineage, Trust and more), plus Library, Landscape, Compare, Lab, Research, Create and Ask &amp; Query.</p>
     <div class="shot reveal">
       <div class="bar"><i></i><i></i><i></i><span>127.0.0.1 · AdGenome Studio</span></div>
       <img src="assets/studio.jpg" width="1440" height="1480" loading="lazy" alt="AdGenome Studio showing the synthetic demo ad: Brand Visibility Index 37.4, detector chips, a saliency lens and an event timeline with shots, logo, product, music, silence and onsets.">
     </div>
     <p class="caption">The synthetic demo ad (<code>adgenome demo</code>), analysed offline with the standard profile. Real screenshot.</p>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card mini reveal"><h3>Starts with what to do next</h3><p>Home shows your recent ads and new-ad projects, and a ranked list of next best actions with progress bars: find the brand, add the AI reading, tag ads, finish drafts. One click does the next step.</p></div>
+      <div class="card mini reveal"><h3>Simple first, expert on demand</h3><p>Each ad opens on a summary: four scores, what stands out in plain words, and ideas to test. Five groups instead of 21 tabs. The Expert switch shows every track, formula and lab tool. Ask the side chat anything about the ad.</p></div>
+      <div class="card mini reveal"><h3>Finds the brand by itself</h3><p>No logo files needed. After an analysis, Gemini finds the logo and product, the measuring matcher confirms them on the ad, and a second look rejects anything that is not the brand. Then the brand is measured.</p></div>
+    </div>
+    <div class="shot reveal" style="margin-top:28px">
+      <div class="bar"><i></i><i></i><i></i><span>127.0.0.1 · AdGenome Home</span></div>
+      <img src="assets/home.jpg" width="1440" height="1400" loading="lazy" alt="AdGenome Home: actions to analyse, create or ask; next best actions with progress bars and library readiness; recent ads as cards.">
+    </div>
+    <p class="caption">Home, with the synthetic demo ads. Real screenshot.</p>
   </div>
 </section>
 
@@ -630,14 +639,14 @@ tailscale funnel <span class="nu">8766</span></pre></div>
       <div class="card dlcard reveal">
         <div class="dlhead">
           <div class="appicon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0b1020"/><path d="M18 14c14 10 14 26 28 36M46 14C32 24 32 40 18 50" stroke="#67e8f9" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M24 22h16M22 32h20M24 42h16" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/></svg></div>
-          <div><h3>AdGenome <span class="ver" data-dl="version">0.1.0</span></h3><p class="meta"><span data-dl="meta">Apple silicon · macOS 13 or later · 110 MB</span></p></div>
+          <div><h3>AdGenome</h3><p class="meta"><span data-dl="meta">Apple silicon · macOS 13 or later · 110 MB</span></p></div>
         </div>
         <a class="btn primary big" data-dl="url" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Download for macOS</a>
         <div class="fulled" data-full hidden>
           <a class="btn big" data-dl="fullurl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Download the Full edition <span class="fsize" data-dl="fullmeta"></span></a>
           <p class="small muted fnote">The same app with V-JEPA 2, speech recognition and OCR built in: nothing to install from Settings. Model weights (about 1.3 GB for V-JEPA 2, 500 MB for speech) still download the first time each model runs.</p>
         </div>
-        <div class="dllinks"><a data-dl="notice" href="#">Third-party licences</a> · <a href="https://github.com/adgenome/adgenome.github.io/releases" rel="noopener">Previous versions</a></div>
+        <div class="dllinks"><a data-dl="notice" href="#">Third-party licences</a></div>
         <div class="sha"><span>SHA-256</span><code data-dl="sha">04b226330160a9506b87bed20b57d696d0690079b5be251acf842477866a341a</code><button class="copy" data-copy-text="sha" aria-label="Copy SHA-256">Copy</button></div>
         <div class="sha" data-full hidden><span>FULL</span><code data-dl="fullsha"></code><button class="copy" data-copy-text="fullsha" aria-label="Copy the Full edition SHA-256">Copy</button></div>
         <h3 class="inc">Included in the download</h3>
@@ -803,9 +812,9 @@ GROUP BY creative.opening_hook;`],
 ]);
 
 /* download: latest.json is the single source (the app's update check reads the same file); these are fallbacks */
-const DL = { version: "0.3.9", size: 118089349, sha: "4b99609fcd26b96c43805910dedeab8193fb418e1bf14b61d7df863c88187787",
-  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.9/AdGenome-v0.3.9.dmg",
-  fullurl: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.9/AdGenome-v0.3.9-full.dmg", fullsha: "bb7bc93ad3cdf166b6b92dec1752c021b598dead6e292a4a1cc2977731c47b4f", fullsize: 594089919 };
+const DL = { version: "0.3.10", size: 118011224, sha: "d56e197f70fd34cec4ed1b57d1feed680f54cace530e1a339008a4eb7be89d52",
+  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.10/AdGenome-v0.3.10.dmg",
+  fullurl: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.10/AdGenome-v0.3.10-full.dmg", fullsha: "9f657b2d8c0ca8b1dbc693a6a7bac03bf7f5507810241e8c9a36392b34299e0d", fullsize: 603739877 };
 function showDL() {
   DL.meta = `Apple silicon · macOS 13 or later · ${Math.round(DL.size / 1e6)} MB`;
   if (DL.fullurl) { DL.fullmeta = `· ${(DL.fullsize / 1e9).toFixed(1)} GB · macOS 14 or later`; document.querySelectorAll("[data-full]").forEach((el) => { el.hidden = false; }); }

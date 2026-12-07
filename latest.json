@@ -1,13 +1,13 @@
 {
-  "version": "0.3.9",
-  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.9/AdGenome-v0.3.9.dmg",
-  "sha256": "4b99609fcd26b96c43805910dedeab8193fb418e1bf14b61d7df863c88187787",
-  "size": 118089349,
+  "version": "0.3.10",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.10/AdGenome-v0.3.10.dmg",
+  "sha256": "d56e197f70fd34cec4ed1b57d1feed680f54cace530e1a339008a4eb7be89d52",
+  "size": 118011224,
   "published": "2026-12-07",
-  "notes": "New in 0.3.9:\n- Fixed: the analysis timeline shows its tracks again.\n- Fixed: hint text under charts no longer appears in boxes.",
+  "notes": "New in 0.3.10:\n- Home page with next best actions and progress bars.\n- Simple and Expert views, and a side chat to ask about any ad.\n- Finds the logo and product automatically.",
   "full": {
-    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.9/AdGenome-v0.3.9-full.dmg",
-    "sha256": "bb7bc93ad3cdf166b6b92dec1752c021b598dead6e292a4a1cc2977731c47b4f",
-    "size": 594089919
+    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.10/AdGenome-v0.3.10-full.dmg",
+    "sha256": "9f657b2d8c0ca8b1dbc693a6a7bac03bf7f5507810241e8c9a36392b34299e0d",
+    "size": 603739877
   }
 }
