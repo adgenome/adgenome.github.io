@@ -428,7 +428,7 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 @keyframes hxEq{50%{transform:scaleY(.25)}}
 .hx-eq i{transform-origin:bottom}
 /* tabs */
-.hx-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.hx-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .hx-tab{text-align:left;border:1px solid var(--hx-line);background:var(--hx-pane);border-radius:16px;padding:12px 14px 14px;cursor:pointer;color:var(--hx-ink2);font:600 13.5px var(--sans);position:relative;transition:border-color .25s,transform .25s,color .25s}
 .hx-tab:hover{transform:translateY(-2px)}
 .hx-tab small{display:block;font:700 9.5px var(--mono);color:var(--hx-ink3);letter-spacing:.1em;margin-bottom:6px}
@@ -436,12 +436,6 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 .hx-tab .hx-tp{position:absolute;left:14px;right:14px;bottom:8px;height:2px;border-radius:2px;background:var(--hx-line);overflow:hidden}
 .hx-tab .hx-tp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),#f472b6)}
 /* overlays for modes */
-.hx-over{position:absolute;inset:16px 14px 34px;align-content:start!important;display:grid;align-content:center;gap:7px;opacity:0;pointer-events:none;transition:opacity .45s,transform .45s;transform:translateY(10px)}
-.hx-over.on{opacity:1;pointer-events:auto;transform:none}
-.hx-dims{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.hx-dims{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.hx-dims span{display:flex;align-items:center;justify-content:space-between;gap:6px;font:500 11px var(--mono);color:var(--hx-ink2);background:var(--hx-pane);border:1px solid var(--hx-line);border-radius:8px;padding:5px 9px;animation:hxIn .4s both}
-.hx-dims span i{width:6px;height:6px;border-radius:50%;background:var(--l1);flex:none}
-.hx-dims span i.l2{background:var(--l2)}.hx-dims span i.l3{background:var(--l3)}.hx-dims span i.l4{background:var(--l4)}
 
 .hx-stack{transition:top .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
 /* realistic discs: SVG faces, solid edges, a fixed specular highlight */
@@ -460,8 +454,6 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 @keyframes hxPing{0%{transform:scale(.4);opacity:1}80%,100%{transform:scale(2.4);opacity:0}}
 .hx-core::after{content:"";position:absolute;left:50%;bottom:9%;width:58%;height:12%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(20,16,60,.45),transparent);filter:blur(10px);pointer-events:none}
 .hx-core.shrink::after{opacity:0}
-.hx-stack,#hxLabels{transition:opacity .5s ease}
-.hx-core.shrink .hx-stack,.hx-core.shrink #hxLabels{opacity:0;pointer-events:none}
 /* layer readout (replaces the control module) */
 .hx-read{border:1px solid var(--hx-line);background:var(--hx-pane);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center}
 .hx-read .hx-n{grid-row:span 2;font:800 54px/1 var(--mono);letter-spacing:-.04em;background:linear-gradient(160deg,var(--hx-ink),var(--hx-ink3));-webkit-background-clip:text;background-clip:text;color:transparent;min-width:76px}
@@ -472,7 +464,7 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 .hx-steps i.on{background:linear-gradient(90deg,var(--accent2),#f472b6)}
 .hx-read .hx-in{animation:hxIn .4s ease}
 @media (max-width:1020px){.hx-grid{grid-template-columns:1fr}.hx-core{height:540px}}
-@media (max-width:640px){.hx-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.hx-core{height:440px}.hx-core.shrink{height:560px}.hx-search{display:none}.hx-lines{font-size:11.5px}.hx-lines .m{display:none}.hx-lines .col{width:48%!important}.hx-dims span{font-size:10px;padding:4px 7px}}
+@media (max-width:640px){.hx-core{height:440px}.hx-search{display:none}.hx-lines{font-size:11.5px}.hx-lines .m{display:none}.hx-lines .col{width:48%!important}.hx-dims span{font-size:10px;padding:4px 7px}}
 
 /* ================= CC: command center (always dark) ================= */
 /* One lab: the real app, in a window */
@@ -545,8 +537,6 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
               <div class="hx-disc hx-d6" data-i="5"></div>
             </div>
             <div id="hxLabels"></div>
-            <div class="hx-over hx-dims" id="hxDims"></div>
-            <div class="hx-over" id="hxGen"></div>
           </div>
           <div class="hx-foot"><span id="hxRound">ROUND 042 / 100</span><span class="hx-bar"><i id="hxRoundBar" style="width:42%"></i></span><span>60 FPS</span></div>
         </div>
@@ -569,8 +559,6 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
       <div class="hx-tabs" id="hxTabs" role="tablist">
         <button class="hx-tab on" data-m="0" role="tab"><small>01</small>Exploded core<span class="hx-tp"><i></i></span></button>
         <button class="hx-tab" data-m="1" role="tab"><small>02</small>Evidence loop<span class="hx-tp"><i></i></span></button>
-        <button class="hx-tab" data-m="2" role="tab"><small>03</small>25 dimensions<span class="hx-tp"><i></i></span></button>
-        <button class="hx-tab" data-m="3" role="tab"><small>04</small>Live generate<span class="hx-tp"><i></i></span></button>
       </div>
     </div>
     <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;justify-content:center">
@@ -1632,19 +1620,13 @@ drawSurprise();
     li++;
   }
   // ---- modes: tabs auto-advance with a progress bar, like a guided tour ----
-  const tabs = $$(".hx-tab"), dims = $("#hxDims"), gen = $("#hxGen");
-  const DIMS = [["Structure", "l1"], ["Pace & rhythm", "l1"], ["Brand presence", "l1"], ["Product", "l1"], ["Language", "l1"], ["Offer & CTA", "l1"], ["Audio", "l1"], ["Music", "l1"], ["Faces & people", "l1"], ["Colour & light", "l1"], ["Narrative", "l2"], ["Emotion", "l2"], ["Persuasion", "l2"], ["Semiotics", "l2"], ["Claims", "l2"], ["Culture", "l2"], ["Archetype", "l2"], ["Attention", "l3"], ["Surprise", "l3"], ["Memorability", "l3"], ["Platform fit", "l1"], ["Compliance", "l1"], ["Competition", "l1"], ["Retention", "l4"], ["Outcomes", "l4"]];
-  dims.innerHTML = DIMS.map((d, i) => `<span style="animation-delay:${i * 25}ms">${String(i + 1).padStart(2, "0")} ${d[0]}<i class="${d[1]}"></i></span>`).join("");
-  const GEN = [["Nano Banana · text → image", "ACTIVE"], ["Nano Banana Pro · image → image", "ACTIVE"], ["Gemini Style Transfer", "TESTED"], ["Gemini Omni · text → video", "TESTED"], ["Gemini Omni · image → video", "DRAFT"]];
-  gen.innerHTML = GEN.map((g, i) => `<span class="hx-lab" style="position:static;justify-content:space-between;animation:hxIn .4s ${i * 80}ms both">${g[0]}<span class="hx-lv" style="background:${g[1] === "ACTIVE" ? "#4ade8022" : "#a78bfa22"};color:${g[1] === "ACTIVE" ? "#4ade80" : "#a78bfa"}">${g[1]}</span></span>`).join("") + `<div class="hx-src" style="text-align:center;margin-top:6px">every workflow smoke-tested before use · nothing billed without approval</div>`;
-  const CAP = [["One ad. Six layers.", "Exploded view"], ["Find · check · keep.", "Evidence loop"], ["204 attributes.", "25 dimensions"], ["Gemini via ComfyUI.", "Live generate"]];
-  const QUERY = ["Decode any ad · 204 attributes · 25 dimensions", "Every reading checked against what was seen", "L1 observed · L2 read · L3 predicted · L4 measured", "Generate · smoke-tested · approved · downloaded"];
+  const tabs = $$(".hx-tab");
+  const CAP = [["One ad. Six layers.", "Exploded view"], ["Find · check · keep.", "Evidence loop"]];
+  const QUERY = ["Decode any ad · 204 attributes · 25 dimensions", "Every reading checked against what was seen"];
   const TAB_MS = 7000; let tabT0 = performance.now(), userTab = false;
   function setMode(m, user) {
     st.mode = m; tabT0 = performance.now(); if (user) userTab = true;
     tabs.forEach((t, k) => { t.classList.toggle("on", k === m); t.querySelector("i").style.width = k < m && !userTab ? "100%" : "0"; });
-    core.classList.toggle("shrink", m === 2 || m === 3);
-    dims.classList.toggle("on", m === 2); gen.classList.toggle("on", m === 3);
     $("#hxCapL").textContent = CAP[m][0]; $("#hxCapR").textContent = CAP[m][1]; $("#hxQuery").textContent = QUERY[m];
   }
   tabs.forEach((t) => t.onclick = () => setMode(+t.dataset.m, true));
@@ -1660,7 +1642,7 @@ drawSurprise();
       if (now - lastTerm > 1500 * (10 / Math.max(4, st.loop)) ** .5) { lastTerm = now; tick(); }
       const prog = Math.min(1, (now - tabT0) / TAB_MS);
       const bar = tabs[st.mode].querySelector("i"); if (!userTab) bar.style.width = `${prog * 100}%`;
-      if (prog >= 1 && !userTab) setMode((st.mode + 1) % 4);
+      if (prog >= 1 && !userTab) setMode((st.mode + 1) % 2);
     }
     if (vis.hx && !document.hidden) raf = requestAnimationFrame(frame);
   }
