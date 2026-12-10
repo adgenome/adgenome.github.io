@@ -74,7 +74,8 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.4) blur(14px)
 @media (max-width:860px){.links{display:none}#theme{margin-left:auto}}
 
 /* hero */
-.hero{padding:88px 0 56px}
+.hero{padding:56px 0 56px}
+.hero .hero-h{font-size:clamp(36px,5vw,68px);font-weight:800;letter-spacing:-.04em}
 .hero h1{font-size:clamp(40px,7vw,84px);font-weight:800;letter-spacing:-.04em}
 .hero .lede{font-size:clamp(17px,2vw,21px)}
 .verbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;font:500 13px var(--mono);color:var(--ink3)}
@@ -344,6 +345,184 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 .fulled .btn.big{margin-top:0;border-color:color-mix(in srgb,var(--accent2) 55%,var(--line));background:color-mix(in srgb,var(--accent2) 14%,var(--panel))}
 .fsize{font-weight:500;color:var(--ink2)}
 .fnote{margin:8px 2px 0;font-size:12.5px;line-height:1.5}
+
+/* ================= HX: exploded-core hero (console) ================= */
+.hx{padding:34px 0 40px;position:relative;z-index:1}
+.hx-con{--hx-bg:rgba(13,17,34,.78);--hx-pane:rgba(255,255,255,.035);--hx-line:rgba(255,255,255,.08);--hx-ink:#eef2ff;--hx-ink2:#a9b3cc;--hx-ink3:#6b7591;
+  position:relative;border-radius:26px;border:1px solid var(--hx-line);background:var(--hx-bg);backdrop-filter:blur(18px);padding:16px;
+  box-shadow:0 40px 120px rgba(80,60,200,.22),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden}
+:root[data-theme="light"] .hx-con{--hx-bg:linear-gradient(160deg,#f6f4ff,#eef1ff 60%,#f7f3ff);--hx-pane:rgba(255,255,255,.72);--hx-line:rgba(70,60,140,.12);--hx-ink:#0d1030;--hx-ink2:#454c78;--hx-ink3:#8a90b4;box-shadow:0 40px 120px rgba(90,70,200,.18)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .hx-con{--hx-bg:linear-gradient(160deg,#f6f4ff,#eef1ff 60%,#f7f3ff);--hx-pane:rgba(255,255,255,.72);--hx-line:rgba(70,60,140,.12);--hx-ink:#0d1030;--hx-ink2:#454c78;--hx-ink3:#8a90b4;box-shadow:0 40px 120px rgba(90,70,200,.18)}}
+.hx-con::before{content:"";position:absolute;inset:-40%;background:radial-gradient(40% 30% at 30% 30%,rgba(103,232,249,.10),transparent 60%),radial-gradient(35% 30% at 75% 20%,rgba(167,139,250,.14),transparent 60%);pointer-events:none;animation:hxDrift 16s ease-in-out infinite alternate}
+@keyframes hxDrift{to{transform:translate(4%,3%) rotate(6deg)}}
+.hx-top{position:relative;display:flex;align-items:center;gap:12px;padding:6px 8px 14px;flex-wrap:wrap}
+.hx-star{width:22px;height:22px;color:var(--accent2);animation:hxSpin 9s linear infinite}
+@keyframes hxSpin{to{transform:rotate(360deg)}}
+.hx-chip{font:700 11px var(--mono);letter-spacing:.12em;padding:6px 12px;border-radius:99px;background:#0b0d1f;color:#fff;border:1px solid rgba(255,255,255,.12)}
+.hx-search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--hx-ink3);padding:6px 10px}
+.hx-search b{color:var(--hx-ink2);font-weight:500}
+.hx-live{font:700 10.5px var(--mono);letter-spacing:.12em;color:var(--hx-ink2);border:1px solid color-mix(in srgb,var(--accent2) 55%,transparent);border-radius:99px;padding:6px 12px;display:flex;gap:8px;align-items:center}
+.hx-dots{display:inline-flex;gap:3px}.hx-dots i{width:6px;height:6px;border-radius:50%;background:#f87171}.hx-dots i:nth-child(2){background:#fbbf24}.hx-dots i:nth-child(3){background:#4ade80}.hx-dots i:nth-child(4){background:#67e8f9}
+.hx-dots i{animation:hxBlink 1.6s ease-in-out infinite}.hx-dots i:nth-child(2){animation-delay:.2s}.hx-dots i:nth-child(3){animation-delay:.4s}.hx-dots i:nth-child(4){animation-delay:.6s}
+@keyframes hxBlink{50%{opacity:.25}}
+.hx-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px}
+.hx-pane{background:var(--hx-pane);border:1px solid var(--hx-line);border-radius:20px;position:relative;overflow:hidden}
+.hx-cap{display:flex;justify-content:space-between;font:600 10px var(--mono);letter-spacing:.16em;color:var(--hx-ink3);padding:14px 16px 0;text-transform:uppercase}
+/* the 3D stack */
+.hx-core{position:relative;height:500px;perspective:1300px}
+.hx-stack{position:absolute;left:50%;top:58%;width:0;height:0;transform-style:preserve-3d}
+.hx-disc{position:absolute;width:var(--d,250px);height:var(--d,250px);margin:calc(var(--d,250px)/-2) 0 0 calc(var(--d,250px)/-2);border-radius:50%;transform-style:preserve-3d;transition:filter .3s,box-shadow .3s;cursor:pointer}
+.hx-disc::after{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.0);transition:box-shadow .3s}
+.hx-disc.on::after{box-shadow:0 0 0 3px var(--accent),0 0 40px var(--accent)}
+.hx-d1{background:radial-gradient(circle,rgba(255,255,255,.95) 0 17%,transparent 18%),radial-gradient(circle,transparent 30%,rgba(167,139,250,.9) 31% 34%,transparent 35%),radial-gradient(circle,transparent 44%,#e9e7ff 45% 56%,#c9c4f5 57% 64%,#f6f5ff 65% 78%,#bdb6ee 79% 82%,#eeeeff 83%);box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 18px 40px rgba(90,70,200,.35)}
+.hx-d2{background:radial-gradient(circle,#ff5f8f 0 9%,transparent 10%),conic-gradient(from 0deg,#2b2fbf,#5b7cff,#2b2fbf,#7aa2ff,#2b2fbf);box-shadow:0 0 0 10px rgba(60,90,255,.35) inset,0 0 60px rgba(70,110,255,.55)}
+.hx-d3{background:radial-gradient(circle,#11131f 0 20%,transparent 21%),repeating-linear-gradient(0deg,transparent 0 9px,rgba(120,160,255,.22) 9px 10px),repeating-linear-gradient(90deg,transparent 0 9px,rgba(120,160,255,.22) 9px 10px),radial-gradient(circle,#1c2033 0 70%,#2b3045 71%);box-shadow:0 0 0 2px #3a4060 inset}
+.hx-d4{background:radial-gradient(circle,#151826 0 38%,transparent 39%),repeating-conic-gradient(from 0deg,#34d399 0 6deg,#0e1220 6deg 9deg,#f87171 9deg 12deg,#0e1220 12deg 15deg,#e8ebff 15deg 18deg,#0e1220 18deg 22deg);box-shadow:0 0 0 8px #eef0ff inset,0 0 30px rgba(52,211,153,.35)}
+.hx-d5{background:radial-gradient(circle,#4ade80 0 6%,transparent 7%),radial-gradient(circle,transparent 20%,rgba(74,222,128,.5) 21% 22%,transparent 23% 38%,rgba(103,232,249,.4) 39% 40%,transparent 41%),radial-gradient(circle,#0f1220 0 72%,#1d2236 73%)}
+.hx-d5 .hx-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(103,232,249,.55),transparent 22%);animation:hxSpin 3.2s linear infinite}
+.hx-d6{background:radial-gradient(circle,#2448ff 0 14%,transparent 15%),radial-gradient(circle,#c6cbe0 0 40%,transparent 41%),repeating-conic-gradient(from 0deg,#8f96b5 0 5deg,#dfe3f3 5deg 10deg);box-shadow:0 30px 60px rgba(20,20,60,.45)}
+.hx-lab{position:absolute;display:flex;align-items:center;gap:6px;font:700 9.5px/1.15 var(--mono);letter-spacing:.06em;color:var(--hx-ink);text-transform:uppercase;padding:6px 8px;border-radius:9px;background:var(--hx-pane);border:1px solid var(--hx-line);backdrop-filter:blur(6px);transition:transform .25s,border-color .25s;white-space:nowrap;cursor:pointer}
+.hx-lab small{color:var(--hx-ink3);font-weight:600}
+.hx-core.compact .hx-lab small{display:none}
+.hx-lab.on{border-color:var(--accent);transform:scale(1.06)}
+.hx-lab .hx-lv{font-size:9px;padding:1px 5px;border-radius:5px;margin-left:4px}
+.hx-lead{position:absolute;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent2) 70%,transparent));transform-origin:0 0}
+.hx-foot{display:flex;align-items:center;gap:12px;padding:0 16px 14px;font:600 10px var(--mono);color:var(--hx-ink3);letter-spacing:.1em}
+.hx-foot .hx-bar{flex:1;height:2px;background:var(--hx-line);position:relative;border-radius:2px;overflow:hidden}
+.hx-foot .hx-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--accent),var(--accent2),#f87171)}
+/* right pane */
+.hx-right{display:flex;flex-direction:column;gap:14px;padding:20px 20px 16px}
+.hx-kick{font:700 10px var(--mono);letter-spacing:.16em;color:var(--hx-ink2);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.hx-kick::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.hx-h{margin:0;font-size:clamp(34px,4.3vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:780;color:var(--hx-ink)}
+.hx-h em{font:italic 400 .9em/1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.01em;color:var(--hx-ink2);display:block}
+.hx-h .g{background:linear-gradient(100deg,#5b7cff,#a78bfa 45%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shimmer 6s linear infinite}
+.hx-pill{align-self:flex-start;font-size:12.5px;color:var(--hx-ink2);border:1px solid var(--hx-line);background:var(--hx-pane);border-radius:99px;padding:7px 14px}
+.hx-pill b{color:var(--hx-ink)}
+.hx-ctl{border:1px solid var(--hx-line);background:var(--hx-pane);border-radius:18px;padding:14px 16px;display:grid;gap:12px}
+.hx-ctl .hx-cap{padding:0}
+.hx-row{display:grid;grid-template-columns:70px minmax(0,1fr) 48px;gap:10px;align-items:center;font:600 10.5px var(--mono);letter-spacing:.12em;color:var(--hx-ink3)}
+.hx-row output{text-align:right;color:var(--hx-ink);font-weight:700}
+.hx-row input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent2) var(--p,50%),var(--hx-line) var(--p,50%));outline:none}
+.hx-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--accent2);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent2) 18%,transparent);cursor:grab}
+.hx-row input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--accent2);cursor:grab}
+.hx-score{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.hx-score b{font:800 clamp(34px,4vw,46px)/1 var(--sans);letter-spacing:-.03em;color:#16a34a}
+:root:not([data-theme="light"]) .hx-score b{color:#4ade80}
+.hx-spark{display:flex;align-items:flex-end;gap:3px;height:28px}
+.hx-spark i{width:4px;border-radius:2px;background:#22c55e;opacity:.85;transition:height .5s}
+.hx-score small{display:block;font:700 10px var(--mono);color:var(--hx-ink2);letter-spacing:.1em;text-align:right;margin-bottom:6px}
+.hx-src{font:600 10.5px var(--mono);color:var(--hx-ink3)}.hx-src b{color:var(--hx-ink);font-weight:600}
+/* terminal */
+.hx-term{margin-top:16px;border-radius:20px;background:#0a0c1a;border:1px solid rgba(120,110,255,.25);box-shadow:0 20px 60px rgba(10,10,40,.45),0 0 0 1px rgba(255,255,255,.03) inset;padding:14px 18px 12px;position:relative;overflow:hidden}
+.hx-term::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);pointer-events:none}
+.hx-th{display:flex;align-items:center;gap:10px;font:700 10.5px var(--mono);letter-spacing:.14em;color:#c9ceff;margin-bottom:10px}
+.hx-th .hx-tag{background:linear-gradient(90deg,#6d5bff,#f472b6);color:#fff;border-radius:99px;padding:3px 10px;font-size:9.5px}
+.hx-th .hx-r{margin-left:auto;color:#4ade80;font-weight:600}
+.hx-lines{font:500 13.5px/1.85 var(--mono);color:#e7e9ff;min-height:110px}
+.hx-lines div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:hxIn .35s ease}
+@keyframes hxIn{from{opacity:0;transform:translateY(4px)}}
+.hx-lines .k{color:#4ade80}.hx-lines .x{color:#f87171}.hx-lines .c{color:#8ea2ff}.hx-lines .m{color:#7c86b6}
+.hx-lines .col{display:inline-block;width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;padding-right:10px}
+.hx-caret{display:inline-block;width:8px;height:15px;background:#e7e9ff;vertical-align:-2px;animation:hxBlink 1s steps(1) infinite}
+.hx-tf{display:flex;justify-content:space-between;align-items:center;font:600 9.5px var(--mono);letter-spacing:.14em;color:#5f678f;margin-top:8px}
+.hx-eq{display:flex;align-items:flex-end;gap:2px;height:14px}.hx-eq i{width:3px;background:#4ade80;border-radius:1px;animation:hxEq 1.1s ease-in-out infinite}
+@keyframes hxEq{50%{transform:scaleY(.25)}}
+.hx-eq i{transform-origin:bottom}
+/* tabs */
+.hx-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.hx-tab{text-align:left;border:1px solid var(--hx-line);background:var(--hx-pane);border-radius:16px;padding:12px 14px 14px;cursor:pointer;color:var(--hx-ink2);font:600 13.5px var(--sans);position:relative;transition:border-color .25s,transform .25s,color .25s}
+.hx-tab:hover{transform:translateY(-2px)}
+.hx-tab small{display:block;font:700 9.5px var(--mono);color:var(--hx-ink3);letter-spacing:.1em;margin-bottom:6px}
+.hx-tab.on{color:var(--hx-ink);border-color:color-mix(in srgb,var(--accent2) 60%,transparent);box-shadow:0 10px 30px rgba(110,90,255,.18)}
+.hx-tab .hx-tp{position:absolute;left:14px;right:14px;bottom:8px;height:2px;border-radius:2px;background:var(--hx-line);overflow:hidden}
+.hx-tab .hx-tp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),#f472b6)}
+/* overlays for modes */
+.hx-over{position:absolute;inset:122px 14px 34px;align-content:start!important;display:grid;align-content:center;gap:7px;opacity:0;pointer-events:none;transition:opacity .45s,transform .45s;transform:translateY(10px)}
+.hx-over.on{opacity:1;pointer-events:auto;transform:none}
+.hx-dims{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.hx-dims{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hx-dims span{display:flex;align-items:center;justify-content:space-between;gap:6px;font:500 11px var(--mono);color:var(--hx-ink2);background:var(--hx-pane);border:1px solid var(--hx-line);border-radius:8px;padding:5px 9px;animation:hxIn .4s both}
+.hx-dims span i{width:6px;height:6px;border-radius:50%;background:var(--l1);flex:none}
+.hx-dims span i.l2{background:var(--l2)}.hx-dims span i.l3{background:var(--l3)}.hx-dims span i.l4{background:var(--l4)}
+
+.hx-stack{transition:top .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:1020px){.hx-grid{grid-template-columns:1fr}.hx-core{height:430px}}
+@media (max-width:640px){.hx-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.hx-core{height:400px}.hx-core.shrink{height:560px}.hx-search{display:none}.hx-lines{font-size:11.5px}.hx-lines .m{display:none}.hx-lines .col{width:48%!important}.hx-dims span{font-size:10px;padding:4px 7px}}
+
+/* ================= CC: command center (always dark) ================= */
+.cc{padding:40px 0 80px;position:relative;z-index:1}
+.cc-board{--cc-gold:#f5c542;--cc-pink:#ff4f87;position:relative;border-radius:26px;background:#0d0f14;border:1px solid #1d212c;padding:16px;color:#e9ecf5;overflow:hidden;
+  background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.05) 1px,transparent 0);background-size:18px 18px;box-shadow:0 40px 120px rgba(0,0,0,.45)}
+.cc-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cc-brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.cc-logo{width:44px;height:44px;border-radius:12px;background:#171a22;border:1px solid #262b38;display:grid;place-items:center}
+.cc-logo svg{width:26px;height:26px;animation:hxSpin 14s linear infinite}
+.cc-brand b{display:block;font-size:20px;letter-spacing:-.01em}.cc-brand small{color:#7f879c;font-size:12px}
+.cc-auto{font:700 11px var(--mono);letter-spacing:.14em;color:var(--cc-pink);border:1px solid var(--cc-pink);border-radius:8px;padding:8px 14px;display:flex;gap:8px;align-items:center}
+.cc-auto::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cc-pink);box-shadow:0 0 10px var(--cc-pink);animation:hxBlink 1.2s infinite}
+.cc-k{border:1px solid var(--cc-gold);border-radius:8px;padding:6px 12px;min-width:84px}
+.cc-k small{display:block;font:700 9px var(--mono);letter-spacing:.14em;color:#9aa2b8}
+.cc-k b{font:800 22px var(--mono);color:var(--cc-gold)}
+.cc-k.pk{border-color:var(--cc-pink)}.cc-k.pk b{color:#ffd6e2}
+.cc-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:14px;position:relative}
+.cc-col{display:grid;gap:14px;align-content:start}
+.cc-mod{background:#12151d;border:1px solid #232836;border-radius:14px;padding:12px;position:relative;transition:border-color .3s,box-shadow .3s,transform .3s}
+.cc-mod.on{border-color:var(--cc-pink);box-shadow:0 0 0 1px var(--cc-pink),0 0 40px rgba(255,79,135,.25);transform:translateY(-2px)}
+.cc-mod .cc-desk{display:flex;gap:6px;margin-bottom:10px}
+.cc-mod .cc-desk span{flex:1;height:34px;border-radius:5px;background:#1b1f2b;border:1px solid #2a3040;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:4px}
+.cc-mod .cc-desk span i{width:3px;background:#5b8cff;border-radius:1px;animation:hxEq 1.4s ease-in-out infinite;transform-origin:bottom}
+.cc-mod .cc-tagrow{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cc-pill{font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;border-radius:6px;padding:4px 9px;border:1px solid #cfd4e3;color:#e9ecf5;white-space:nowrap}
+.cc-pill.g{border-color:var(--cc-gold);color:var(--cc-gold)}
+.cc-tagn{position:absolute;top:10px;right:10px;font:700 10px var(--mono);color:#ffe9a8;border:1px solid var(--cc-gold);border-radius:99px;padding:2px 8px;background:#1a1810}
+.cc-mod p{font-size:12px;color:#8a92a8;margin:8px 0 0;min-height:32px}
+.cc-hubwrap{position:relative;display:grid;place-items:center;min-height:420px}
+.cc-hub{width:min(380px,100%);aspect-ratio:1;position:relative}
+.cc-hub svg{width:100%;height:100%;overflow:visible}
+.cc-seg{cursor:pointer;transition:fill .3s,opacity .3s}
+.cc-core{position:absolute;inset:36%;border-radius:22px;background:#191c25;border:1px solid #2b3040;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(255,79,135,.0),0 20px 50px rgba(0,0,0,.5)}
+.cc-core svg{width:52%;height:52%;animation:hxSpin 18s linear infinite}
+.cc-ring{position:absolute;inset:30%;border-radius:50%;border:2px solid var(--cc-pink);box-shadow:0 0 30px rgba(255,79,135,.35);animation:ccPulse 2.6s ease-in-out infinite}
+@keyframes ccPulse{50%{transform:scale(1.04);box-shadow:0 0 50px rgba(255,79,135,.5)}}
+.cc-wires{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.cc-wires path{fill:none;stroke:#3a4052;stroke-width:1.2}
+.cc-wires path.live{stroke:var(--cc-pink);stroke-dasharray:6 8;animation:ccDash 1.2s linear infinite}
+@keyframes ccDash{to{stroke-dashoffset:-28}}
+.cc-flow{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font:600 11px var(--mono);color:#cfd4e3;border:1px solid #2e3445;border-radius:8px;padding:6px 12px;background:#12151d;white-space:nowrap}
+.cc-flow b{color:var(--cc-pink)}
+.cc-stages{background:#12151d;border:1px solid #232836;border-radius:14px;padding:12px}
+.cc-stages .cc-sh{display:flex;justify-content:space-between;font:700 10px var(--mono);letter-spacing:.14em;color:#9aa2b8;margin-bottom:8px}
+.cc-stages .cc-sh b{color:var(--cc-pink)}
+.cc-st{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;margin-bottom:6px;border:1px solid transparent;transition:all .35s;opacity:.45}
+.cc-st.done{opacity:.75}.cc-st.on{opacity:1;border-color:var(--cc-pink);background:rgba(255,79,135,.08);transform:scale(1.02)}
+.cc-st .cc-ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1c2030;font-size:12px;flex:none}
+.cc-st.on .cc-ic{background:var(--cc-pink);color:#fff}
+.cc-st b{display:block;font-size:13px}.cc-st small{color:#7f879c;font-size:11px}
+.cc-st em{margin-left:auto;font:700 10px var(--mono);font-style:normal;color:var(--cc-gold);border:1px solid #4a4020;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.cc-low{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.cc-exec{background:#12151d;border:1px solid #232836;border-radius:14px;padding:12px 14px;font:500 12.5px var(--mono)}
+.cc-exec .cc-sh{display:flex;justify-content:space-between;font:700 10px var(--mono);letter-spacing:.14em;color:#9aa2b8;margin-bottom:8px}
+.cc-exec .cc-sh b{color:var(--cc-pink)}
+.cc-cmd{background:#0b0d13;border:1px solid #2a3040;border-radius:8px;padding:8px 10px;color:#e9ecf5;margin-bottom:8px}
+.cc-kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;color:#c7ccdb}
+.cc-kv span:nth-child(odd){color:var(--cc-gold);font-weight:700;font-size:11px;letter-spacing:.1em}
+.cc-kv span.pk{color:var(--cc-pink)!important}
+.cc-arm{background:#12151d;border:1px solid #232836;border-radius:14px;padding:14px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.cc-arm .cc-gauge{width:92px;height:92px}
+.cc-arm b.big{font:800 46px/1 var(--sans);letter-spacing:-.03em}
+.cc-arm small{display:block;font:700 10px var(--mono);letter-spacing:.14em;color:#9aa2b8}
+.cc-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cc-ap{border:1px solid var(--cc-pink);color:#ffd6e2;background:rgba(255,79,135,.08);border-radius:8px;padding:7px 14px;font:600 13px var(--sans);cursor:pointer;transition:background .25s}
+.cc-ap:hover{background:rgba(255,79,135,.2)}
+.cc-ap.armed{background:var(--cc-pink);color:#fff}
+.cc-state{font:700 10px var(--mono);letter-spacing:.12em;border-radius:99px;padding:4px 10px;border:1px solid #3a4052;color:#7f879c}
+.cc-state.on{border-color:var(--cc-pink);color:var(--cc-pink)}
+.cc-detail{margin-top:12px;font-size:13px;color:#aab1c4;min-height:20px;text-align:center}
+.cc-detail b{color:#fff}
+@media (max-width:1020px){.cc-wires{display:none}.cc-main{grid-template-columns:1fr 1fr}.cc-hubwrap{grid-column:1/-1;order:-1}.cc-low{grid-template-columns:1fr}}
+@media (max-width:640px){.cc-main{grid-template-columns:1fr}.cc-k{min-width:0}.cc-head .cc-k:nth-child(n+5){display:none}}
+@media (prefers-reduced-motion:reduce){.hx-con::before,.hx-star,.hx-d5 .hx-sweep,.cc-logo svg,.cc-core svg,.cc-ring{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -362,6 +541,105 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 </header>
 
 <main id="top">
+<!-- HX: EXPLODED-CORE HERO -->
+<section class="hx" aria-label="AdGenome at a glance">
+  <div class="wrap">
+    <div class="hx-con" id="hx">
+      <div class="hx-top">
+        <svg class="hx-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><span class="hx-chip">ADGENOME 0.3</span>
+        <span class="hx-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><b id="hxQuery">Decode any ad · 204 attributes · 25 dimensions</b></span>
+        <span class="hx-live"><span class="hx-dots"><i></i><i></i><i></i><i></i></span>EVIDENCE ENGINE</span>
+      </div>
+      <div class="hx-grid">
+        <div class="hx-pane">
+          <div class="hx-cap"><span id="hxCapL">One ad. Six layers.</span><span id="hxCapR">Exploded view</span></div>
+          <div class="hx-core" id="hxCore">
+            <div class="hx-stack" id="hxStack">
+              <div class="hx-disc hx-d1" data-i="0"></div>
+              <div class="hx-disc hx-d2" data-i="1"></div>
+              <div class="hx-disc hx-d3" data-i="2"></div>
+              <div class="hx-disc hx-d4" data-i="3"></div>
+              <div class="hx-disc hx-d5" data-i="4"><div class="hx-sweep"></div></div>
+              <div class="hx-disc hx-d6" data-i="5"></div>
+            </div>
+            <div id="hxLabels"></div>
+            <div class="hx-over hx-dims" id="hxDims"></div>
+            <div class="hx-over" id="hxGen"></div>
+          </div>
+          <div class="hx-foot"><span id="hxRound">ROUND 042 / 100</span><span class="hx-bar"><i id="hxRoundBar" style="width:42%"></i></span><span>60 FPS</span></div>
+        </div>
+        <div class="hx-pane hx-right">
+          <div class="hx-kick">Advertising intelligence laboratory</div>
+          <h1 class="hx-h"><em>Every ad,</em>decoded with evidence.<br><span class="g">The next one, generated.</span></h1>
+          <span class="hx-pill">✦ <b>25 dimensions</b> · L1–L4 evidence · nothing presented as a guess</span>
+          <div class="hx-ctl">
+            <div class="hx-cap"><span>Control module</span><span class="hx-dots"><i></i><i></i><i></i></span></div>
+            <label class="hx-row">EXPLODE<input type="range" id="hxExplode" min="0" max="100" value="100" aria-label="Explode the layers"><output id="hxExplodeV">1.00</output></label>
+            <label class="hx-row">ORBIT<input type="range" id="hxOrbit" min="0" max="100" value="20" aria-label="Orbit speed"><output id="hxOrbitV">0.20</output></label>
+            <label class="hx-row">LOOP<input type="range" id="hxLoop" min="1" max="64" value="10" aria-label="Analysis loop speed"><output id="hxLoopV">10×</output></label>
+            <div class="hx-score"><div><div class="hx-cap" style="padding:0 0 6px">Evidence coverage</div><b id="hxScore">+0%</b></div><div><small id="hxScoreR">R42/100</small><div class="hx-spark" id="hxSpark"></div></div></div>
+          </div>
+          <div class="hx-src">adgenome.github.io / <b>decode · compare · generate</b></div>
+        </div>
+      </div>
+      <div class="hx-term" aria-live="off">
+        <div class="hx-th">✦ ADGENOME <span class="hx-tag">EVIDENCE LOOP</span><span class="hx-r" id="hxTermR">● ROUND 42 / 100 · LIVE</span></div>
+        <div class="hx-lines" id="hxLines"></div>
+        <div class="hx-tf"><span>AUTO-CHECKED EVERY FINDING · ONLY EVIDENCE KEPT</span><span class="hx-eq" id="hxEq"></span></div>
+      </div>
+      <div class="hx-tabs" id="hxTabs" role="tablist">
+        <button class="hx-tab on" data-m="0" role="tab"><small>01</small>Exploded core<span class="hx-tp"><i></i></span></button>
+        <button class="hx-tab" data-m="1" role="tab"><small>02</small>Evidence loop<span class="hx-tp"><i></i></span></button>
+        <button class="hx-tab" data-m="2" role="tab"><small>03</small>25 dimensions<span class="hx-tp"><i></i></span></button>
+        <button class="hx-tab" data-m="3" role="tab"><small>04</small>Live generate<span class="hx-tp"><i></i></span></button>
+      </div>
+    </div>
+    <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;justify-content:center">
+      <a class="btn primary" href="#download">Download for Mac</a><a class="btn" href="#cc">See the command center</a><a class="btn" href="#comfyui">Generate with Gemini</a>
+    </div>
+  </div>
+</section>
+
+<!-- CC: COMMAND CENTER -->
+<section class="cc" id="cc" aria-label="AdGenome command center">
+  <div class="wrap">
+    <div class="eyebrow">Command center</div>
+    <h2>One lab. Every module wired in.</h2>
+    <p class="lede" style="margin-bottom:28px">Drop in an ad and every module lights up in turn: decode, find the brand, read the story, suggest what to test, generate the next version, and wait for your approval. Click the ring to explore.</p>
+    <div class="cc-board" id="ccBoard">
+      <div class="cc-head">
+        <div class="cc-brand"><span class="cc-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 14c14 10 14 26 28 36M46 14C32 24 32 40 18 50" stroke="#ff4f87" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M24 22h16M22 32h20M24 42h16" stroke="#f5c542" stroke-width="3" stroke-linecap="round"/></svg></span><span><b>AdGenome</b><small>your ad lab</small></span></div>
+        <span class="cc-auto">AUTOPILOT</span>
+        <span class="cc-k"><small>DIMENSIONS</small><b>25</b></span>
+        <span class="cc-k"><small>ATTRIBUTES</small><b>204</b></span>
+        <span class="cc-k"><small>DETECTORS</small><b>16</b></span>
+        <span class="cc-k"><small>LEVELS</small><b>L1–L4</b></span>
+        <span class="cc-k pk"><small>STEP</small><b id="ccStep">1/7</b></span>
+      </div>
+      <div class="cc-main" id="ccMain">
+        <div class="cc-col" id="ccLeft"></div>
+        <div class="cc-hubwrap">
+          <svg class="cc-wires" id="ccWires"></svg>
+          <div class="cc-hub"><svg viewBox="-100 -100 200 200" id="ccRing"></svg><div class="cc-ring"></div><div class="cc-core"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 14c14 10 14 26 28 36M46 14C32 24 32 40 18 50" stroke="#ff4f87" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M24 22h16M22 32h20M24 42h16" stroke="#f5c542" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+          <div class="cc-flow" id="ccFlow">upload › <b>decode</b> › brand</div>
+        </div>
+        <div class="cc-col" id="ccRight"></div>
+      </div>
+      <div class="cc-detail" id="ccDetail">Hover or click a segment of the ring.</div>
+      <div class="cc-low">
+        <div class="cc-exec"><div class="cc-sh"><span>EXEC</span><b>AUTOPILOT</b></div>
+          <div class="cc-cmd" id="ccCmd">› trigger · every new ad<span class="hx-caret"></span></div>
+          <div class="cc-kv"><span>SCOPE</span><span>the ad, its brand and category</span><span>RETURN</span><span>one plain-language summary</span><span>EVIDENCE</span><span>L1 observed · L2 read · L3 predicted · L4 measured</span><span>IDEAS</span><span>hypotheses with a test, never promises</span><span>GENERATE</span><span>Gemini via ComfyUI, smoke-tested first</span><span class="pk">APPROVAL</span><span>nothing billed until you approve</span></div>
+        </div>
+        <div class="cc-arm">
+          <svg class="cc-gauge" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#232836" stroke-width="7"/><circle id="ccGauge" cx="50" cy="50" r="42" fill="none" stroke="#ff4f87" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)" style="transition:stroke-dasharray .6s"/><text x="50" y="56" text-anchor="middle" fill="#e9ecf5" font-size="18" font-weight="800" id="ccGaugeT">1/7</text></svg>
+          <div><small>MIN · SETUP</small><b class="big">15</b><div class="cc-btns"><button class="cc-ap" id="ccApprove">✓ Approve</button><span class="cc-state on" id="ccArmed">ARMED</span><span class="cc-state" id="ccSent">SENT</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- HERO -->
 <section class="hero">
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -369,7 +647,7 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
     <div class="hero-grid">
       <div class="hero-copy">
         <div class="eyebrow">Advertising Intelligence Laboratory</div>
-        <h1>Decode the <span class="grad shimmer">anatomy</span><br>of advertising.</h1>
+        <h2 class="hero-h">Decode the <span class="grad shimmer">anatomy</span><br>of advertising.</h2>
         <p class="lede">AdGenome doesn't give an ad a generic AI score. It breaks a video ad down into time-stamped observations, each backed by evidence, and computes <b>204 attributes across 25 dimensions</b>. Every number is labelled observed, interpreted, predicted or measured, and those levels are never mixed.</p>
         <div class="verbs" id="verbs"><span>Observe</span>→<span>Deconstruct</span>→<span>Interpret</span>→<span>Compare</span>→<span>Measure</span>→<span>Experiment</span>→<span>Optimize</span></div>
         <div class="cta">
@@ -1564,6 +1842,179 @@ const Stage = (() => {
 (() => { const vs = document.querySelectorAll("#verbs span"); if (!vs.length || still) return; let i = 0;
   setInterval(() => { vs.forEach((v, k) => v.classList.toggle("on", k === i)); i = (i + 1) % vs.length; }, 1100); })();
 
+})();
+
+/* ================= HX + CC animation ================= */
+(() => {
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const hx = $("#hx"); if (!hx) return;
+  const LAYERS = [
+    ["01", "Shots & frames", "L1", "cuts, pace, keyframes"],
+    ["02", "Brand & product", "L1", "logo, packshot, 5 s check"],
+    ["03", "Gemini reading", "L2", "story, emotion, claims"],
+    ["04", "Evidence check", "L1", "every reading verified"],
+    ["05", "V-JEPA surprise", "L3", "world-model prediction"],
+    ["06", "Generate", "GEN", "Gemini × ComfyUI"],
+  ];
+  const LV = { L1: "#5eead4", L2: "#fb923c", L3: "#a78bfa", L4: "#4ade80", GEN: "#f472b6" };
+  const core = $("#hxCore"), stack = $("#hxStack"), labBox = $("#hxLabels"), discs = $$(".hx-disc", stack);
+  labBox.innerHTML = LAYERS.map((l, i) => `<div class="hx-lab" data-i="${i}" style="${i % 2 ? "" : ""}"><span>${l[0]}</span><span>${l[1]}<br><small>${l[3]}</small></span><span class="hx-lv" style="background:${LV[l[2]]}22;color:${LV[l[2]]}">${l[2]}</span></div><div class="hx-lead" data-i="${i}"></div>`).join("");
+  const labs = $$(".hx-lab", labBox), leads = $$(".hx-lead", labBox);
+  const st = { explode: 1, orbit: .2, loop: 10, mode: 0, hover: -1, t0: performance.now(), rz: 0 };
+  const sliders = [["hxExplode", (v) => (st.explode = v / 100, (v / 100).toFixed(2))], ["hxOrbit", (v) => (st.orbit = v / 100, (v / 100).toFixed(2))], ["hxLoop", (v) => (st.loop = +v, `${v}×`)]];
+  for (const [id, f] of sliders) { const el = $("#" + id), out = $("#" + id + "V"); const upd = () => { out.textContent = f(+el.value); el.style.setProperty("--p", `${(el.value - el.min) / (el.max - el.min) * 100}%`); }; el.oninput = () => { st.userTouched = performance.now(); upd(); }; upd(); }
+  const setHover = (i) => { st.hover = i; discs.forEach((d, k) => d.classList.toggle("on", k === i)); labs.forEach((d, k) => d.classList.toggle("on", k === i)); };
+  [...discs, ...labs].forEach((el) => { el.onmouseenter = () => setHover(+el.dataset.i); el.onmouseleave = () => setHover(-1); el.onclick = () => setHover(+el.dataset.i); });
+  let lw = 0;
+  const measure = () => { core.classList.toggle("compact", core.clientWidth < 620); lw = Math.max(...labs.map((l) => l.offsetWidth)); };
+  function place(now) {
+    const w = core.clientWidth, h = core.clientHeight, shrink = core.classList.contains("shrink");
+    if (!lw) measure();
+    const t = (now - st.t0) / 1000;
+    let ex = st.explode;
+    if (st.mode === 1) ex = st.explode * (0.5 + 0.5 * Math.sin(t * 0.9 * (st.loop / 10)) ** 2);  // the loop breathes
+    if (!RM) st.rz += st.orbit * 0.6;
+    const both = w - 2 * lw - 56 >= 180;                 // room for labels on both sides?
+    const d = shrink ? 250 : Math.min(250, both ? w - 2 * lw - 56 : w - lw - 44), r = d / 2;
+    const cx = shrink || both ? w / 2 : (w - lw - 24) / 2;
+    const top = shrink ? 52 : h * .58, tilt = 60, gap = d * .24 * (0.18 + 0.82 * ex);
+    stack.style.left = `${cx}px`; stack.style.top = `${top}px`; stack.style.setProperty("--d", `${d}px`);
+    stack.style.transform = `${shrink ? "scale(.34) " : ""}rotateX(${tilt}deg) rotateZ(${st.rz}deg)`;
+    discs.forEach((dk, i) => {
+      const z = (2.5 - i) * gap + (RM ? 0 : Math.sin(t * 1.4 + i) * 3 * ex);
+      dk.style.transform = `translateZ(${z + (st.hover === i ? 14 : 0)}px)`;
+      const y = top - z * Math.sin(tilt * Math.PI / 180), right = !both || i % 2 === 1;
+      const lab = labs[i], ld = leads[i], wl = lab.offsetWidth;
+      const lx = right ? (both ? cx + r + 18 : w - wl - 8) : cx - r - 18 - wl;
+      lab.style.left = `${lx}px`; lab.style.top = `${y - lab.offsetHeight / 2}px`;
+      const ax = right ? lx : lx + wl, bx = right ? cx + r * .62 : cx - r * .62;
+      ld.style.left = `${Math.min(ax, bx)}px`; ld.style.top = `${y}px`; ld.style.width = `${Math.max(0, Math.abs(ax - bx))}px`;
+      ld.style.transform = right ? "scaleX(-1)" : ""; ld.style.transformOrigin = right ? "50% 0" : "0 0";
+      lab.style.opacity = ld.style.opacity = shrink ? 0 : 1;
+    });
+  }
+  // ---- terminal ----
+  const SCRIPT = [
+    ["c", "› adgenome analyze summer_promo.mp4 --profile deep"],
+    ["k", "✓ scenes", "4 shots · 15 cuts/min", "[L1 observed]"],
+    ["k", "✓ brand.logo", "first seen 3.0 s", "[before the 5 s skip]"],
+    ["k", "✓ interpret", "story: problem → product → payoff", "[L2 corroborated]"],
+    ["x", "× claim 'best in class'", "no visual evidence", "[flagged, not kept]"],
+    ["k", "✓ jepa", "surprise peak at 6.2 s", "[L3 predicted]"],
+    ["k", "✓ genome", "204 attributes · 25 dimensions", "[auto-checked]"],
+    ["k", "✓ generate", "3 Gemini variants · smoke-tested", "[awaiting approval]"],
+  ];
+  const lines = $("#hxLines"); let li = 0, round = 42, cov = 0, shown = [];
+  const spark = $("#hxSpark"); spark.innerHTML = Array.from({ length: 14 }, () => "<i></i>").join("");
+  $("#hxEq").innerHTML = Array.from({ length: 22 }, (_, i) => `<i style="height:${4 + (i * 7) % 11}px;animation-delay:${(i * 73) % 900}ms"></i>`).join("");
+  function line(x) {
+    if (x[0] === "c") return `<div class="c">${x[1]}<span class="hx-caret"></span></div>`;
+    return `<div class="${x[0]}"><span class="col">${x[1]}</span><span class="col" style="width:34%">${x[2]}</span><span class="m">${x[3]}</span></div>`;
+  }
+  function tick() {
+    const x = SCRIPT[li % SCRIPT.length];
+    if (li % SCRIPT.length === 0) { shown = []; round = round >= 100 ? 1 : round + 1; }
+    shown.push(line(x)); if (shown.length > 4) shown.shift();
+    lines.innerHTML = shown.join("");
+    if (x[0] === "k") cov = Math.min(412, cov + 23 + Math.round(Math.random() * 30));
+    $("#hxScore").textContent = `+${cov}%`; $("#hxScoreR").textContent = `R${round}/100`;
+    $("#hxRound").textContent = `ROUND ${String(round).padStart(3, "0")} / 100`; $("#hxRoundBar").style.width = `${round}%`;
+    $("#hxTermR").textContent = `● ROUND ${round} / 100 · LIVE`;
+    [...spark.children].forEach((b, i) => b.style.height = `${4 + ((i * 37 + round * 11 + li * 5) % 24)}px`);
+    li++;
+  }
+  // ---- modes: tabs auto-advance with a progress bar, like a guided tour ----
+  const tabs = $$(".hx-tab"), dims = $("#hxDims"), gen = $("#hxGen");
+  const DIMS = [["Structure", "l1"], ["Pace & rhythm", "l1"], ["Brand presence", "l1"], ["Product", "l1"], ["Language", "l1"], ["Offer & CTA", "l1"], ["Audio", "l1"], ["Music", "l1"], ["Faces & people", "l1"], ["Colour & light", "l1"], ["Narrative", "l2"], ["Emotion", "l2"], ["Persuasion", "l2"], ["Semiotics", "l2"], ["Claims", "l2"], ["Culture", "l2"], ["Archetype", "l2"], ["Attention", "l3"], ["Surprise", "l3"], ["Memorability", "l3"], ["Platform fit", "l1"], ["Compliance", "l1"], ["Competition", "l1"], ["Retention", "l4"], ["Outcomes", "l4"]];
+  dims.innerHTML = DIMS.map((d, i) => `<span style="animation-delay:${i * 25}ms">${String(i + 1).padStart(2, "0")} ${d[0]}<i class="${d[1]}"></i></span>`).join("");
+  const GEN = [["Nano Banana · text → image", "ACTIVE"], ["Nano Banana Pro · image → image", "ACTIVE"], ["Gemini Style Transfer", "TESTED"], ["Gemini Omni · text → video", "TESTED"], ["Gemini Omni · image → video", "DRAFT"]];
+  gen.innerHTML = GEN.map((g, i) => `<span class="hx-lab" style="position:static;justify-content:space-between;animation:hxIn .4s ${i * 80}ms both">${g[0]}<span class="hx-lv" style="background:${g[1] === "ACTIVE" ? "#4ade8022" : "#a78bfa22"};color:${g[1] === "ACTIVE" ? "#4ade80" : "#a78bfa"}">${g[1]}</span></span>`).join("") + `<div class="hx-src" style="text-align:center;margin-top:6px">every workflow smoke-tested before use · nothing billed without approval</div>`;
+  const CAP = [["One ad. Six layers.", "Exploded view"], ["Find · check · keep.", "Evidence loop"], ["204 attributes.", "25 dimensions"], ["Gemini via ComfyUI.", "Live generate"]];
+  const QUERY = ["Decode any ad · 204 attributes · 25 dimensions", "Every reading checked against what was seen", "L1 observed · L2 read · L3 predicted · L4 measured", "Generate · smoke-tested · approved · downloaded"];
+  const TAB_MS = 7000; let tabT0 = performance.now(), userTab = false;
+  function setMode(m, user) {
+    st.mode = m; tabT0 = performance.now(); if (user) userTab = true;
+    tabs.forEach((t, k) => { t.classList.toggle("on", k === m); t.querySelector("i").style.width = k < m && !userTab ? "100%" : "0"; });
+    core.classList.toggle("shrink", m === 2 || m === 3);
+    dims.classList.toggle("on", m === 2); gen.classList.toggle("on", m === 3);
+    $("#hxCapL").textContent = CAP[m][0]; $("#hxCapR").textContent = CAP[m][1]; $("#hxQuery").textContent = QUERY[m];
+  }
+  tabs.forEach((t) => t.onclick = () => setMode(+t.dataset.m, true));
+  // ---- command center ----
+  const MODS = [
+    ["library", "LIBRARY", "Upload ads and logos; brands are found automatically.", "L"], ["decode", "DECODE", "Shots, brand, speech, music, surprise: measured second by second.", "L"],
+    ["strategist", "STRATEGIST", "Ideas to test, each with the experiment that would prove it.", "L"],
+    ["generate", "GENERATE", "Gemini images and video through your ComfyUI.", "R"], ["approve", "APPROVE", "Plans and spend wait for the owner or an admin.", "R"],
+    ["audience", "AUDIENCE", "Retention and webcam attention studies, with consent.", "R"],
+  ];
+  const STAGES = [["⇪", "Upload", "drop a video", "1 min"], ["◎", "Decode", "16 detectors", "2 min"], ["◆", "Find the brand", "Gemini looks, matcher confirms", "1 min"], ["✎", "Read the story", "verified against L1", "1 min"], ["✦", "Ideas to test", "hypothesis + A/B plan", "30 s"], ["▶", "Generate", "smoke-tested workflows", "3 min"], ["✓", "Approve", "nothing billed before", "you"]];
+  const modHTML = (m) => `<div class="cc-mod" data-mod="${m[0]}"><span class="cc-tagn">${m[0]}</span><div class="cc-desk">${[0, 1, 2].map((k) => `<span>${[0, 1, 2, 3].map((j) => `<i style="height:${6 + ((k * 7 + j * 5) % 16)}px;animation-delay:${(k * 3 + j) * 120}ms"></i>`).join("")}</span>`).join("")}</div><div class="cc-tagrow"><span class="cc-pill">${m[1]}</span><span class="cc-pill g">READY</span></div><p>${m[2]}</p></div>`;
+  $("#ccLeft").innerHTML = MODS.filter((m) => m[3] === "L").map(modHTML).join("");
+  $("#ccRight").innerHTML = `<div class="cc-stages"><div class="cc-sh"><span>STAGES</span><b id="ccStageN">1/7</b></div><div id="ccStages">${STAGES.map((x, i) => `<div class="cc-st" data-s="${i}"><span class="cc-ic">${x[0]}</span><span><b>${x[1]}</b><small>${x[2]}</small></span><em>${x[3]}</em></div>`).join("")}</div></div>` + MODS.filter((m) => m[3] === "R").map(modHTML).join("");
+  const SEG = MODS.map((m) => m[0]), ring = $("#ccRing");
+  const arc = (a0, a1, r0, r1) => { const p = (a, r) => [Math.cos(a) * r, Math.sin(a) * r]; const [x0, y0] = p(a0, r1), [x1, y1] = p(a1, r1), [x2, y2] = p(a1, r0), [x3, y3] = p(a0, r0); return `M${x0},${y0}A${r1},${r1} 0 0 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 0 0 ${x3},${y3}Z`; };
+  const ICONS = ["⌂", "◎", "✦", "▶", "✓", "◐"];
+  ring.innerHTML = SEG.map((k, i) => { const a0 = -Math.PI / 2 + i * 2 * Math.PI / SEG.length + .03, a1 = a0 + 2 * Math.PI / SEG.length - .06, am = (a0 + a1) / 2;
+    return `<path class="cc-seg" data-seg="${i}" d="${arc(a0, a1, 52, 92)}" fill="#171a22" stroke="#262b38"/><text x="${Math.cos(am) * 72}" y="${Math.sin(am) * 72 + 4}" text-anchor="middle" fill="#9aa2b8" font-size="11" pointer-events="none">${ICONS[i]}</text>`; }).join("") +
+    `<circle r="96" fill="none" stroke="#232836" stroke-dasharray="1 5"/>`;
+  const segs = $$(".cc-seg", ring), mods = $$(".cc-mod"), stg = $$(".cc-st");
+  let ccSel = -1, ccStep = 0, ccUser = 0;
+  function wires() {
+    const svg = $("#ccWires"), box = $("#ccMain").getBoundingClientRect(), hub = $(".cc-hub").getBoundingClientRect();
+    svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`); svg.style.width = box.width + "px"; svg.style.height = box.height + "px";
+    svg.style.left = `${box.left - $(".cc-hubwrap").getBoundingClientRect().left}px`; svg.style.top = `${box.top - $(".cc-hubwrap").getBoundingClientRect().top}px`;
+    const hx0 = hub.left - box.left + hub.width / 2, hy0 = hub.top - box.top + hub.height / 2;
+    svg.innerHTML = mods.map((m) => { const r = m.getBoundingClientRect(); const left = r.left + r.width / 2 < hx0 + box.left; const x = (left ? r.right : r.left) - box.left, y = r.top - box.top + r.height / 2;
+      return `<path data-w="${m.dataset.mod}" d="M${x},${y} C${(x + hx0) / 2},${y} ${(x + hx0) / 2},${hy0} ${hx0 + (left ? -hub.width * .45 : hub.width * .45)},${hy0}"/>`; }).join("");
+    paintCC();
+  }
+  function paintCC() {
+    const key = ccSel >= 0 ? SEG[ccSel] : null;
+    segs.forEach((p, i) => p.setAttribute("fill", i === ccSel ? "#ff4f87" : "#171a22"));
+    mods.forEach((m) => m.classList.toggle("on", m.dataset.mod === key));
+    $$("#ccWires path").forEach((p) => p.classList.toggle("live", p.dataset.w === key));
+    const m = MODS.find((x) => x[0] === key);
+    $("#ccDetail").innerHTML = m ? `<b>${m[1][0] + m[1].slice(1).toLowerCase()}</b> · ${m[2]}` : "Hover or click a segment of the ring.";
+  }
+  segs.forEach((p) => { p.onmouseenter = () => { ccSel = +p.dataset.seg; ccUser = performance.now(); paintCC(); }; p.onclick = p.onmouseenter; });
+  mods.forEach((m) => { m.onmouseenter = () => { ccSel = SEG.indexOf(m.dataset.mod); ccUser = performance.now(); paintCC(); }; });
+  function stepCC() {
+    ccStep = (ccStep + 1) % STAGES.length;
+    stg.forEach((s, i) => { s.classList.toggle("on", i === ccStep); s.classList.toggle("done", i < ccStep); });
+    const n = `${ccStep + 1}/7`; $("#ccStep").textContent = $("#ccStageN").textContent = $("#ccGaugeT").textContent = n;
+    $("#ccGauge").setAttribute("stroke-dasharray", `${(ccStep + 1) / 7 * 264} 264`);
+    const flows = ["upload › <b>decode</b> › brand", "decode › <b>brand</b> › story", "brand › <b>story</b> › ideas", "story › <b>ideas</b> › generate", "ideas › <b>generate</b> › approve", "generate › <b>approve</b> › done", "<b>upload</b> › decode › brand"];
+    $("#ccFlow").innerHTML = flows[ccStep];
+    const map = { 0: 0, 1: 1, 2: 1, 3: 2, 4: 2, 5: 3, 6: 4 };
+    if (performance.now() - ccUser > 6000) { ccSel = map[ccStep]; paintCC(); }
+    $("#ccSent").classList.toggle("on", ccStep === 6); $("#ccArmed").classList.toggle("on", ccStep !== 6);
+  }
+  $("#ccApprove").onclick = (e) => { e.currentTarget.classList.add("armed"); e.currentTarget.textContent = "✓ Approved"; $("#ccSent").classList.add("on"); $("#ccArmed").classList.remove("on"); setTimeout(() => { e.currentTarget.classList.remove("armed"); e.currentTarget.textContent = "✓ Approve"; }, 2200); };
+  const cmds = ["› trigger · every new ad", "› trigger · weekly brand report", "› trigger · a competitor ad appears"]; let ci = 0;
+  // ---- one loop for everything, paused off-screen ----
+  let vis = { hx: true, cc: false }, lastTerm = 0, lastCC = 0, raf = 0;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((es) => es.forEach((e) => { vis[e.target.id === "hx" ? "hx" : "cc"] = e.isIntersecting; go(); }), { threshold: .05 }).observe(hx);
+    new IntersectionObserver((es) => { vis.cc = es[0].isIntersecting; if (vis.cc) wires(); go(); }, { threshold: .05 }).observe($("#ccBoard"));
+  }
+  function frame(now) {
+    raf = 0;
+    if (vis.hx) {
+      place(now);
+      if (now - lastTerm > 1500 * (10 / Math.max(4, st.loop)) ** .5) { lastTerm = now; tick(); }
+      const prog = Math.min(1, (now - tabT0) / TAB_MS);
+      const bar = tabs[st.mode].querySelector("i"); if (!userTab) bar.style.width = `${prog * 100}%`;
+      if (prog >= 1 && !userTab) setMode((st.mode + 1) % 4);
+    }
+    if (vis.cc && now - lastCC > 1700) { lastCC = now; stepCC(); if (ccStep % 3 === 0) { ci = (ci + 1) % cmds.length; $("#ccCmd").innerHTML = `${cmds[ci]}<span class="hx-caret"></span>`; } }
+    if ((vis.hx || vis.cc) && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  function go() { if (!raf && !RM && (vis.hx || vis.cc) && !document.hidden) raf = requestAnimationFrame(frame); }
+  document.addEventListener("visibilitychange", go);
+  addEventListener("resize", () => { lw = 0; place(performance.now()); wires(); });
+  setMode(0); tick(); tick(); tick(); place(performance.now()); stepCC(); wires();
+  if (RM) { setMode(0); } else go();
 })();
 </script>
 </body>
