@@ -1,13 +1,13 @@
 {
-  "version": "0.3.10",
-  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.10/AdGenome-v0.3.10.dmg",
-  "sha256": "d56e197f70fd34cec4ed1b57d1feed680f54cace530e1a339008a4eb7be89d52",
-  "size": 118011224,
-  "published": "2026-12-07",
-  "notes": "New in 0.3.10:\n- Home page with next best actions and progress bars.\n- Simple and Expert views, and a side chat to ask about any ad.\n- Finds the logo and product automatically.",
+  "version": "0.3.11",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.11/AdGenome-v0.3.11.dmg",
+  "sha256": "55a2541a9900a25aa59380b479f4e26d2d27a0e7aff532190f18fde1e05019b5",
+  "size": 118158908,
+  "published": "2026-12-10",
+  "notes": "Ask AdGenome is now an agent: it looks things up across your library, cites the exact moments and offers one-click next steps.",
   "full": {
-    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.10/AdGenome-v0.3.10-full.dmg",
-    "sha256": "9f657b2d8c0ca8b1dbc693a6a7bac03bf7f5507810241e8c9a36392b34299e0d",
-    "size": 603739877
+    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.11/AdGenome-v0.3.11-full.dmg",
+    "sha256": "718344b02bdb97db4a8675ba636f12a52454c2105f21e7fa8223ddafc6bd335a",
+    "size": 601755581
   }
 }

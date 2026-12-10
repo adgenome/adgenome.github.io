@@ -449,7 +449,7 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
     <p class="caption">The synthetic demo ad (<code>adgenome demo</code>), analysed offline with the standard profile. Real screenshot.</p>
     <div class="grid g3" style="margin-top:28px">
       <div class="card mini reveal"><h3>Starts with what to do next</h3><p>Home shows your recent ads and new-ad projects, and a ranked list of next best actions with progress bars: find the brand, add the AI reading, tag ads, finish drafts. One click does the next step.</p></div>
-      <div class="card mini reveal"><h3>Simple first, expert on demand</h3><p>Each ad opens on a summary: four scores, what stands out in plain words, and ideas to test. Five groups instead of 21 tabs. The Expert switch shows every track, formula and lab tool. Ask the side chat anything about the ad.</p></div>
+      <div class="card mini reveal"><h3>Simple first, expert on demand</h3><p>Each ad opens on a summary: four scores, what stands out in plain words, and ideas to test. Five groups instead of 21 tabs. The Expert switch shows every track, formula and lab tool. The side chat is an agent: it looks things up across your library, cites the exact moments (click to jump there) and offers one-click next steps.</p></div>
       <div class="card mini reveal"><h3>Finds the brand by itself</h3><p>No logo files needed. After an analysis, Gemini finds the logo and product, the measuring matcher confirms them on the ad, and a second look rejects anything that is not the brand. Then the brand is measured.</p></div>
     </div>
     <div class="shot reveal" style="margin-top:28px">
@@ -812,9 +812,9 @@ GROUP BY creative.opening_hook;`],
 ]);
 
 /* download: latest.json is the single source (the app's update check reads the same file); these are fallbacks */
-const DL = { version: "0.3.10", size: 118011224, sha: "d56e197f70fd34cec4ed1b57d1feed680f54cace530e1a339008a4eb7be89d52",
-  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.10/AdGenome-v0.3.10.dmg",
-  fullurl: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.10/AdGenome-v0.3.10-full.dmg", fullsha: "9f657b2d8c0ca8b1dbc693a6a7bac03bf7f5507810241e8c9a36392b34299e0d", fullsize: 603739877 };
+const DL = { version: "0.3.11", size: 118158908, sha: "55a2541a9900a25aa59380b479f4e26d2d27a0e7aff532190f18fde1e05019b5",
+  url: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.11/AdGenome-v0.3.11.dmg",
+  fullurl: "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.11/AdGenome-v0.3.11-full.dmg", fullsha: "718344b02bdb97db4a8675ba636f12a52454c2105f21e7fa8223ddafc6bd335a", fullsize: 601755581 };
 function showDL() {
   DL.meta = `Apple silicon · macOS 13 or later · ${Math.round(DL.size / 1e6)} MB`;
   if (DL.fullurl) { DL.fullmeta = `· ${(DL.fullsize / 1e9).toFixed(1)} GB · macOS 14 or later`; document.querySelectorAll("[data-full]").forEach((el) => { el.hidden = false; }); }
