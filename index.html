@@ -436,7 +436,7 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 .hx-tab .hx-tp{position:absolute;left:14px;right:14px;bottom:8px;height:2px;border-radius:2px;background:var(--hx-line);overflow:hidden}
 .hx-tab .hx-tp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),#f472b6)}
 /* overlays for modes */
-.hx-over{position:absolute;inset:122px 14px 34px;align-content:start!important;display:grid;align-content:center;gap:7px;opacity:0;pointer-events:none;transition:opacity .45s,transform .45s;transform:translateY(10px)}
+.hx-over{position:absolute;inset:158px 14px 34px;align-content:start!important;display:grid;align-content:center;gap:7px;opacity:0;pointer-events:none;transition:opacity .45s,transform .45s;transform:translateY(10px)}
 .hx-over.on{opacity:1;pointer-events:auto;transform:none}
 .hx-dims{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:760px){.hx-dims{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hx-dims span{display:flex;align-items:center;justify-content:space-between;gap:6px;font:500 11px var(--mono);color:var(--hx-ink2);background:var(--hx-pane);border:1px solid var(--hx-line);border-radius:8px;padding:5px 9px;animation:hxIn .4s both}
@@ -460,6 +460,14 @@ footer .sp{margin-left:auto;display:flex;gap:18px}
 @keyframes hxPing{0%{transform:scale(.4);opacity:1}80%,100%{transform:scale(2.4);opacity:0}}
 .hx-core::after{content:"";position:absolute;left:50%;bottom:9%;width:58%;height:12%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(20,16,60,.45),transparent);filter:blur(10px);pointer-events:none}
 .hx-core.shrink::after{opacity:0}
+.hx-morph .hx-disc{transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .3s}
+.hx-mt{position:absolute;transform:translateX(-50%);font:700 9.5px var(--mono);letter-spacing:.1em;color:var(--hx-ink2);white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none;display:flex;gap:5px;align-items:center}
+.hx-mt b{font-weight:700;padding:1px 5px;border-radius:5px;font-size:8.5px}
+.hx-core.shrink .hx-mt{opacity:1;transition-delay:.35s}
+.hx-mt.on{color:var(--hx-ink)}
+.hx-tray{position:absolute;left:14px;right:14px;top:30px;height:116px;border-radius:16px;border:1px solid var(--hx-line);background:radial-gradient(120% 90% at 50% 0%,rgba(124,140,255,.14),transparent 70%),var(--hx-pane);opacity:0;transform:scaleY(.6);transform-origin:top;transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.hx-tray::before{content:"";position:absolute;left:8%;right:8%;bottom:26px;height:1px;background:linear-gradient(90deg,transparent,var(--accent2),#f472b6,transparent);opacity:.5}
+.hx-core.shrink .hx-tray{opacity:1;transform:none}
 /* layer readout (replaces the control module) */
 .hx-read{border:1px solid var(--hx-line);background:var(--hx-pane);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center}
 .hx-read .hx-n{grid-row:span 2;font:800 54px/1 var(--mono);letter-spacing:-.04em;background:linear-gradient(160deg,var(--hx-ink),var(--hx-ink3));-webkit-background-clip:text;background-clip:text;color:transparent;min-width:76px}
@@ -1553,6 +1561,8 @@ drawSurprise();
          <radialGradient id="hub" cx=".4" cy=".35"><stop offset="0" stop-color="#9fb0ff"/><stop offset="1" stop-color="#2440e6"/></radialGradient>`);
     })(),
   ];
+  const tray = document.createElement("div"); tray.className = "hx-tray"; core.prepend(tray);
+  const mts = LAYERS.map((L, i) => { const e = document.createElement("span"); e.className = "hx-mt"; e.innerHTML = `${L[0]}<b style="background:${LV[L[2]]}22;color:${LV[L[2]]}">${L[2]}</b>`; core.appendChild(e); return e; });
   discs.forEach((d, i) => {
     const sweep = d.querySelector(".hx-sweep");
     d.innerHTML = Array.from({ length: 6 }, (_, k) => `<div class="hx-edge" style="--k:${k + 1}"></div>`).join("") + `<div class="hx-face">${FACE[i]}</div>` + (sweep ? sweep.outerHTML : "") + `<div class="hx-spec"></div>`;
@@ -1586,6 +1596,24 @@ drawSurprise();
     const d = shrink ? 250 : Math.min(300, both ? w - 2 * lw - 56 : w - lw - 44), r = d / 2;
     const cx = shrink || both ? w / 2 : (w - lw - 24) / 2;
     const top = shrink ? 62 : h * .53, tilt = shrink ? 60 : 62, gap = (shrink ? d * .24 : Math.min(d * .3, h * .145)) * (0.18 + 0.82 * ex);
+    if (shrink) {
+      const sp = Math.min(104, (w - 48) / 6), dm = Math.min(84, sp - 12), y0 = 76;
+      core.style.perspectiveOrigin = `${w / 2}px ${y0 - 40}px`;
+      stack.style.left = `${w / 2}px`; stack.style.top = `${y0}px`; stack.style.setProperty("--d", `${dm}px`);
+      stack.style.transform = "rotateX(58deg)";
+      discs.forEach((dk, i) => {
+        const x = (i - 2.5) * sp, on = st.hover === i, rot = st.rz * (i % 2 ? -1.4 : 1.4) + i * 30;
+        const z = (RM ? 0 : Math.sin(t * 1.8 + i * .9) * 5) + (on ? 16 : 0);
+        dk.style.setProperty("--rz", `${rot}deg`);
+        dk.style.transform = `translate3d(${x}px,0,${z}px) rotateZ(${rot}deg) scale(${on ? 1.12 : 1})`;
+        mts[i].style.left = `${w / 2 + x}px`; mts[i].style.top = `${y0 + dm * .32 + 14}px`; mts[i].classList.toggle("on", on);
+        labs[i].style.opacity = leads[i].style.opacity = 0;
+      });
+      if (now - userAt > 5000) { const k = Math.floor(t / 2.2) % 6; if (k !== readI) setHover(k, true); }
+      return;
+    }
+    core.style.perspectiveOrigin = "";
+    discs.forEach((dk) => dk.style.removeProperty("--rz"));
     stack.style.left = `${cx}px`; stack.style.top = `${top}px`; stack.style.setProperty("--d", `${d}px`); stack.style.setProperty("--rz", `${st.rz}deg`);
     if (now - userAt > 5000 && st.mode === 0) { const k = Math.floor(t / 2.8) % 6; if (k !== readI) { setHover(k, true); } }
     stack.style.transform = `${shrink ? "scale(.34) " : ""}rotateX(${tilt}deg) rotateZ(${st.rz}deg)`;
@@ -1641,7 +1669,9 @@ drawSurprise();
   function setMode(m, user) {
     st.mode = m; tabT0 = performance.now(); if (user) userTab = true;
     tabs.forEach((t, k) => { t.classList.toggle("on", k === m); t.querySelector("i").style.width = k < m && !userTab ? "100%" : "0"; });
-    core.classList.toggle("shrink", m === 2 || m === 3);
+    const was = core.classList.contains("shrink"), now = m === 2 || m === 3;
+    if (was !== now) { core.classList.add("hx-morph"); clearTimeout(core._mt); core._mt = setTimeout(() => core.classList.remove("hx-morph"), 900); }
+    core.classList.toggle("shrink", now);
     dims.classList.toggle("on", m === 2); gen.classList.toggle("on", m === 3);
     $("#hxCapL").textContent = CAP[m][0]; $("#hxCapR").textContent = CAP[m][1]; $("#hxQuery").textContent = QUERY[m];
   }
