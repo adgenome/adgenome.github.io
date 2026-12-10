@@ -1,13 +1,13 @@
 {
-  "version": "0.3.11",
-  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.11/AdGenome-v0.3.11.dmg",
-  "sha256": "55a2541a9900a25aa59380b479f4e26d2d27a0e7aff532190f18fde1e05019b5",
-  "size": 118158908,
+  "version": "0.3.12",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.12/AdGenome-v0.3.12.dmg",
+  "sha256": "4da3f32f9298be0fab52a7b088d150d70f96dd91938698720e2a55183a674da4",
+  "size": 119023936,
   "published": "2026-12-10",
-  "notes": "Ask AdGenome is now an agent: it looks things up across your library, cites the exact moments and offers one-click next steps.",
+  "notes": "New in 0.3.12:\n- Generate (beta): Gemini images and video through your own ComfyUI, with plans, approvals and budgets.\n- Text or image to image, text or image to video; every workflow is smoke-tested before use.",
   "full": {
-    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.11/AdGenome-v0.3.11-full.dmg",
-    "sha256": "718344b02bdb97db4a8675ba636f12a52454c2105f21e7fa8223ddafc6bd335a",
-    "size": 601755581
+    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.12/AdGenome-v0.3.12-full.dmg",
+    "sha256": "af5592f4ebcb5c58d0c7e3e71f54f310ad1f986e5a338cd61306d43622d8eb8a",
+    "size": 601658494
   }
 }
