@@ -1,13 +1,13 @@
 {
-  "version": "0.3.12",
-  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.12/AdGenome-v0.3.12.dmg",
-  "sha256": "4da3f32f9298be0fab52a7b088d150d70f96dd91938698720e2a55183a674da4",
-  "size": 119023936,
-  "published": "2026-12-10",
-  "notes": "New in 0.3.12:\n- Generate (beta): Gemini images and video through your own ComfyUI, with plans, approvals and budgets.\n- Text or image to image, text or image to video; every workflow is smoke-tested before use.",
+  "version": "0.3.13",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.13/AdGenome-v0.3.13.dmg",
+  "sha256": "012497642a5466fae4ebf2b88219730c564a81e8b4448d1d752ab9dac34cbd99",
+  "size": 118665935,
+  "published": "2026-12-11",
+  "notes": "New in 0.3.13:\n- Each ad opens on an overall read: a verdict, what works, what to fix first and where the problems are on the timeline.\n- Lab experiments run end to end: build the variant in the app, pre-test it, download a launch pack, import results.\n- Mark which ads have aired, and when; filter the Library by it.",
   "full": {
-    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.12/AdGenome-v0.3.12-full.dmg",
-    "sha256": "af5592f4ebcb5c58d0c7e3e71f54f310ad1f986e5a338cd61306d43622d8eb8a",
-    "size": 601658494
+    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.13/AdGenome-v0.3.13-full.dmg",
+    "sha256": "3829f5002904269c71d84c10b35e83276a0ff30455ca40d56cec15b605bcd1d6",
+    "size": 594028339
   }
 }
