@@ -1,13 +1,13 @@
 {
-  "version": "0.3.13",
-  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.13/AdGenome-v0.3.13.dmg",
-  "sha256": "012497642a5466fae4ebf2b88219730c564a81e8b4448d1d752ab9dac34cbd99",
-  "size": 118665935,
-  "published": "2026-12-11",
-  "notes": "New in 0.3.13:\n- Each ad opens on an overall read: a verdict, what works, what to fix first and where the problems are on the timeline.\n- Lab experiments run end to end: build the variant in the app, pre-test it, download a launch pack, import results.\n- Mark which ads have aired, and when; filter the Library by it.",
+  "version": "0.3.14",
+  "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.14/AdGenome-v0.3.14.dmg",
+  "sha256": "0ac611f555646255b56796912af073c8c197120cce8ec6014e02fe13dcd403fe",
+  "size": 118559936,
+  "published": "2026-12-12",
+  "notes": "New in 0.3.14:\n- Brand, in detail: when the logo shows, how big and where, where the brand is missing, and what holds the score back.\n- Each brand fix shows an estimated score and builds as a Lab test variant in one click.\n- The overall read follows airing: before air, on air and after air get their own next step.",
   "full": {
-    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.13/AdGenome-v0.3.13-full.dmg",
-    "sha256": "3829f5002904269c71d84c10b35e83276a0ff30455ca40d56cec15b605bcd1d6",
-    "size": 594028339
+    "url": "https://github.com/adgenome/adgenome.github.io/releases/download/v0.3.14/AdGenome-v0.3.14-full.dmg",
+    "sha256": "060a535dc4565e0f768282acfa39cc0fa659a3beabf795bd25ffde92739cd5aa",
+    "size": 608325791
   }
 }
